@@ -50,6 +50,8 @@ export function files() {
   out.set('assets/page.js', read('web/page.js'));
   out.set('sitemap.xml', sitemap(jobs));
   out.set(`${INDEXNOW}.txt`, INDEXNOW);
+  // Google Search Console checks this file to know who owns the site. Keep it.
+  out.set('google08c8985f578916e9.html', 'google-site-verification: google08c8985f578916e9.html');
   return out;
 }
 

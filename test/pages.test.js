@@ -55,4 +55,5 @@ test('Only pages with a recent date are announced', () => {
   const xml = '<url><loc>https://a/1</loc><lastmod>2026-12-30</lastmod></url><url><loc>https://a/2</loc><lastmod>2026-11-01</lastmod></url>';
   assert.deepEqual(recent(xml, 3, Date.parse('2026-12-31')), ['https://a/1']);
   assert.equal(site.get(`${KEY}.txt`), KEY);
+  assert.match(site.get('google08c8985f578916e9.html'), /^google-site-verification: /);
 });
