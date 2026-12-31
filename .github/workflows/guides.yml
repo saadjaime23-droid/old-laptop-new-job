@@ -48,10 +48,10 @@ jobs:
           ./vm 'cloud-init status --wait > /dev/null; . /etc/os-release; echo $PRETTY_NAME; free -m; nproc'
       - name: Type what the guide says
         run: |
-          # The Pi-hole installer asks its questions on the screen. Here it takes the suggested answers by itself.
+          # The Pi-hole installer asks its questions on the screen: which DNS, and whether to use its list of ads. Here the answers are given beforehand.
           node scripts/guide-commands.js ${{ matrix.job }} ${{ matrix.ram }} | sed 's#install.pi-hole.net | bash#install.pi-hole.net | sudo bash -s -- --unattended#' > commands.sh
           cat commands.sh
-          if [ ${{ matrix.job }} = ads ]; then ./vm "sudo mkdir -p /etc/pihole && printf '[dns]\nupstreams = [\"9.9.9.9\"]\n' | sudo tee /etc/pihole/pihole.toml > /dev/null"; fi
+          if [ ${{ matrix.job }} = ads ]; then ./vm "sudo mkdir -p /etc/pihole && printf '[dns]\nupstreams = [\"9.9.9.9\"]\n' | sudo tee /etc/pihole/pihole.toml > /dev/null; echo https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts | sudo tee /etc/pihole/adlists.list > /dev/null"; fi
           ./vm 'cat > commands.sh' < commands.sh
           ./vm 'bash -e -o pipefail commands.sh'
       - name: Restart it and see that everything comes back by itself
