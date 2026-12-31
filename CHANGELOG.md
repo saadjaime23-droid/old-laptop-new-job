@@ -6,7 +6,7 @@ Somebody read both languages from start to finish and tried 28 laptops. What cha
 
 - **Wrong laptops.** The HP Pavilion x360 is no longer a ThinkPad, the HP 2000 is no longer from the year 2000, `Intel HD 2000` is not a year, and Apple's M2 is from 2022.
 - **32-bit laptops.** The photo and movie guides offered a 32-bit Debian, and neither program runs on it. That advice is gone.
-- **Guides.** Linux Mint follows its current installer. Batocera says which of its two images to choose. Immich explains how to run with 4 GB. openmediavault explains what to do with a drive that was already in use. Pi-hole gets its fixed address before the whole house depends on it. The first connection to the laptop warns that the password is invisible.
+- **Guides.** Linux Mint follows its current installer. Batocera says which of its two images to choose. Immich explains how to run with 4 GB. openmediavault explains what to do with a drive that was already in use. Pi-hole warns about the one screen where pressing Enter closes the installer, and gets its fixed address first. The first connection to the laptop warns that the password is invisible.
 - **Old browsers.** The colours work in the last browser that Windows 7 can run, and the script for Windows works there too.
 - **Privacy.** With scripts turned off, the box in the guides no longer sends what you type.
 - The page carries the licence of its fonts, and a link to the project at the top.

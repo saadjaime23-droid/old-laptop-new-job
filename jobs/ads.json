@@ -88,12 +88,31 @@
       "lid",
       {
         "title": {
+          "en": "Give the laptop an address that never changes",
+          "es": "Dale a la laptop una dirección que nunca cambie"
+        },
+        "text": {
+          "en": "In your router's settings, look for DHCP reservation or static address, and reserve this one for the laptop. If it changed one day, nobody at home would have internet.",
+          "es": "En la configuración de tu módem, busca reserva DHCP o dirección fija, y aparta esta para la laptop. Si un día cambiara, nadie en la casa tendría internet."
+        },
+        "cmd": [
+          "{ip}"
+        ],
+        "links": [
+          {
+            "name": "What Pi-hole needs",
+            "url": "https://docs.pi-hole.net/main/prerequisites/"
+          }
+        ]
+      },
+      {
+        "title": {
           "en": "Install Pi-hole",
           "es": "Instala Pi-hole"
         },
         "text": {
-          "en": "It asks a few questions in blue screens. The suggested answers are fine: press Enter on each. The last screen shows a password. Write it down.",
-          "es": "Hace algunas preguntas en pantallas azules. Las respuestas sugeridas están bien: presiona Enter en cada una. La última pantalla muestra una contraseña. Anótala."
+          "en": "It asks a few questions in blue screens. One is called Static IP Needed, and the button already marked there is Exit: press the left arrow to mark Continue, and then Enter. On the others the suggested answer is fine, so press Enter. The last screen shows a password. Write it down.",
+          "es": "Hace algunas preguntas en pantallas azules. Una se llama Static IP Needed, y ahí el botón que ya viene marcado es Exit: presiona la flecha izquierda para marcar Continue y luego Enter. En las demás sirve la respuesta sugerida, así que presiona Enter. La última pantalla muestra una contraseña. Anótala."
         },
         "cmd": [
           "sudo apt update && sudo apt install -y curl\ncurl -sSL https://install.pi-hole.net | bash"
@@ -114,25 +133,6 @@
         },
         "cmd": [
           "{ip}"
-        ]
-      },
-      {
-        "title": {
-          "en": "Give the laptop an address that never changes",
-          "es": "Dale a la laptop una dirección que nunca cambie"
-        },
-        "text": {
-          "en": "In your router's settings, look for DHCP reservation or static address, and reserve this one for the laptop. If it changed one day, nobody at home would have internet.",
-          "es": "En la configuración de tu módem, busca reserva DHCP o dirección fija, y aparta esta para la laptop. Si un día cambiara, nadie en la casa tendría internet."
-        },
-        "cmd": [
-          "{ip}"
-        ],
-        "links": [
-          {
-            "name": "What Pi-hole needs",
-            "url": "https://docs.pi-hole.net/main/prerequisites/"
-          }
         ]
       },
       {
