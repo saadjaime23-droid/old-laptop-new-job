@@ -64,4 +64,6 @@ Los mínimos son los que publica cada proyecto. No hemos instalado los 14 en tod
 
 Cada trabajo es un archivo JSON pequeño en [`jobs/`](jobs). [CONTRIBUTING.md](CONTRIBUTING.md) explica los campos. Puedes escribir en español.
 
+Si salvó una laptop del cajón, una estrella ayuda a que otros la encuentren.
+
 Hecho con ayuda de IA. Licencia MIT.

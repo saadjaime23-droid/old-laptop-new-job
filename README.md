@@ -83,4 +83,6 @@ Each job is a small JSON file in [`jobs/`](jobs), in English and Spanish. [CONTR
 
 ## About
 
+If it saved a laptop from the drawer, a star helps other people find it.
+
 Built with help from AI. MIT licensed. The typefaces, [Dela Gothic One](https://github.com/syakuzen/DelaGothic) and [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), are under the SIL Open Font License. The names of systems and programs belong to their owners, and none of them is behind this page.
