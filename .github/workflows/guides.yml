@@ -21,7 +21,7 @@ jobs:
           - { job: photos, ram: 4, cores: 2, check: "curl -fsS http://localhost:2283/api/server/ping | grep pong" }
           - { job: photos, ram: 6, cores: 2, check: "curl -fsS http://localhost:2283/api/server/ping | grep pong" }
           - { job: movies, ram: 4, cores: 2, check: "curl -fsS http://localhost:8096/health | grep Healthy" }
-          - { job: ads, ram: 0.5, cores: 1, check: "curl -fsSL -o /dev/null http://localhost/admin && dig +short @127.0.0.1 doubleclick.net | grep -x 0.0.0.0 && dig +short @127.0.0.1 debian.org | grep '[0-9]'" }
+          - { job: ads, ram: 0.5, cores: 1, check: "curl -fsSL -o /dev/null http://localhost/admin && dig +short @127.0.0.1 ad.doubleclick.net | grep -x 0.0.0.0 && dig +short @127.0.0.1 debian.org | grep '[0-9]'" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -62,7 +62,7 @@ jobs:
           ./vm 'test -f restart-please && systemd-analyze cat-config systemd/logind.conf | grep ^HandleLidSwitch'
           cat > check.sh <<'S'
           for i in $(seq 90); do if ${{ matrix.check }}; then echo "It works"; free -m; exit 0; fi; sleep 5; done
-          free -m; sudo docker ps -a 2>/dev/null; exit 1
+          free -m; sudo docker ps -a 2>/dev/null; dig @127.0.0.1 ad.doubleclick.net debian.org; sudo journalctl -u pihole-FTL -n 20 --no-pager 2>/dev/null; exit 1
           S
           ./vm 'bash -s' < check.sh
 

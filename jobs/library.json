@@ -115,8 +115,8 @@
   },
   "sources": [
     {
-      "what": "File sizes on December 1, 2026",
-      "url": "https://www.ssdnodes.com/learn/self-host-wikipedia-with-kiwix",
+      "what": "Kiwix's own list of files, with the size of each one",
+      "url": "https://download.kiwix.org/zim/wikipedia/",
       "checked": "2026-12-30"
     }
   ]
