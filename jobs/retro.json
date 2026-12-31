@@ -1,0 +1,40 @@
+{
+  "id": "retro",
+  "name": {
+    "en": "Retro console",
+    "es": "Consola retro"
+  },
+  "pitch": {
+    "en": "Connect a controller and a TV and it becomes a console for old games.",
+    "es": "Conéctale un control y una tele, y se vuelve una consola para juegos viejos."
+  },
+  "use": {
+    "name": "Batocera",
+    "url": "https://batocera.org"
+  },
+  "needs": {
+    "arch": [
+      "x64"
+    ],
+    "ram": 1
+  },
+  "better": {
+    "ram": 2,
+    "year": 2011
+  },
+  "catch": {
+    "en": "It comes with no commercial games: you bring copies of the ones you own. Recent consoles need a stronger laptop.",
+    "es": "No trae juegos comerciales: tú pones copias de los que ya tienes. Las consolas más nuevas piden una laptop más potente."
+  },
+  "first": {
+    "en": "Run it from a USB stick. The laptop's own disk stays as it is.",
+    "es": "Córrela desde una USB. El disco de la laptop se queda como está."
+  },
+  "sources": [
+    {
+      "what": "1 GB of RAM at least, 2 GB and 64-bit recommended",
+      "url": "https://wiki.batocera.org/choose_a_desktop_computer",
+      "checked": "2026-12-30"
+    }
+  ]
+}

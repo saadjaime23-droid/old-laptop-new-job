@@ -1,0 +1,42 @@
+{
+  "id": "wall",
+  "alwaysOn": true,
+  "name": {
+    "en": "Photo frame or wall calendar",
+    "es": "Portarretratos o calendario de pared"
+  },
+  "pitch": {
+    "en": "A screen in the kitchen with the family photos, the calendar or the weather.",
+    "es": "Una pantalla en la cocina con las fotos de la familia, el calendario o el clima."
+  },
+  "use": {
+    "name": "antiX",
+    "url": "https://antixlinux.com"
+  },
+  "needs": {
+    "arch": [
+      "x64",
+      "x86"
+    ],
+    "ram": 1,
+    "disk": 10
+  },
+  "better": {
+    "ram": 2
+  },
+  "catch": {
+    "en": "Not if the battery is swollen or gets hot. Take the battery out if it comes off.",
+    "es": "No lo hagas si la batería está inflada o se calienta. Quítale la batería si se puede."
+  },
+  "first": {
+    "en": "Open the page you want in a browser and press F11 for full screen.",
+    "es": "Abre la página que quieras en un navegador y presiona F11 para verla completa."
+  },
+  "sources": [
+    {
+      "what": "1 GB of RAM or more is preferred",
+      "url": "https://robin-antix.codeberg.page/antiX-FAQ/antiX26/",
+      "checked": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "photos",
+  "alwaysOn": true,
+  "name": {
+    "en": "Photo backup",
+    "es": "Respaldo de fotos"
+  },
+  "pitch": {
+    "en": "Your phone uploads its photos here by itself, with albums, faces and search.",
+    "es": "Tu celular sube aquí sus fotos solo, con álbumes, caras y búsqueda."
+  },
+  "use": {
+    "name": "Immich",
+    "url": "https://immich.app"
+  },
+  "needs": {
+    "arch": [
+      "x64"
+    ],
+    "ram": 6,
+    "cores": 2
+  },
+  "better": {
+    "ram": 8,
+    "ssd": true
+  },
+  "otherwise": {
+    "needs": {
+      "arch": [
+        "x64"
+      ],
+      "ram": 4,
+      "cores": 2
+    },
+    "pitch": {
+      "en": "Works with face recognition and smart search turned off.",
+      "es": "Funciona si apagas el reconocimiento de caras y la búsqueda inteligente."
+    }
+  },
+  "catch": {
+    "en": "One laptop is one copy. Keep a second one somewhere else before you delete anything.",
+    "es": "Una laptop es una sola copia. Ten otra en otro lado antes de borrar nada."
+  },
+  "first": {
+    "en": "Install Debian or Ubuntu Server and Docker, then follow Immich's quick start.",
+    "es": "Instala Debian o Ubuntu Server y Docker, y sigue la guía rápida de Immich."
+  },
+  "sources": [
+    {
+      "what": "6 GB of RAM and 2 cores, 8 GB recommended",
+      "url": "https://docs.immich.app/install/requirements/",
+      "checked": "2026-12-30"
+    },
+    {
+      "what": "4 GB works without machine learning; the database should be on an SSD",
+      "url": "https://github.com/immich-app/immich/blob/main/docs/docs/install/requirements.md",
+      "checked": "2026-12-30"
+    }
+  ]
+}

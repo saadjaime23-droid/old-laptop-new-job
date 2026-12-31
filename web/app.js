@@ -1,0 +1,237 @@
+import { REPO, SITE, STRINGS, pickLanguage, size } from './strings.js';
+import { blank, parseCode, ramLimit, read, toCode } from './spec.js';
+import { CAN, bestUpgrade, countJobs, judgeAll } from './judge.js';
+import { lidSvg, stickerSvg } from './stickers.js';
+import { cardSvg } from './card.js';
+
+const { jobs, readers, fonts } = globalThis.OLD_LAPTOP;
+const EXAMPLE = 'Dell Inspiron 1525 Core 2 Duo T7250 2GB 160GB HDD 2008';
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const remember = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } },
+};
+
+const fromAddress = () => (location.hash.includes('=') ? parseCode(location.hash.slice(1)) : null);
+const asked = new URLSearchParams(location.search).get('lang');
+const state = {
+  lang: pickLanguage(asked ?? remember.get('lang') ?? navigator.language),
+  spec: fromAddress() ?? read(EXAMPLE),
+  example: !fromAddress(),
+  typed: '',
+  extra: { ram: null, ssd: false },
+  tab: /mac|linux/i.test(navigator.userAgent) && !/android/i.test(navigator.userAgent) ? 'unix' : 'windows',
+  reader: false,
+};
+const t = () => STRINGS[state.lang];
+
+/** The laptop with the what-if parts in it. */
+const improved = () => ({
+  ...state.spec,
+  ...(state.extra.ram ? { ram: state.extra.ram } : {}),
+  ...(state.extra.ssd ? { ssd: true, disk: Math.max(state.spec.disk ?? 0, 240) } : {}),
+});
+
+/* ---------- pieces ---------- */
+const option = (value, label, current) => `<option value="${value}"${String(current) === String(value) ? ' selected' : ''}>${esc(label)}</option>`;
+
+function select(key, options) {
+  const value = state.spec[key];
+  const current = value === null ? '' : value;
+  if (value !== null && !options.some(([v]) => String(v) === String(value))) options = [...options, [value, key === 'year' ? value : size(value, state.lang)]].sort((a, b) => a[0] - b[0]);
+  return `<label>${t().fields[key]}<select data-field="${key}"${value === null ? ' class="missing"' : ''}>${option('', t().unsure, current)}${options.map(([v, l]) => option(v, l, current)).join('')}</select></label>`;
+}
+
+function fields() {
+  const sizes = (list) => list.map((n) => [n, size(n, state.lang)]);
+  const years = Array.from({ length: 21 }, (_, i) => 2024 - i).map((y) => [y, y === 2004 ? `2004 ${t().before}` : y]);
+  const yesNo = [[true, t().yes], [false, t().no]];
+  const parts = [select('ram', sizes([0.5, 1, 2, 3, 4, 6, 8, 12, 16, 32])), select('disk', sizes([16, 32, 64, 128, 256, 320, 500, 1000, 2000])), select('ssd', [[true, t().ssd], [false, t().hdd]]), select('year', years)];
+  if (!state.spec.cpu || state.spec.arch === null) parts.push(select('arch', [['x64', t().yes], ['x86', t().no]]));
+  if (state.spec.arch !== 'x86' && (state.spec.uefi === null || state.asked?.has('uefi'))) parts.push(select('uefi', yesNo));
+  return `<div class="fields">${parts.join('')}</div>`;
+}
+
+function whatIf(results) {
+  const { spec, extra } = state;
+  const base = judgeAll(jobs, spec);
+  const rams = [4, 8, 16].filter((n) => n > (spec.ram ?? 99) * 1.2 && n <= ramLimit(spec));
+  const ssd = spec.ssd === false;
+  const best = bestUpgrade(jobs, spec);
+  const changed = extra.ram || extra.ssd;
+  const gain = countJobs(results) - countJobs(base);
+  const line = changed ? (gain > 0 ? t().gain(gain) : t().noGain) : best ? t().best(best) : '';
+  const buttons = rams.map((n) => `<button type="button" class="opt" data-ram="${n}" aria-pressed="${extra.ram === n}">${t().withRam(n)}</button>`).join('') + (ssd ? `<button type="button" class="opt" data-ssd aria-pressed="${extra.ssd}">${t().withSsd}</button>` : '');
+  return `<div class="whatif">${buttons ? `<fieldset><legend>${t().whatIf}</legend>${buttons}</fieldset><output>${line}</output>` : ''}<button type="button" class="btn" id="open-share">${t().share}</button></div>
+${spec.maxRam ? `<p class="note">${t().maxRam(spec.maxRam, spec.usedSlots, spec.slots)}</p>` : rams.length ? `<p class="note">${t().soldered}</p>` : ''}`;
+}
+
+const say = (table, key, need) => (typeof table[key] === 'function' ? table[key](need) : table[key]);
+
+function reason(r) {
+  const { job, status, failed, unknown } = r;
+  if (status === 'no' || status === 'upgrade') return failed.map((k) => say(t().needs, k, job.needs[k])).slice(0, 2).join(' ');
+  if (status === 'ask') return t().unknown([...new Set(unknown.map((k) => t().unknownNames[k]))]);
+  if (status === 'limited') return '';
+  return (r.short ?? []).map((k) => say(t().better, k, job.better[k])).join(' ');
+}
+
+function jobRow(r, full) {
+  const { job, status } = r;
+  const l = state.lang;
+  const text = { ...job, ...(status === 'limited' ? job.otherwise : {}) };
+  const why = reason(r);
+  const head = `${stickerSvg(job.id, l)}<div><h3>${esc(job.name[l])}</h3>`;
+  if (!full) return `<article class="job" id="job-${job.id}">${head}<p>${esc(why)}</p></div></article>`;
+  return `<article class="job" id="job-${job.id}">${head}<p class="pitch">${esc(text.pitch[l])}</p>
+<p class="fit">${t().status[status]}${why ? `. <span>${esc(why)}</span>` : ''}${job.alwaysOn ? `<br><span>${t().alwaysOn}</span>` : ''}</p></div>
+<dl><div><dt>${t().use}</dt><dd><a href="${esc(job.use.url)}" target="_blank" rel="noreferrer">${esc(job.use.name)}</a></dd></div>
+<div><dt>${t().first}</dt><dd>${esc((text.first ?? job.first)[l])}</dd></div>
+<div><dt>${t().catch}</dt><dd>${esc(job.catch[l])}</dd></div></dl>
+<details class="sources"><summary>${t().sources}</summary><ul>${job.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.what)}</a>, ${t().checked(s.checked)}</li>`).join('')}</ul></details></article>`;
+}
+
+function group(name, rows, full, cls = '') {
+  return rows.length ? `<section class="group ${full ? '' : 'small'} ${cls}"><h2>${t().groups[name]}</h2>${rows.map((r) => jobRow(r, full)).join('')}</section>` : '';
+}
+
+/* ---------- page ---------- */
+let shown = new Set();
+
+function render({ keepFocus = false } = {}) {
+  const l = state.lang;
+  document.documentElement.lang = l;
+  const focus = keepFocus && document.activeElement?.dataset ? { ...document.activeElement.dataset } : null;
+  const spec = improved();
+  const arm = spec.arch === 'arm';
+  const results = judgeAll(jobs, spec);
+  const can = results.filter((r) => CAN.has(r.status));
+  const stuck = new Set(can.map((r) => r.job.id));
+  const fresh = new Set([...stuck].filter((id) => !shown.has(id)));
+  shown = stuck;
+  const open = results.some((r) => r.status === 'ask' || r.status === 'upgrade');
+  const title = arm ? t().headlineArm : can.length || open ? t().headline(can.length) : t().headlineNone;
+  const about = t().about(state.spec);
+  const names = Object.fromEntries(jobs.map((j) => [j.id, esc(j.name[l])]));
+  const code = readers[state.tab].replaceAll('SITE', SITE);
+
+  $('#app').innerHTML = `<div class="mat"><div class="wrap">
+<header><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="4" width="30" height="22" rx="4" fill="#C6CCD4"/><rect x="5" y="27" width="22" height="3" rx="1" fill="#93A0AF"/><circle cx="10" cy="12" r="4.500" fill="#FFC531" stroke="#fff" stroke-width="1.500"/><rect x="17" y="7" width="9" height="8" rx="1.500" fill="#F0503C" stroke="#fff" stroke-width="1.500"/><rect x="11" y="17" width="11" height="6" rx="3" fill="#6C4BD8" stroke="#fff" stroke-width="1.500"/></svg>old-laptop-new-job</span>
+<div class="langs" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="${l === 'en'}">English</button><button type="button" data-lang="es" aria-pressed="${l === 'es'}">Español</button></div></header>
+<main>
+<form class="asker"><label for="laptop">${t().ask}</label><p class="hint" id="hint">${t().hint}</p>
+<div class="row"><input id="laptop" name="laptop" autocomplete="off" spellcheck="false" aria-describedby="hint" placeholder="${esc(t().placeholder)}" value="${esc(state.typed)}"><button class="btn">${t().go}</button></div></form>
+<details class="reader"${state.reader ? ' open' : ''}><summary>${t().readSelf}</summary><div><div class="tabs" role="group">${['windows', 'unix'].map((k) => `<button type="button" data-tab="${k}" aria-pressed="${state.tab === k}">${t().tabs[k]}</button>`).join('')}</div>
+<p>${t().readSteps[state.tab]}</p><pre tabindex="0"><code>${esc(code)}</code></pre><button type="button" class="btn" id="copy-reader">${t().copy}</button><p class="safe">${t().readSafe}</p></div></details>
+<h1>${esc(title)}</h1>
+<p class="about">${state.example ? `<span class="example">${t().example}</span> ` : ''}${esc(arm ? t().arm : about)}</p>
+${arm ? '' : `${fields()}
+${lidSvg({ stuck, fresh, lang: l, title: esc(title), links: names })}
+${whatIf(results)}`}
+</main></div></div>
+<div class="sheet"><div class="wrap">
+${arm ? '' : group('can', can, true) + group('ask', results.filter((r) => r.status === 'ask'), false) + group('upgrade', results.filter((r) => r.status === 'upgrade'), false) + group('no', results.filter((r) => r.status === 'no'), false, 'off')}
+<section class="group"><h2>${t().before_}</h2><dl class="tips">${t().tips.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
+<section class="group"><h2>${t().goodbye}</h2><p style="max-width:70ch;margin-top:12px">${t().goodbyeText}</p></section>
+<footer class="foot"><span>${t().foot}</span><a href="${REPO}/issues/new/choose">${t().wrong}</a><a href="${REPO}">${t().project}</a></footer>
+</div></div>`;
+
+  if (focus) {
+    const key = Object.keys(focus)[0];
+    document.querySelector(`[data-${key}${focus[key] ? `="${CSS.escape(focus[key])}"` : ''}]`)?.focus();
+  }
+}
+
+function setSpec(spec, { typed = state.typed } = {}) {
+  Object.assign(state, { spec, typed, example: false, extra: { ram: null, ssd: false } });
+  try { history.replaceState(null, '', `#${toCode(spec)}`); } catch { /* a frame without its own address */ }
+}
+
+async function copy(text, button) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const area = Object.assign(document.createElement('textarea'), { value: text });
+    ($('dialog[open]') ?? document.body).append(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  }
+  const label = button.textContent;
+  button.textContent = t().copied;
+  setTimeout(() => (button.textContent = label), 1600);
+}
+
+async function png(svg) {
+  const img = new Image();
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  await img.decode();
+  // Fonts inside an image can arrive one frame late.
+  await new Promise((done) => setTimeout(done, 80));
+  const canvas = Object.assign(document.createElement('canvas'), { width: 2400, height: 1260 });
+  canvas.getContext('2d').drawImage(img, 0, 0, 2400, 1260);
+  return canvas.toDataURL('image/png');
+}
+
+async function share() {
+  const results = judgeAll(jobs, improved());
+  const stuck = new Set(results.filter((r) => CAN.has(r.status)).map((r) => r.job.id));
+  const picture = await png(cardSvg({ stuck, count: stuck.size, model: state.spec.model, lang: state.lang, fonts }));
+  const dialog = $('#share');
+  dialog.innerHTML = `<h2>${t().shareTitle}</h2><img src="${picture}" width="1200" height="630" alt="${esc(t().cardHeadline(stuck.size, state.spec.model))}">
+<div class="actions"><a class="btn" id="download" href="${picture}" download="old-laptop-new-job.png">${t().download}</a><button type="button" class="plain" id="copy-link">${t().copyLink}</button><button type="button" class="plain" id="close-share">${t().close}</button></div>`;
+  dialog.showModal();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const typed = $('#laptop').value.trim();
+  if (!typed) return $('#laptop').focus();
+  setSpec(read(typed) ?? blank(), { typed });
+  render();
+  $('h1').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
+
+document.addEventListener('change', (e) => {
+  const key = e.target.dataset?.field;
+  if (!key) return;
+  const raw = e.target.value;
+  const value = raw === '' ? null : raw === 'true' ? true : raw === 'false' ? false : key === 'arch' ? raw : Number(raw);
+  if (key === 'uefi') (state.asked ??= new Set()).add('uefi');
+  const spec = { ...state.spec, [key]: value };
+  if (key === 'year' && !spec.cpu) {
+    // Without a processor, the year is the best clue we have.
+    Object.assign(spec, { arch: null, sse41: null, uefi: null, win11: null });
+    Object.assign(spec, parseCode(toCode({ ...spec, ram: spec.ram ?? 1 })), { model: spec.model, ram: spec.ram });
+  }
+  setSpec(spec);
+  render({ keepFocus: true });
+});
+
+document.addEventListener('toggle', (e) => { if (e.target.matches?.('.reader')) state.reader = e.target.open; }, true);
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const { lang, tab, ram } = b.dataset;
+  if (lang) { state.lang = lang; remember.set('lang', lang); render({ keepFocus: true }); }
+  else if (tab) { state.tab = tab; render({ keepFocus: true }); }
+  else if (ram) { state.extra.ram = state.extra.ram === Number(ram) ? null : Number(ram); render({ keepFocus: true }); }
+  else if ('ssd' in b.dataset) { state.extra.ssd = !state.extra.ssd; render({ keepFocus: true }); }
+  else if (b.id === 'copy-reader') copy(readers[state.tab].replaceAll('SITE', SITE), b);
+  else if (b.id === 'open-share') share();
+  else if (b.id === 'copy-link') copy(`${SITE}#${toCode(state.spec)}`, b);
+  else if (b.id === 'close-share') $('#share').close();
+});
+
+window.addEventListener('hashchange', () => {
+  const spec = fromAddress();
+  if (!spec) return; // a sticker link, such as #job-photos
+  Object.assign(state, { spec, example: false, extra: { ram: null, ssd: false } });
+  render();
+});
+
+render();

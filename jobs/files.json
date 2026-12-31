@@ -1,0 +1,45 @@
+{
+  "id": "files",
+  "alwaysOn": true,
+  "name": {
+    "en": "Shared drive",
+    "es": "Disco compartido"
+  },
+  "pitch": {
+    "en": "A folder everyone at home can open, and a place for backups.",
+    "es": "Una carpeta que todos en casa pueden abrir, y un lugar para los respaldos."
+  },
+  "use": {
+    "name": "openmediavault",
+    "url": "https://www.openmediavault.org"
+  },
+  "needs": {
+    "arch": [
+      "x64"
+    ],
+    "ram": 1
+  },
+  "better": {
+    "ram": 4
+  },
+  "catch": {
+    "en": "It wants a disk of its own for the system. Keep your files on a second drive, such as a USB one.",
+    "es": "Quiere un disco solo para el sistema. Guarda tus archivos en otro, por ejemplo uno USB."
+  },
+  "first": {
+    "en": "Connect the laptop to the router with a cable. Wi-Fi will feel slow for this.",
+    "es": "Conecta la laptop al módem con un cable. Por Wi-Fi se va a sentir lento."
+  },
+  "sources": [
+    {
+      "what": "1 GB of RAM at least, 4 GB suggested for beginners",
+      "url": "https://docs.openmediavault.org/en/8.x/prerequisites.html",
+      "checked": "2026-12-30"
+    },
+    {
+      "what": "The installer is for 64-bit computers",
+      "url": "https://www.openmediavault.org/install.html",
+      "checked": "2026-12-30"
+    }
+  ]
+}

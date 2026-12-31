@@ -1,0 +1,43 @@
+{
+  "id": "ads",
+  "alwaysOn": true,
+  "name": {
+    "en": "Ad blocker for the whole house",
+    "es": "Bloqueador de anuncios para toda la casa"
+  },
+  "pitch": {
+    "en": "Blocks ads and trackers on every phone, TV and console on your Wi-Fi.",
+    "es": "Bloquea anuncios y rastreadores en cada celular, tele y consola de tu Wi-Fi."
+  },
+  "use": {
+    "name": "Pi-hole",
+    "url": "https://pi-hole.net"
+  },
+  "needs": {
+    "ram": 0.5,
+    "disk": 10
+  },
+  "better": {
+    "ram": 1
+  },
+  "catch": {
+    "en": "While it is off, nobody has internet unless you set a second DNS. It does not remove YouTube ads.",
+    "es": "Si se apaga, nadie tiene internet a menos que pongas un segundo DNS. No quita los anuncios de YouTube."
+  },
+  "first": {
+    "en": "Install Debian without a desktop. A 32-bit laptop needs Debian 12, the last one made for it.",
+    "es": "Instala Debian sin escritorio. Si es de 32 bits necesita Debian 12, la última que salió para esas."
+  },
+  "sources": [
+    {
+      "what": "512 MB of RAM and 2 GB of free space, 4 GB recommended; 32-bit is covered",
+      "url": "https://docs.pi-hole.net/main/prerequisites/",
+      "checked": "2026-12-30"
+    },
+    {
+      "what": "Debian 13 has no 32-bit installer",
+      "url": "https://www.debian.org/ports/i386/",
+      "checked": "2026-12-30"
+    }
+  ]
+}

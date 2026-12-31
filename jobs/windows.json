@@ -1,0 +1,66 @@
+{
+  "id": "windows",
+  "name": {
+    "en": "Stay on Windows",
+    "es": "Seguir en Windows"
+  },
+  "pitch": {
+    "en": "It meets the main requirements of Windows 11, so you can keep your programs.",
+    "es": "Cumple los requisitos principales de Windows 11, así que conservas tus programas."
+  },
+  "use": {
+    "name": "Windows 11",
+    "url": "https://www.microsoft.com/windows/windows-11-specifications"
+  },
+  "needs": {
+    "pc": true,
+    "arch": [
+      "x64"
+    ],
+    "win11": true,
+    "uefi": true,
+    "ram": 4,
+    "disk": 64
+  },
+  "better": {
+    "ram": 8,
+    "ssd": true
+  },
+  "otherwise": {
+    "needs": {
+      "pc": true,
+      "arch": [
+        "x64"
+      ],
+      "ram": 4
+    },
+    "pitch": {
+      "en": "Only with Windows 10, and only until October 12, 2027, when its free security updates end.",
+      "es": "Solo con Windows 10, y solo hasta el 12 de octubre de 2027, cuando terminan sus actualizaciones de seguridad gratuitas."
+    },
+    "first": {
+      "en": "Open Settings, Windows Update, and enroll in Extended Security Updates.",
+      "es": "Abre Configuración, Windows Update, e inscríbete en las actualizaciones de seguridad extendidas."
+    }
+  },
+  "catch": {
+    "en": "The final word is Microsoft's PC Health Check app: it also looks for a TPM 2.0 chip, which we cannot see from here.",
+    "es": "La última palabra la tiene la app Comprobación de estado del PC de Microsoft: también busca un chip TPM 2.0, que desde aquí no vemos."
+  },
+  "first": {
+    "en": "Run PC Health Check from Microsoft.",
+    "es": "Corre la app Comprobación de estado del PC, de Microsoft."
+  },
+  "sources": [
+    {
+      "what": "4 GB of RAM, 64 GB of storage, UEFI, TPM 2.0 and a processor on the approved list",
+      "url": "https://support.microsoft.com/windows/windows-11-systemkrav-86c11283-ea52-4782-9efd-7674389a7ba3",
+      "checked": "2026-12-30"
+    },
+    {
+      "what": "Free Windows 10 security updates run until October 12, 2027",
+      "url": "https://www.techrepublic.com/article/news-windows-10-esu-eligibility/",
+      "checked": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+name: Suggest a job / Sugerir un trabajo
+description: Something else an old laptop can do
+labels: [new job]
+body:
+  - type: input
+    id: job
+    attributes:
+      label: What would it do? / ¿Qué haría?
+    validations:
+      required: true
+  - type: input
+    id: software
+    attributes:
+      label: With which software? Link / ¿Con qué programa? Enlace
+    validations:
+      required: true
+  - type: textarea
+    id: needs
+    attributes:
+      label: What does it need, and where does it say so? / ¿Qué necesita y dónde lo dice?
+    validations:
+      required: true

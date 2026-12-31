@@ -1,0 +1,42 @@
+{
+  "id": "movies",
+  "alwaysOn": true,
+  "name": {
+    "en": "Home cinema server",
+    "es": "Servidor de películas"
+  },
+  "pitch": {
+    "en": "Your own movies and music on every TV and phone at home.",
+    "es": "Tus propias películas y música en todas las teles y celulares de la casa."
+  },
+  "use": {
+    "name": "Jellyfin",
+    "url": "https://jellyfin.org"
+  },
+  "needs": {
+    "arch": [
+      "x64"
+    ],
+    "sse41": true,
+    "ram": 4
+  },
+  "better": {
+    "ram": 8,
+    "ssd": true
+  },
+  "catch": {
+    "en": "An old processor cannot convert video while you watch. Use formats your TV already plays, such as H.264.",
+    "es": "Un procesador viejo no puede convertir video mientras lo ves. Usa formatos que tu tele ya reproduzca, como H.264."
+  },
+  "first": {
+    "en": "Try it with one movie on the TV you actually use.",
+    "es": "Pruébalo con una película en la tele que de verdad usas."
+  },
+  "sources": [
+    {
+      "what": "The processor must support SSE4.1; 8 GB of RAM, or 4 GB on a server without a screen",
+      "url": "https://jellyfin.org/docs/general/administration/hardware-selection/",
+      "checked": "2026-12-30"
+    }
+  ]
+}

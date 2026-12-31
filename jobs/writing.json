@@ -1,0 +1,41 @@
+{
+  "id": "writing",
+  "name": {
+    "en": "Writing machine",
+    "es": "Máquina de escribir"
+  },
+  "pitch": {
+    "en": "A text editor, a keyboard and no notifications. Old keyboards are often the good ones.",
+    "es": "Un editor de texto, un teclado y cero notificaciones. Los teclados viejos suelen ser los buenos."
+  },
+  "use": {
+    "name": "antiX",
+    "url": "https://antixlinux.com"
+  },
+  "needs": {
+    "arch": [
+      "x64",
+      "x86"
+    ],
+    "ram": 0.5,
+    "disk": 10
+  },
+  "better": {
+    "ram": 1
+  },
+  "catch": {
+    "en": "It looks like 2005, on purpose. Modern websites will be slow with so little memory.",
+    "es": "Se ve como en 2005, a propósito. Con tan poca memoria, las páginas modernas irán lentas."
+  },
+  "first": {
+    "en": "Choose the 32-bit download if the laptop is from before 2007.",
+    "es": "Elige la descarga de 32 bits si la laptop es de antes de 2007."
+  },
+  "sources": [
+    {
+      "what": "512 MB of RAM and 10 GB of disk; 32-bit and 64-bit",
+      "url": "https://robin-antix.codeberg.page/antiX-FAQ/antiX26/",
+      "checked": "2026-12-30"
+    }
+  ]
+}

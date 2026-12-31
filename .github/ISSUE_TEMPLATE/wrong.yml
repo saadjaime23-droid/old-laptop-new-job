@@ -1,0 +1,16 @@
+name: Something is wrong / Algo está mal
+description: A laptop it did not understand, or a requirement that changed
+labels: [fix]
+body:
+  - type: textarea
+    id: typed
+    attributes:
+      label: What did you type, and what did it say? / ¿Qué escribiste y qué te dijo?
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say? A link helps. / ¿Qué debería decir? Un enlace ayuda.
+    validations:
+      required: true

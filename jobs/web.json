@@ -1,0 +1,41 @@
+{
+  "id": "web",
+  "name": {
+    "en": "Just the web",
+    "es": "Solo internet"
+  },
+  "pitch": {
+    "en": "Works like a Chromebook: a browser and little else to break.",
+    "es": "Funciona como una Chromebook: un navegador y casi nada que se descomponga."
+  },
+  "use": {
+    "name": "ChromeOS Flex",
+    "url": "https://chromeos.google/products/chromeos-flex/"
+  },
+  "needs": {
+    "arch": [
+      "x64"
+    ],
+    "ram": 4,
+    "disk": 16,
+    "year": 2010
+  },
+  "better": {
+    "ssd": true
+  },
+  "catch": {
+    "en": "Google only vouches for models on its list, and each one has an end date. No Android apps.",
+    "es": "Google solo responde por los modelos de su lista, y cada uno tiene fecha de término. No corre apps de Android."
+  },
+  "first": {
+    "en": "Look up your model in Google's certified list, then try it from a USB stick.",
+    "es": "Busca tu modelo en la lista certificada de Google y pruébalo desde una USB."
+  },
+  "sources": [
+    {
+      "what": "4 GB of RAM, 16 GB of storage, 64-bit Intel or AMD, made in 2010 or later",
+      "url": "https://support.google.com/chromeosflex/answer/11552529",
+      "checked": "2026-12-30"
+    }
+  ]
+}

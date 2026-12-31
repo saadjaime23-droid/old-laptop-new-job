@@ -1,0 +1,48 @@
+{
+  "id": "home",
+  "alwaysOn": true,
+  "name": {
+    "en": "Smart home brain",
+    "es": "Cerebro de la casa"
+  },
+  "pitch": {
+    "en": "Runs your lights, plugs and sensors without anyone's cloud.",
+    "es": "Maneja tus luces, enchufes y sensores sin la nube de nadie."
+  },
+  "use": {
+    "name": "Home Assistant",
+    "url": "https://www.home-assistant.io"
+  },
+  "needs": {
+    "arch": [
+      "x64"
+    ],
+    "uefi": true,
+    "ram": 2,
+    "disk": 32
+  },
+  "better": {
+    "ram": 4,
+    "ssd": true
+  },
+  "catch": {
+    "en": "It takes over the whole laptop, and it has to stay on.",
+    "es": "Ocupa la laptop completa y tiene que quedarse encendida."
+  },
+  "first": {
+    "en": "Turn off Secure Boot in the laptop's setup screen before you install it.",
+    "es": "Desactiva Secure Boot en la configuración de arranque antes de instalarlo."
+  },
+  "sources": [
+    {
+      "what": "64-bit, UEFI boot and a 32 GB drive",
+      "url": "https://www.home-assistant.io/installation/generic-x86-64/",
+      "checked": "2026-12-30"
+    },
+    {
+      "what": "2 GB of RAM",
+      "url": "https://contributors.home-assistant.io/os/operating-system/virtual-machine/",
+      "checked": "2026-12-30"
+    }
+  ]
+}

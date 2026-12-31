@@ -1,0 +1,40 @@
+{
+  "id": "kids",
+  "name": {
+    "en": "First computer for a kid",
+    "es": "Primera compu para un niño"
+  },
+  "pitch": {
+    "en": "Games that teach reading, counting and logic, on a laptop nobody will cry over.",
+    "es": "Juegos para leer, contar y pensar, en una laptop que nadie va a llorar si se cae."
+  },
+  "use": {
+    "name": "Linux Mint + GCompris",
+    "url": "https://gcompris.net"
+  },
+  "needs": {
+    "arch": [
+      "x64"
+    ],
+    "ram": 2,
+    "disk": 20
+  },
+  "better": {
+    "ram": 4
+  },
+  "catch": {
+    "en": "There is no parental control worth trusting out of the box. Keep it in a shared room.",
+    "es": "No trae un control parental en el que confiar. Tenla en un cuarto de todos."
+  },
+  "first": {
+    "en": "Install Linux Mint, then look for GCompris in its Software Manager.",
+    "es": "Instala Linux Mint y busca GCompris en su Gestor de software."
+  },
+  "sources": [
+    {
+      "what": "2 GB of RAM and 20 GB of disk; supported until 2031",
+      "url": "https://blog.linuxmint.com/",
+      "checked": "2026-12-30"
+    }
+  ]
+}

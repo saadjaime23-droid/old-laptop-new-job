@@ -1,0 +1,16 @@
+name: Links in the jobs
+on:
+  schedule:
+    - cron: '41 6 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run check:jobs

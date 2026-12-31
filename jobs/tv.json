@@ -1,0 +1,44 @@
+{
+  "id": "tv",
+  "name": {
+    "en": "TV box",
+    "es": "Reproductor para la tele"
+  },
+  "pitch": {
+    "en": "Turns any TV with HDMI into one that plays your files, radio and podcasts.",
+    "es": "Convierte cualquier tele con HDMI en una que reproduce tus archivos, radio y podcasts."
+  },
+  "use": {
+    "name": "LibreELEC + Kodi",
+    "url": "https://libreelec.tv"
+  },
+  "needs": {
+    "arch": [
+      "x64"
+    ],
+    "ram": 2
+  },
+  "better": {
+    "year": 2011
+  },
+  "catch": {
+    "en": "Do not expect Netflix or Disney+. The laptop also needs a video output your TV accepts.",
+    "es": "No esperes Netflix ni Disney+. Además, la laptop necesita una salida de video que tu tele acepte."
+  },
+  "first": {
+    "en": "Check that the laptop has HDMI, or an adapter for it.",
+    "es": "Revisa que la laptop tenga HDMI o un adaptador."
+  },
+  "sources": [
+    {
+      "what": "Runs on 64-bit Intel, AMD and Nvidia computers",
+      "url": "https://wiki.libreelec.tv/hardware/intel-x86-64-generic",
+      "checked": "2026-12-30"
+    },
+    {
+      "what": "2 GB of RAM, according to one of its developers",
+      "url": "https://forum.libreelec.tv/user-post-list/4-chewitt/?pageNo=308",
+      "checked": "2026-12-30"
+    }
+  ]
+}

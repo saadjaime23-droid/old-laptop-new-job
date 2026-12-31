@@ -1,0 +1,23 @@
+name: I tried it / Lo probé
+description: Tell us how a job went on a real laptop
+labels: [tried it]
+body:
+  - type: input
+    id: laptop
+    attributes:
+      label: Laptop
+      placeholder: ThinkPad T430 i5-3320M 8GB 500GB HDD
+    validations:
+      required: true
+  - type: input
+    id: job
+    attributes:
+      label: Job / Trabajo
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: How did it go? / ¿Cómo te fue?
+    validations:
+      required: true

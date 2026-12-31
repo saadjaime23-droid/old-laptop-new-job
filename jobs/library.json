@@ -1,0 +1,40 @@
+{
+  "id": "library",
+  "name": {
+    "en": "Library without internet",
+    "es": "Biblioteca sin internet"
+  },
+  "pitch": {
+    "en": "All of Wikipedia, books and courses, for a cabin, a school or a power cut.",
+    "es": "Toda la Wikipedia, libros y cursos, para una cabaña, una escuela o un apagón."
+  },
+  "use": {
+    "name": "Kiwix",
+    "url": "https://kiwix.org"
+  },
+  "needs": {
+    "arch": [
+      "x64"
+    ],
+    "ram": 2,
+    "disk": 40
+  },
+  "better": {
+    "disk": 200
+  },
+  "catch": {
+    "en": "English Wikipedia with pictures takes about 127 GB, 53 GB without them. Other languages are smaller.",
+    "es": "La Wikipedia en inglés con imágenes ocupa unos 127 GB, y 53 GB sin ellas. En otros idiomas pesa menos."
+  },
+  "first": {
+    "en": "Install Kiwix on what the laptop has now and download one small library to see if you like it.",
+    "es": "Instala Kiwix en lo que la laptop tenga ahora y baja una biblioteca pequeña para ver si te gusta."
+  },
+  "sources": [
+    {
+      "what": "File sizes on December 1, 2026",
+      "url": "https://www.ssdnodes.com/learn/self-host-wikipedia-with-kiwix",
+      "checked": "2026-12-30"
+    }
+  ]
+}
