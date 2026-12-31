@@ -36,5 +36,8 @@ for _ in range(120):
     answered += 1
     print(f'---- screen {answered}\n{re.sub(r"password is .*", "password is ...", text)}', flush=True)
     # The guide: on "Static IP Needed" the marked button is Exit, so the left arrow comes first. On the others, Enter.
-    shell.send('\x1b[D\r' if 'Static IP Needed' in text else '\r')
+    if 'Static IP Needed' in text:
+        shell.send('\x1bOD')
+        look(2)
+    shell.send('\r')
 sys.exit('It never finished.')
