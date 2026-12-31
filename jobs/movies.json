@@ -28,9 +28,114 @@
     "en": "An old processor cannot convert video while you watch. Use formats your TV already plays, such as H.264.",
     "es": "Un procesador viejo no puede convertir video mientras lo ves. Usa formatos que tu tele ya reproduzca, como H.264."
   },
-  "first": {
-    "en": "Try it with one movie on the TV you actually use.",
-    "es": "Pruébalo con una película en la tele que de verdad usas."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 2 GB or more",
+        "es": "Una USB de 2 GB o más"
+      },
+      {
+        "en": "Another computer that works",
+        "es": "Otra computadora que funcione"
+      },
+      {
+        "en": "A network cable to your router",
+        "es": "Un cable de red hasta tu módem"
+      },
+      {
+        "en": "Your movies",
+        "es": "Tus películas"
+      }
+    ],
+    "steps": [
+      "save",
+      {
+        "step": "flash",
+        "what": {
+          "en": "the small Debian installer (netinst)",
+          "es": "el instalador pequeño de Debian (netinst)"
+        },
+        "what32": {
+          "en": "Debian 12 for 32-bit computers (i386, netinst), the last one made for a processor like yours",
+          "es": "Debian 12 para computadoras de 32 bits (i386, netinst), la última hecha para un procesador como el tuyo"
+        },
+        "links": [
+          {
+            "name": "Debian",
+            "url": "https://www.debian.org/distrib/netinst"
+          }
+        ],
+        "links32": [
+          {
+            "name": "Debian 12 i386",
+            "url": "https://www.debian.org/releases/bookworm/debian-installer/"
+          }
+        ]
+      },
+      "boot",
+      "debian",
+      "ssh",
+      "lid",
+      {
+        "title": {
+          "en": "Install Jellyfin",
+          "es": "Instala Jellyfin"
+        },
+        "text": {
+          "en": "Jellyfin's own installer. The first lines download it and check that it arrived whole: it has to say OK.",
+          "es": "El instalador de Jellyfin. Las primeras líneas lo descargan y revisan que llegó completo: tiene que decir OK."
+        },
+        "cmd": [
+          "sudo apt update && sudo apt install -y curl\ncurl -s https://repo.jellyfin.org/install-debuntu.sh -O\ncurl -s https://repo.jellyfin.org/install-debuntu.sh.sha256sum -O\nsha256sum -c install-debuntu.sh.sha256sum",
+          "sudo bash install-debuntu.sh"
+        ]
+      },
+      {
+        "title": {
+          "en": "Bring your movies",
+          "es": "Lleva tus películas"
+        },
+        "text": {
+          "en": "The first command makes a folder on the laptop. Run the second one on your own computer, in the folder that holds Movies.",
+          "es": "El primer comando crea una carpeta en la laptop. El segundo córrelo en tu propia computadora, en la carpeta donde está Movies."
+        },
+        "cmd": [
+          "sudo mkdir -p /srv/media && sudo chown {user} /srv/media",
+          "scp -r Movies {user}@{ip}:/srv/media/"
+        ],
+        "note": {
+          "en": "Give each movie its own folder with the title and year, such as Metropolis (1927), and Jellyfin finds the poster by itself.",
+          "es": "Pon cada película en su carpeta con título y año, como Metropolis (1927), y Jellyfin encuentra el póster solo."
+        }
+      },
+      {
+        "title": {
+          "en": "Finish in the browser",
+          "es": "Termina en el navegador"
+        },
+        "text": {
+          "en": "Open this address, create the administrator account and add a library: type Movies, folder /srv/media/Movies.",
+          "es": "Abre esta dirección, crea la cuenta de administrador y agrega una biblioteca: tipo Películas, carpeta /srv/media/Movies."
+        },
+        "cmd": [
+          "http://{ip}:8096"
+        ]
+      },
+      {
+        "title": {
+          "en": "Watch on the TV",
+          "es": "Míralas en la tele"
+        },
+        "text": {
+          "en": "Install the Jellyfin app on your TV or phone and write the same address. If a movie stutters, its format is the problem: MP4 files with H.264 video play almost anywhere.",
+          "es": "Instala la app de Jellyfin en tu tele o celular y escribe la misma dirección. Si una película se traba, el problema es el formato: los MP4 con video H.264 se ven casi en cualquier lado."
+        }
+      }
+    ],
+    "official": {
+      "name": "Jellyfin on Linux",
+      "url": "https://jellyfin.org/docs/general/installation/linux"
+    }
   },
   "sources": [
     {

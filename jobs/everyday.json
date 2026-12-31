@@ -27,9 +27,72 @@
     "en": "Microsoft Office and Photoshop do not install here. LibreOffice opens most Office files.",
     "es": "Aquí no se instalan Microsoft Office ni Photoshop. LibreOffice abre la mayoría de los archivos de Office."
   },
-  "first": {
-    "en": "Put it on a USB stick and start the laptop from it. You can try everything before you erase anything.",
-    "es": "Ponlo en una USB y enciende la laptop desde ahí. Puedes probar todo antes de borrar nada."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 8 GB or more",
+        "es": "Una USB de 8 GB o más"
+      },
+      {
+        "en": "Another computer that works",
+        "es": "Otra computadora que funcione"
+      }
+    ],
+    "steps": [
+      "save",
+      {
+        "step": "flash",
+        "what": {
+          "en": "Linux Mint, Cinnamon edition (or Xfce, which is lighter, if you have 4 GB of memory or less)",
+          "es": "Linux Mint, edición Cinnamon (o Xfce, que es más ligera, si tienes 4 GB de memoria o menos)"
+        },
+        "links": [
+          {
+            "name": "Linux Mint",
+            "url": "https://linuxmint.com/download.php"
+          }
+        ]
+      },
+      "boot",
+      {
+        "title": {
+          "en": "Try it before you decide",
+          "es": "Pruébalo antes de decidir"
+        },
+        "text": {
+          "en": "You get a complete desktop that runs from the stick, and your drive has not been touched. Connect to Wi-Fi, play a video, try the sound, the camera and the touchpad.",
+          "es": "Verás un escritorio completo que corre desde la USB, sin tocar tu disco. Conéctate al Wi-Fi, pon un video y prueba el sonido, la cámara y el touchpad."
+        }
+      },
+      {
+        "title": {
+          "en": "Install it",
+          "es": "Instálalo"
+        },
+        "text": {
+          "en": "Open Install Linux Mint on the desktop. Choose your language, tick the multimedia codecs, and choose Erase disk and install Linux Mint. Create your user and wait. When it asks, restart and take the stick out.",
+          "es": "Abre Install Linux Mint en el escritorio. Elige tu idioma, marca los códecs multimedia y escoge borrar el disco e instalar Linux Mint. Crea tu usuario y espera. Cuando lo pida, reinicia y saca la USB."
+        },
+        "note": {
+          "en": "This is the step that erases the drive.",
+          "es": "Este es el paso que borra el disco."
+        }
+      },
+      {
+        "title": {
+          "en": "Bring it up to date",
+          "es": "Ponlo al día"
+        },
+        "text": {
+          "en": "Open Update Manager, the shield next to the clock, and install everything it offers. Your browser is Firefox and your office programs are LibreOffice: both are already there.",
+          "es": "Abre el Gestor de actualizaciones, el escudo junto al reloj, e instala todo lo que ofrezca. Tu navegador es Firefox y tus programas de oficina son LibreOffice: los dos ya vienen puestos."
+        }
+      }
+    ],
+    "official": {
+      "name": "Linux Mint installation guide",
+      "url": "https://linuxmint-installation-guide.readthedocs.io/en/latest/"
+    }
   },
   "sources": [
     {

@@ -1,10 +1,17 @@
 #!/usr/bin/env node
 // Opens every link in jobs/ and says which ones fail, and which requirements are due for another look.
-import { loadJobs } from './jobs.js';
+import { loadJobs, loadShared } from './jobs.js';
 
 const jobs = loadJobs();
 const links = new Map();
-for (const j of jobs) for (const url of [j.use.url, j.otherwise?.use?.url, ...j.sources.map((s) => s.url)]) if (url) links.set(url, [...(links.get(url) ?? []), j.id]);
+const inSteps = (steps = []) => steps.flatMap((s) => [
+  ...(s.links ?? []).map((l) => l.url), ...(s.links32 ?? []).map((l) => l.url),
+  // Addresses inside the commands too, except the ones on the reader's own network.
+  ...(s.cmd ?? []).flatMap((c) => c.match(/https:\/\/[^\s"']+/g) ?? []),
+]);
+const inSetup = (s) => (s ? [s.official.url, ...inSteps(s.steps)] : []);
+for (const url of inSteps(Object.values(loadShared()))) links.set(url, ['shared steps']);
+for (const j of jobs) for (const url of [j.use.url, j.otherwise?.use?.url, ...inSetup(j.setup), ...inSetup(j.otherwise?.setup), ...j.sources.map((s) => s.url)]) if (url) links.set(url, [...(links.get(url) ?? []), j.id]);
 
 async function open(url) {
   let status;

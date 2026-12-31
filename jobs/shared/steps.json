@@ -1,0 +1,92 @@
+{
+  "save": {
+    "title": {
+      "en": "Get your files out",
+      "es": "Saca tus archivos"
+    },
+    "text": {
+      "en": "Installing erases the drive. Copy what you want to keep to another computer, a USB drive or the cloud, and open a couple of files there to make sure they work.",
+      "es": "Instalar borra el disco. Copia lo que quieras conservar a otra computadora, una USB o la nube, y abre allá un par de archivos para confirmar que sirven."
+    }
+  },
+  "flash": {
+    "title": {
+      "en": "Make the USB stick",
+      "es": "Prepara la USB"
+    },
+    "text": {
+      "en": "On any computer that works, download {what}. Then open balenaEtcher, choose the file you downloaded, choose the stick and press Flash. Everything on the stick is erased.",
+      "es": "En cualquier computadora que funcione, descarga {what}. Luego abre balenaEtcher, elige el archivo que bajaste, elige la USB y presiona Flash. Se borra todo lo que tenga la USB."
+    },
+    "links": [
+      {
+        "name": "balenaEtcher",
+        "url": "https://etcher.balena.io"
+      }
+    ]
+  },
+  "boot": {
+    "title": {
+      "en": "Start the laptop from the stick",
+      "es": "Arranca la laptop desde la USB"
+    },
+    "text": {
+      "en": "Turn the laptop off, plug the stick in and turn it on. {key} When a menu appears, choose the USB stick.",
+      "es": "Apaga la laptop, conecta la USB y enciéndela. {key} Cuando salga un menú, elige la USB."
+    },
+    "note": {
+      "en": "{setup}",
+      "es": "{setup}"
+    }
+  },
+  "debian": {
+    "title": {
+      "en": "Install Debian without a desktop",
+      "es": "Instala Debian sin escritorio"
+    },
+    "text": {
+      "en": "Choose Install and answer the questions: language, network, your user name and a password. If you leave the root password empty, your own user gets administrator rights, which the next steps need. When it asks about the drive, choose Guided, use entire disk: that is what erases it. On the screen called Software selection, untick every desktop and leave only SSH server and standard system utilities.",
+      "es": "Elige Install y contesta las preguntas: idioma, red, tu nombre de usuario y una contraseña. Si dejas vacía la contraseña de root, tu usuario queda como administrador, y eso lo necesitan los siguientes pasos. Cuando pregunte por el disco, elige Guiado, utilizar todo el disco: eso es lo que lo borra. En la pantalla de selección de programas, quita todos los escritorios y deja solo el servidor SSH y las utilidades estándar."
+    },
+    "note": {
+      "en": "When it restarts you get a black screen that asks for your user name. That is right: from now on you control it from another computer.",
+      "es": "Al reiniciar verás una pantalla negra que pide tu usuario. Así debe ser: de aquí en adelante la controlas desde otra computadora."
+    }
+  },
+  "ssh": {
+    "title": {
+      "en": "Take control from your computer",
+      "es": "Contrólala desde tu computadora"
+    },
+    "text": {
+      "en": "Sign in on the laptop and type the first command. It shows the laptop's address, such as 192.168.1.50. Write your user name and that address in the boxes below, and the rest of this guide fills itself in. Then open a terminal on your own computer (PowerShell on Windows, Terminal on a Mac) and paste the second one.",
+      "es": "Entra en la laptop y escribe el primer comando. Te dice su dirección, algo como 192.168.1.50. Pon tu usuario y esa dirección en las casillas de abajo y el resto de la guía se llena sola. Luego abre una terminal en tu computadora (PowerShell en Windows, Terminal en Mac) y pega el segundo."
+    },
+    "cmd": [
+      "hostname -I",
+      "ssh {user}@{ip}"
+    ],
+    "note": {
+      "en": "In your router, reserve that address for the laptop so that it never changes. Routers call it DHCP reservation or static address.",
+      "es": "En tu módem, reserva esa dirección para la laptop para que nunca cambie. Suele llamarse reserva DHCP o dirección fija."
+    },
+    "fill": true
+  },
+  "lid": {
+    "title": {
+      "en": "Let it work with the lid closed",
+      "es": "Que trabaje con la tapa cerrada"
+    },
+    "text": {
+      "en": "A laptop goes to sleep when you close it. These commands tell it not to.",
+      "es": "Una laptop se duerme al cerrarla. Estos comandos le dicen que no."
+    },
+    "cmd": [
+      "sudo mkdir -p /etc/systemd/logind.conf.d\nprintf '[Login]\\nHandleLidSwitch=ignore\\nHandleLidSwitchExternalPower=ignore\\n' | sudo tee /etc/systemd/logind.conf.d/lid.conf\nsudo reboot"
+    ],
+    "note": {
+      "en": "Wait a minute and connect again. Leave it somewhere with air around it, never on a bed or in a closed drawer.",
+      "es": "Espera un minuto y vuelve a conectarte. Déjala en un lugar con aire alrededor, nunca sobre una cama ni en un cajón cerrado."
+    }
+  }
+}

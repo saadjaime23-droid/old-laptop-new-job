@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the whole page as one HTML file. It also works from a USB stick, without internet.
 import fs from 'node:fs';
-import { loadJobs } from './jobs.js';
+import { loadJobs, loadShared } from './jobs.js';
 
 const root = new URL('../', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, root), 'utf8');
@@ -29,7 +29,7 @@ export function build(site = 'https://saadjaime23-droid.github.io/old-laptop-new
     .replace('<title>old-laptop-new-job</title>', `<title>old-laptop-new-job: what is this laptop still good for?</title>\n<meta name="description" content="${about}">\n<meta property="og:title" content="What is this laptop still good for?">\n<meta property="og:description" content="${about}">\n<meta property="og:image" content="${site}social-preview.png">\n<meta name="twitter:card" content="summary_large_image">`)
     .replace('href="icon.svg"', `href="data:image/svg+xml,${encodeURIComponent(read('web/icon.svg').trim())}"`)
     .replace('<link rel="stylesheet" href="style.css">', () => `<style>${css}</style>`)
-    .replace('<script type="module" src="app.js"></script>', () => `<script>\nglobalThis.OLD_LAPTOP = ${json({ jobs, readers, fonts })};\n${bundle(['strings.js', 'spec.js', 'judge.js', 'stickers.js', 'bench.js', 'card.js', 'app.js']).replace(/<\/script/g, '<\\/script')}\n</script>`);
+    .replace('<script type="module" src="app.js"></script>', () => `<script>\nglobalThis.OLD_LAPTOP = ${json({ jobs, shared: loadShared(), readers, fonts })};\n${bundle(['strings.js', 'spec.js', 'judge.js', 'stickers.js', 'bench.js', 'guide.js', 'card.js', 'app.js']).replace(/<\/script/g, '<\\/script')}\n</script>`);
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${fs.realpathSync(process.argv[1])}`).href) {

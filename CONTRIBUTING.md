@@ -12,9 +12,13 @@ Copy a file in `jobs/`. The fields:
 
 - `needs`: the published minimum. Memory and disk in GB. Also `arch` (`x64`, `x86`), `cores`, `year`, `sse41`, `uefi`.
 - `better`: what makes it pleasant. This one is an opinion, and the page says so.
-- `otherwise`: optional. A reduced way it still works, with its own `needs` and `pitch`, and its own `use`, `first` and `catch` if they change.
+- `otherwise`: optional. A reduced way it still works, with its own `needs` and `pitch`, and its own `use`, `catch` and `setup` if they change.
 - `catch`: what people find out too late. A job without a catch is an advertisement.
-- `first`: the first step, safe to do before erasing anything.
+- `setup`: how to do it, for somebody who has never done it. `need` is what to have at hand, `official` the project's own guide, and `steps` the steps:
+  - A step has `title` and `text`, and may have `cmd` (each one gets its own copy button), `note` and `links`.
+  - Steps that many jobs repeat are in `jobs/shared/steps.json`. Use their name instead: `"save"`, `"boot"`, `"debian"`, `"ssh"`, `"lid"`, or `{ "step": "flash", "what": ..., "links": ... }`.
+  - `{user}` and `{ip}` in a command become what the person writes in the guide.
+  - Say which step erases the drive, and put `"save"` before it. A test checks it.
 - `sources`: what each page says, its address and the date you looked.
 
 A job should be something people want done, use software that still gets updates, and be free. You may suggest your own project. Say that it is yours.

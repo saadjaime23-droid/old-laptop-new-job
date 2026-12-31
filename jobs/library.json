@@ -26,9 +26,82 @@
     "en": "English Wikipedia with pictures takes about 127 GB, 53 GB without them. Other languages are smaller.",
     "es": "La Wikipedia en inglés con imágenes ocupa unos 127 GB, y 53 GB sin ellas. En otros idiomas pesa menos."
   },
-  "first": {
-    "en": "Install Kiwix on what the laptop has now and download one small library to see if you like it.",
-    "es": "Instala Kiwix en lo que la laptop tenga ahora y baja una biblioteca pequeña para ver si te gusta."
+  "setup": {
+    "need": [
+      {
+        "en": "Internet, only this once",
+        "es": "Internet, solo esta vez"
+      },
+      {
+        "en": "Space for what you want to keep",
+        "es": "Espacio para lo que quieras guardar"
+      }
+    ],
+    "steps": [
+      {
+        "title": {
+          "en": "Install Kiwix",
+          "es": "Instala Kiwix"
+        },
+        "text": {
+          "en": "You do not have to change the system. On Windows, download it from Kiwix's page. On Linux Mint, Ubuntu or Debian, paste this.",
+          "es": "No tienes que cambiar de sistema. En Windows, descárgalo de la página de Kiwix. En Linux Mint, Ubuntu o Debian, pega esto."
+        },
+        "cmd": [
+          "sudo apt update && sudo apt install -y kiwix"
+        ],
+        "links": [
+          {
+            "name": "Kiwix",
+            "url": "https://kiwix.org/en/applications/"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Start with something small",
+          "es": "Empieza con algo pequeño"
+        },
+        "text": {
+          "en": "Open the catalog inside Kiwix, choose your language and download a small library, such as a dictionary or one subject of Wikipedia. Open it and look around.",
+          "es": "Abre el catálogo dentro de Kiwix, elige tu idioma y baja una biblioteca pequeña, como un diccionario o un tema de Wikipedia. Ábrela y explora."
+        }
+      },
+      {
+        "title": {
+          "en": "Download the big ones at night",
+          "es": "Baja las grandes en la noche"
+        },
+        "text": {
+          "en": "Compare the size with the free space first. Wikipedia comes in several sizes: with pictures, without them, and only the summaries.",
+          "es": "Primero compara el tamaño con el espacio libre. Wikipedia viene en varios tamaños: con imágenes, sin ellas y solo los resúmenes."
+        }
+      },
+      {
+        "title": {
+          "en": "Prove it",
+          "es": "Compruébalo"
+        },
+        "text": {
+          "en": "Turn the Wi-Fi off and search for something. If the article opens, it will open in the cabin too.",
+          "es": "Apaga el Wi-Fi y busca algo. Si se abre el artículo, también se abrirá en la cabaña."
+        }
+      },
+      {
+        "title": {
+          "en": "Share it with the room",
+          "es": "Compártela con los demás"
+        },
+        "text": {
+          "en": "In Kiwix's menu, start the local server. It shows an address that any phone on the same network can open, even if that network has no internet.",
+          "es": "En el menú de Kiwix, enciende el servidor local. Muestra una dirección que puede abrir cualquier celular en la misma red, aunque esa red no tenga internet."
+        }
+      }
+    ],
+    "official": {
+      "name": "Kiwix",
+      "url": "https://kiwix.org/en/applications/"
+    }
   },
   "sources": [
     {

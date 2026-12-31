@@ -27,9 +27,93 @@
     "en": "It looks like 2005, on purpose. Modern websites will be slow with so little memory.",
     "es": "Se ve como en 2005, a propósito. Con tan poca memoria, las páginas modernas irán lentas."
   },
-  "first": {
-    "en": "Choose the 32-bit download if the laptop is from before 2007.",
-    "es": "Elige la descarga de 32 bits si la laptop es de antes de 2007."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 4 GB or more",
+        "es": "Una USB de 4 GB o más"
+      },
+      {
+        "en": "Another computer that works",
+        "es": "Otra computadora que funcione"
+      }
+    ],
+    "steps": [
+      "save",
+      {
+        "step": "flash",
+        "what": {
+          "en": "antiX full, 64-bit",
+          "es": "antiX full, de 64 bits"
+        },
+        "what32": {
+          "en": "antiX full, 32-bit, the one for a processor like yours",
+          "es": "antiX full, de 32 bits, la que va con un procesador como el tuyo"
+        },
+        "links": [
+          {
+            "name": "antiX",
+            "url": "https://antixlinux.com/download/"
+          }
+        ]
+      },
+      "boot",
+      {
+        "title": {
+          "en": "Try it before you decide",
+          "es": "Pruébalo antes de decidir"
+        },
+        "text": {
+          "en": "If it asks, the user is demo and the password is demo. It runs from the stick without touching the drive. Check the keyboard, the screen and the Wi-Fi.",
+          "es": "Si lo pide, el usuario es demo y la contraseña es demo. Corre desde la USB sin tocar el disco. Revisa el teclado, la pantalla y el Wi-Fi."
+        }
+      },
+      {
+        "title": {
+          "en": "Install it",
+          "es": "Instálalo"
+        },
+        "text": {
+          "en": "Open the installer on the desktop. If it asks for the administrator password, it is root. Choose the automatic installation on the whole drive, create your user, and restart without the stick.",
+          "es": "Abre el instalador en el escritorio. Si pide la contraseña de administrador, es root. Elige la instalación automática en todo el disco, crea tu usuario y reinicia sin la USB."
+        },
+        "note": {
+          "en": "This is the step that erases the drive.",
+          "es": "Este es el paso que borra el disco."
+        }
+      },
+      {
+        "title": {
+          "en": "Add a page and nothing else",
+          "es": "Agrega una hoja y nada más"
+        },
+        "text": {
+          "en": "FocusWriter fills the screen with a blank page and saves as you write. Open a terminal and paste this.",
+          "es": "FocusWriter llena la pantalla con una hoja en blanco y guarda mientras escribes. Abre una terminal y pega esto."
+        },
+        "cmd": [
+          "sudo apt update && sudo apt install -y focuswriter"
+        ]
+      },
+      {
+        "title": {
+          "en": "Turn the internet off",
+          "es": "Apaga el internet"
+        },
+        "text": {
+          "en": "That is the point. When you finish, copy your text to a USB stick or turn the Wi-Fi on for a minute to send it.",
+          "es": "Ese es el chiste. Al terminar, copia tu texto a una USB o prende el Wi-Fi un minuto para mandarlo."
+        },
+        "note": {
+          "en": "Keep a second copy of what you write. An old drive can fail without warning.",
+          "es": "Guarda otra copia de lo que escribas. Un disco viejo puede fallar sin avisar."
+        }
+      }
+    ],
+    "official": {
+      "name": "antiX FAQ",
+      "url": "https://robin-antix.codeberg.page/antiX-FAQ/antiX26/"
+    }
   },
   "sources": [
     {

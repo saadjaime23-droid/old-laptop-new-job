@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build, readers } from '../scripts/build.js';
+import { loadJobs, loadShared } from '../scripts/jobs.js';
 import { parseCode } from '../web/spec.js';
 
 const windows = process.platform === 'win32';
@@ -39,4 +40,13 @@ test('The page is one file that loads nothing from outside', () => {
   const html = build();
   assert.ok(!/<script[^>]+src=|<link[^>]+href="(?!data:)|@import|url\((?!["']?data:|#|\$)/.test(html));
   assert.ok(html.includes('OLD_LAPTOP'));
+});
+
+test('The commands of the guides are valid shell', { skip: windows }, () => {
+  const steps = [...Object.values(loadShared()), ...loadJobs().flatMap((j) => [...j.setup.steps, ...(j.otherwise?.setup?.steps ?? [])])];
+  for (const cmd of steps.flatMap((s) => s.cmd ?? [])) {
+    if (/^(https?:|smb:|\\\\|\{ip\}$)/.test(cmd)) continue; // an address, not a command
+    const { status, stderr } = spawnSync('bash', ['-n', '-c', cmd.replaceAll('{user}', 'mary').replaceAll('{ip}', '192.168.1.50')], { encoding: 'utf8' });
+    assert.equal(status, 0, `${cmd}\n${stderr}`);
+  }
 });

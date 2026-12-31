@@ -16,7 +16,8 @@ There is nothing to install. It is one web page, and it works on your phone.
 
 ## What it does
 
-- **Finds it a job.** Photo backup, retro console, smart home brain, ad blocker for the whole house, first computer for a kid: 14 so far. Each one says what to install, how to start and what the catch is.
+- **Finds it a job.** Photo backup, retro console, smart home brain, ad blocker for the whole house, first computer for a kid: 14 so far. Each one says what to install and what the catch is.
+- **Shows you how to set it up.** Every job has a step-by-step guide: which file to download, the key that opens the boot menu on your brand of laptop, and the commands ready to copy with your own address in them. Open it on your phone or print it, and tick the steps as you go.
 - **Understands how people write.** `ThinkPad T430 i5-3320M 8GB 500GB HDD`, `laptop 2009 3 gigas`, or the text of a second-hand ad.
 - **Shows what an upgrade is worth.** Click a memory stick or an SSD and see which stickers appear, before you spend anything.
 - **Says no, and why.** "Its processor is missing an instruction this program requires" saves you an evening.
@@ -24,7 +25,11 @@ There is nothing to install. It is one web page, and it works on your phone.
 - **Makes a picture of your lid** to share.
 
 <p align="center">
-  <img src="docs/jobs.png" width="820" alt="Three jobs as blocks of colour: ad blocker for the whole house, writing machine, and photo frame. Each one says what to install, how to start and what the catch is.">
+  <img src="docs/guide.png" width="620" alt="The guide for photo backup: 12 numbered steps with check marks, the boot key for a Lenovo and commands with a copy button.">
+</p>
+
+<p align="center">
+  <img src="docs/jobs.png" width="820" alt="Three jobs as blocks of colour: ad blocker for the whole house, writing machine, and photo frame. Each one says what to install, what the catch is and has a button that opens its guide.">
 </p>
 
 ## If you do not know the specs
@@ -47,7 +52,7 @@ It reads the model, processor, memory and drive. It does not read names, files o
 | After an upgrade | Only memory or the drive is missing |
 | We need one more detail | Nothing rules it out, but we would be guessing |
 
-**What it cannot promise.** Minimums are what each project publishes. We have not installed all 14 on every laptop, and Wi-Fi or graphics on a particular model can still surprise you. That is why most jobs start with a USB stick, which leaves your drive alone.
+**What it cannot promise.** Minimums are what each project publishes. We have not installed all 14 on every laptop, and Wi-Fi or graphics on a particular model can still surprise you. The guides come from each project's own instructions, and nobody has followed all 14 from start to finish on a real laptop yet. If a step fails, [tell us](https://github.com/saadjaime23-droid/old-laptop-new-job/issues/new?template=tried-it.yml).
 
 ## Add a job
 

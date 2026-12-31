@@ -26,9 +26,102 @@
     "en": "It comes with no commercial games: you bring copies of the ones you own. Recent consoles need a stronger laptop.",
     "es": "No trae juegos comerciales: tú pones copias de los que ya tienes. Las consolas más nuevas piden una laptop más potente."
   },
-  "first": {
-    "en": "Run it from a USB stick. The laptop's own disk stays as it is.",
-    "es": "Córrela desde una USB. El disco de la laptop se queda como está."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 32 GB or more",
+        "es": "Una USB de 32 GB o más"
+      },
+      {
+        "en": "Another computer that works",
+        "es": "Otra computadora que funcione"
+      },
+      {
+        "en": "A USB or Bluetooth controller",
+        "es": "Un control USB o Bluetooth"
+      }
+    ],
+    "steps": [
+      {
+        "step": "flash",
+        "what": {
+          "en": "Batocera for desktops and laptops (x86_64)",
+          "es": "Batocera para computadoras y laptops (x86_64)"
+        },
+        "links": [
+          {
+            "name": "Batocera",
+            "url": "https://batocera.org/download"
+          }
+        ]
+      },
+      "boot",
+      {
+        "title": {
+          "en": "Let it settle in",
+          "es": "Deja que se acomode"
+        },
+        "text": {
+          "en": "The first time it stretches itself to fill the stick and restarts. Do not turn it off. Your laptop's drive stays as it is.",
+          "es": "La primera vez se estira hasta ocupar toda la USB y se reinicia. No la apagues. El disco de tu laptop se queda como está."
+        }
+      },
+      {
+        "title": {
+          "en": "Set up the controller",
+          "es": "Configura el control"
+        },
+        "text": {
+          "en": "Plug it in. If it does not respond, hold any button on it and follow the screen, one button at a time.",
+          "es": "Conéctalo. Si no responde, mantén presionado cualquier botón y sigue la pantalla, botón por botón."
+        }
+      },
+      {
+        "title": {
+          "en": "Bring your games",
+          "es": "Lleva tus juegos"
+        },
+        "text": {
+          "en": "Connect the laptop to your network and open this address from Windows. Each folder inside roms is a console, and has a text file that says which files it accepts.",
+          "es": "Conecta la laptop a tu red y abre esta dirección desde Windows. Cada carpeta dentro de roms es una consola y trae un archivo de texto que dice qué archivos acepta."
+        },
+        "cmd": [
+          "\\\\BATOCERA\\share\\roms"
+        ],
+        "note": {
+          "en": "Use copies of games you own. Some consoles also need a BIOS file, which Batocera does not include.",
+          "es": "Usa copias de juegos que sean tuyos. Algunas consolas también piden un archivo BIOS, que Batocera no incluye."
+        }
+      },
+      {
+        "title": {
+          "en": "Make them appear",
+          "es": "Haz que aparezcan"
+        },
+        "text": {
+          "en": "Press Start, open Game Settings and choose Update Gamelists.",
+          "es": "Presiona Start, abre los ajustes de juegos y elige actualizar las listas."
+        }
+      },
+      {
+        "title": {
+          "en": "Move it inside, if you like it",
+          "es": "Pásala al disco, si te gustó"
+        },
+        "text": {
+          "en": "To stop using the stick, press Start, System Settings, Install Batocera on a new disk, and choose the laptop's drive.",
+          "es": "Para dejar de usar la USB, presiona Start, ajustes del sistema, instalar Batocera en un disco nuevo, y elige el disco de la laptop."
+        },
+        "note": {
+          "en": "Only this step erases the drive. Get your files out first.",
+          "es": "Solo este paso borra el disco. Saca antes tus archivos."
+        }
+      }
+    ],
+    "official": {
+      "name": "Install Batocera",
+      "url": "https://wiki.batocera.org/install_batocera"
+    }
   },
   "sources": [
     {

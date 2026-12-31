@@ -18,7 +18,7 @@
     ],
     "ram": 4,
     "disk": 16,
-    "year": 2010
+    "year": 2013
   },
   "better": {
     "ssd": true
@@ -27,13 +27,79 @@
     "en": "Google only vouches for models on its list, and each one has an end date. No Android apps.",
     "es": "Google solo responde por los modelos de su lista, y cada uno tiene fecha de término. No corre apps de Android."
   },
-  "first": {
-    "en": "Look up your model in Google's certified list, then try it from a USB stick.",
-    "es": "Busca tu modelo en la lista certificada de Google y pruébalo desde una USB."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 16 GB or more",
+        "es": "Una USB de 16 GB o más"
+      },
+      {
+        "en": "Another computer with Chrome",
+        "es": "Otra computadora con Chrome"
+      },
+      {
+        "en": "A Google account",
+        "es": "Una cuenta de Google"
+      }
+    ],
+    "steps": [
+      "save",
+      {
+        "title": {
+          "en": "Make the USB stick",
+          "es": "Prepara la USB"
+        },
+        "text": {
+          "en": "In Chrome, install the Chromebook Recovery Utility extension and open it. When it asks for the model, choose Select a model from a list, then Google ChromeOS Flex. Choose the stick and press Create now. Everything on it is erased.",
+          "es": "En Chrome, instala la extensión Chromebook Recovery Utility y ábrela. Cuando pida el modelo, elige seleccionarlo de una lista y luego Google ChromeOS Flex. Elige la USB y presiona crear. Se borra todo lo que tenga."
+        },
+        "links": [
+          {
+            "name": "Create the USB installer",
+            "url": "https://support.google.com/chromeosflex/answer/11541904"
+          }
+        ]
+      },
+      "boot",
+      {
+        "title": {
+          "en": "Try it first",
+          "es": "Pruébalo primero"
+        },
+        "text": {
+          "en": "Choose Get started and then Try it first. It runs from the stick, a bit slowly, without touching the drive. Check the Wi-Fi, the sound and the touchpad.",
+          "es": "Elige Get started y luego Try it first. Corre desde la USB, un poco lento, sin tocar el disco. Revisa el Wi-Fi, el sonido y el touchpad."
+        }
+      },
+      {
+        "title": {
+          "en": "Install it",
+          "es": "Instálalo"
+        },
+        "text": {
+          "en": "Start again from the stick, choose Install ChromeOS Flex and confirm. The laptop turns itself off when it finishes. Take the stick out, turn it on and sign in with your Google account.",
+          "es": "Arranca otra vez desde la USB, elige Install ChromeOS Flex y confirma. La laptop se apaga sola al terminar. Saca la USB, enciéndela y entra con tu cuenta de Google."
+        },
+        "note": {
+          "en": "This is the step that erases the drive.",
+          "es": "Este es el paso que borra el disco."
+        },
+        "links": [
+          {
+            "name": "Install ChromeOS Flex",
+            "url": "https://support.google.com/chromeosflex/answer/11550703"
+          }
+        ]
+      }
+    ],
+    "official": {
+      "name": "ChromeOS Flex installation guide",
+      "url": "https://support.google.com/chromeosflex/answer/11552529"
+    }
   },
   "sources": [
     {
-      "what": "4 GB of RAM, 16 GB of storage, 64-bit Intel or AMD, made in 2010 or later",
+      "what": "4 GB of RAM, 16 GB of storage, 64-bit Intel or AMD. Hardware from 2012 or earlier is not supported and unlikely to work",
       "url": "https://support.google.com/chromeosflex/answer/11552529",
       "checked": "2026-12-30"
     }

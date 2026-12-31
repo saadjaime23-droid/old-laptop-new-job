@@ -25,9 +25,96 @@
     "en": "Do not expect Netflix or Disney+. The laptop also needs a video output your TV accepts.",
     "es": "No esperes Netflix ni Disney+. Además, la laptop necesita una salida de video que tu tele acepte."
   },
-  "first": {
-    "en": "Check that the laptop has HDMI, or an adapter for it.",
-    "es": "Revisa que la laptop tenga HDMI o un adaptador."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 2 GB or more",
+        "es": "Una USB de 2 GB o más"
+      },
+      {
+        "en": "Another computer with Windows or a Mac",
+        "es": "Otra computadora con Windows o una Mac"
+      },
+      {
+        "en": "An HDMI cable",
+        "es": "Un cable HDMI"
+      }
+    ],
+    "steps": [
+      "save",
+      {
+        "title": {
+          "en": "Make the USB stick",
+          "es": "Prepara la USB"
+        },
+        "text": {
+          "en": "Download the LibreELEC USB-SD Creator, choose the Generic version for Intel and AMD computers, choose the stick and press Write. Everything on it is erased.",
+          "es": "Descarga LibreELEC USB-SD Creator, elige la versión Generic para computadoras Intel y AMD, elige la USB y presiona Write. Se borra todo lo que tenga."
+        },
+        "links": [
+          {
+            "name": "LibreELEC USB-SD Creator",
+            "url": "https://wiki.libreelec.tv/installation/create-media"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Connect it to the TV",
+          "es": "Conéctala a la tele"
+        },
+        "text": {
+          "en": "Plug the HDMI cable in before you turn the laptop on, so it finds the TV's picture and sound.",
+          "es": "Conecta el cable HDMI antes de encender la laptop, para que encuentre la imagen y el sonido de la tele."
+        }
+      },
+      "boot",
+      {
+        "title": {
+          "en": "Install it",
+          "es": "Instálalo"
+        },
+        "text": {
+          "en": "Choose Quick Install and the laptop's drive, and confirm twice. When it finishes, take the stick out and restart.",
+          "es": "Elige Quick Install y el disco de la laptop, y confirma dos veces. Al terminar, saca la USB y reinicia."
+        },
+        "note": {
+          "en": "This is the step that erases the drive.",
+          "es": "Este es el paso que borra el disco."
+        }
+      },
+      {
+        "title": {
+          "en": "Answer the first questions",
+          "es": "Contesta las primeras preguntas"
+        },
+        "text": {
+          "en": "Choose the language, give it a name, connect it to your Wi-Fi and leave Samba turned on. With Samba you can copy files to it from another computer.",
+          "es": "Elige el idioma, ponle nombre, conéctala a tu Wi-Fi y deja prendido Samba. Con Samba puedes copiarle archivos desde otra computadora."
+        }
+      },
+      {
+        "title": {
+          "en": "Bring your videos and use your phone as a remote",
+          "es": "Lleva tus videos y usa tu celular de control"
+        },
+        "text": {
+          "en": "In Windows, open this address and copy your files into videos. Then install Kore, Kodi's official remote, on your phone.",
+          "es": "En Windows, abre esta dirección y copia tus archivos en videos. Luego instala Kore, el control oficial de Kodi, en tu celular."
+        },
+        "cmd": [
+          "\\\\LIBREELEC"
+        ],
+        "note": {
+          "en": "Use the name you gave it instead of LIBREELEC if you changed it.",
+          "es": "Si le pusiste otro nombre, úsalo en lugar de LIBREELEC."
+        }
+      }
+    ],
+    "official": {
+      "name": "LibreELEC installation",
+      "url": "https://wiki.libreelec.tv/installation"
+    }
   },
   "sources": [
     {

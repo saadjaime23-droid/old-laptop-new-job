@@ -26,9 +26,85 @@
     "en": "There is no parental control worth trusting out of the box. Keep it in a shared room.",
     "es": "No trae un control parental en el que confiar. Tenla en un cuarto de todos."
   },
-  "first": {
-    "en": "Install Linux Mint, then look for GCompris in its Software Manager.",
-    "es": "Instala Linux Mint y busca GCompris en su Gestor de software."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 8 GB or more",
+        "es": "Una USB de 8 GB o más"
+      },
+      {
+        "en": "Another computer that works",
+        "es": "Otra computadora que funcione"
+      }
+    ],
+    "steps": [
+      "save",
+      {
+        "step": "flash",
+        "what": {
+          "en": "Linux Mint, Cinnamon edition (or Xfce, which is lighter, if you have 4 GB of memory or less)",
+          "es": "Linux Mint, edición Cinnamon (o Xfce, que es más ligera, si tienes 4 GB de memoria o menos)"
+        },
+        "links": [
+          {
+            "name": "Linux Mint",
+            "url": "https://linuxmint.com/download.php"
+          }
+        ]
+      },
+      "boot",
+      {
+        "title": {
+          "en": "Try it before you decide",
+          "es": "Pruébalo antes de decidir"
+        },
+        "text": {
+          "en": "You get a complete desktop that runs from the stick, and your drive has not been touched. Connect to Wi-Fi, play a video, try the sound, the camera and the touchpad.",
+          "es": "Verás un escritorio completo que corre desde la USB, sin tocar tu disco. Conéctate al Wi-Fi, pon un video y prueba el sonido, la cámara y el touchpad."
+        }
+      },
+      {
+        "title": {
+          "en": "Install it",
+          "es": "Instálalo"
+        },
+        "text": {
+          "en": "Open Install Linux Mint on the desktop. Choose your language, tick the multimedia codecs, and choose Erase disk and install Linux Mint. Create your user and wait. When it asks, restart and take the stick out.",
+          "es": "Abre Install Linux Mint en el escritorio. Elige tu idioma, marca los códecs multimedia y escoge borrar el disco e instalar Linux Mint. Crea tu usuario y espera. Cuando lo pida, reinicia y saca la USB."
+        },
+        "note": {
+          "en": "This is the step that erases the drive.",
+          "es": "Este es el paso que borra el disco."
+        }
+      },
+      {
+        "title": {
+          "en": "Add the games",
+          "es": "Agrega los juegos"
+        },
+        "text": {
+          "en": "Open Software Manager, search for GCompris and press Install. Or paste this in a terminal.",
+          "es": "Abre el Gestor de software, busca GCompris y presiona Instalar. O pega esto en una terminal."
+        },
+        "cmd": [
+          "sudo apt update && sudo apt install -y gcompris-qt"
+        ]
+      },
+      {
+        "title": {
+          "en": "Give the kid their own account",
+          "es": "Dale su propia cuenta"
+        },
+        "text": {
+          "en": "In the menu, open Users and Groups and add a standard account. It can play and write, but it cannot install programs or change yours.",
+          "es": "En el menú, abre Usuarios y grupos y agrega una cuenta estándar. Puede jugar y escribir, pero no instalar programas ni cambiar los tuyos."
+        }
+      }
+    ],
+    "official": {
+      "name": "GCompris",
+      "url": "https://gcompris.net"
+    }
   },
   "sources": [
     {

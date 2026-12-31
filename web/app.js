@@ -3,9 +3,10 @@ import { blank, parseCode, ramLimit, read, toCode } from './spec.js';
 import { CAN, bestUpgrade, countJobs, judgeAll } from './judge.js';
 import { TILES, lidSvg, stickerSvg } from './stickers.js';
 import { driver, meter, ramPart, screws, ssdPart, warningSvg } from './bench.js';
+import { BRANDS, brandOf, guideFor } from './guide.js';
 import { cardSvg } from './card.js';
 
-const { jobs, readers, fonts } = globalThis.OLD_LAPTOP;
+const { jobs, shared, readers, fonts } = globalThis.OLD_LAPTOP;
 const EXAMPLE = 'Dell Inspiron 1525 Core 2 Duo T7250 2GB 160GB HDD 2008';
 
 const $ = (sel) => document.querySelector(sel);
@@ -91,8 +92,8 @@ function jobRow(r, full) {
 <div class="what"><h3>${esc(job.name[l])}</h3><p class="pitch">${esc(text.pitch[l])}</p>
 <p class="fit">${meter({ great: 3, fits: 2, limited: 1 }[status])}<span><b>${t().status[status]}.</b> ${esc(why)}${job.alwaysOn ? ` ${t().alwaysOn}.` : ''}</span></p></div>
 <dl><div><dt>${t().use}</dt><dd class="use"><a href="${esc(text.use.url)}" target="_blank" rel="noreferrer">${esc(text.use.name)}</a></dd></div>
-<div><dt>${t().first}</dt><dd>${esc((text.first ?? job.first)[l])}</dd></div>
 <div><dt>${t().catch}</dt><dd>${esc(text.catch[l])}</dd></div></dl>
+<button type="button" class="setup" data-guide="${job.id}">${t().setup}<span>${t().steps(text.setup.steps.length)}</span></button>
 <details class="sources"><summary>${t().sources}</summary><ul>${job.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.what)}</a>, ${t().checked(x.checked)}</li>`).join('')}</ul></details></article>`;
 }
 
@@ -191,7 +192,74 @@ async function share() {
   dialog.showModal();
 }
 
+/* ---------- step by step ---------- */
+const guide = { id: null, brand: undefined, user: remember.get('user') ?? '', ip: remember.get('ip') ?? '' };
+const doneSteps = (id) => new Set((remember.get(`done:${id}`) ?? '').split(',').filter(Boolean).map(Number));
+
+/** {user} and {ip} become what the person wrote, or a mark that something is missing. */
+const filled = (cmd, html) => {
+  const put = (value, word) => (value ? (html ? esc(value) : value) : html ? `<mark>${word}</mark>` : word);
+  return (html ? esc(cmd) : cmd).replaceAll('{user}', put(guide.user, t().fillUser)).replaceAll('{ip}', put(guide.ip, t().fillIp));
+};
+
+function command(cmd, at) {
+  const address = /^https?:/.test(cmd) && (guide.ip || !cmd.includes('{ip}'));
+  const shownCmd = filled(cmd, true);
+  return `<div class="cmd"><pre tabindex="0"><code>${address ? `<a href="${esc(filled(cmd))}" target="_blank" rel="noreferrer">${shownCmd}</a>` : shownCmd}</code></pre><button type="button" data-cmd="${at}">${t().copy}</button></div>`;
+}
+
+function drawGuide() {
+  const l = state.lang;
+  const job = jobs.find((j) => j.id === guide.id);
+  const spec = improved();
+  const limited = judgeAll([job], spec)[0].status === 'limited';
+  if (guide.brand === undefined) guide.brand = spec.mac ? 'Mac' : brandOf(spec.model);
+  const g = guideFor(job, { shared, spec, lang: l, words: t(), limited, brand: guide.brand });
+  guide.steps = g.steps;
+  const done = doneSteps(job.id);
+  const count = g.steps.filter((_, i) => done.has(i)).length;
+  const [back, ink] = TILES[job.id];
+  const box = (key, label, hint) => `<label>${label}<input data-fill="${key}" value="${esc(guide[key])}" placeholder="${hint}" autocomplete="off" autocapitalize="none" spellcheck="false"></label>`;
+  const dialog = $('#guide');
+  dialog.style.cssText = `--c:${back};--t:${ink}`;
+  dialog.setAttribute('aria-label', t().guideTitle(job.name[l]));
+  dialog.innerHTML = `<div class="cover">${stickerSvg(job.id, l)}<div><h2>${esc(t().guideTitle(job.name[l]))}</h2><p class="count" role="status">${t().done(count, g.steps.length)}</p><progress max="${g.steps.length}" value="${count}" aria-hidden="true"></progress></div><button type="button" class="shut" data-shut>${t().close}</button></div>
+<div class="phone"><p>${t().phone}</p><button type="button" class="plain" id="copy-guide">${t().copyGuide}</button><button type="button" class="plain" id="print-guide">${t().print}</button></div>
+<section class="ready"><h3>${t().ready}</h3><ul>${g.need.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>
+<ol class="steps">${g.steps.map((s, i) => `<li class="${done.has(i) ? 'did' : ''}"><label class="tick"><input type="checkbox" data-step="${i}" aria-label="${esc(t().tick(i + 1))}"${done.has(i) ? ' checked' : ''}><span aria-hidden="true">${i + 1}</span></label><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+${s.brand ? `<label class="brand">${t().brand}<select id="brand"><option value="">${t().otherBrand}</option>${BRANDS.map(([b]) => `<option${b === guide.brand ? ' selected' : ''}>${b}</option>`).join('')}</select></label>` : ''}
+${s.fill ? `<div class="fill">${s.fill === 'ip' ? '' : box('user', t().user, l === 'es' ? 'maria' : 'mary')}${box('ip', t().address, '192.168.1.50')}</div>` : ''}
+${s.cmd.map((c, k) => command(c, `${i}-${k}`)).join('')}${s.note ? `<p class="aside">${esc(s.note)}</p>` : ''}${s.links.length ? `<p class="go">${s.links.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.name)}</a>`).join('')}</p>` : ''}</div></li>`).join('')}</ol>
+<section class="stuck"><h3>${t().stuckTitle}</h3><dl>${t().stuck.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="go"><a href="${esc(g.official.url)}" target="_blank" rel="noreferrer">${t().official}: ${esc(g.official.name)}</a><a href="${REPO}/issues/new?template=tried-it.yml" target="_blank" rel="noreferrer">${t().tellUs}</a></p></section>`;
+}
+
+const address = (extra = '') => `${state.example ? '' : toCode(state.spec)}${extra}`.replace(/^&/, '');
+const setAddress = (hash) => { try { history.replaceState(null, '', hash ? `#${hash}` : location.pathname + location.search); } catch { /* a frame without its own address */ } };
+
+function openGuide(id) {
+  if (!jobs.some((j) => j.id === id)) return;
+  Object.assign(guide, { id, brand: undefined });
+  drawGuide();
+  const dialog = $('#guide');
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  dialog.focus({ preventScroll: true });
+  setAddress(address(`&setup=${id}`));
+}
+const asksForGuide = () => location.hash.match(/[#&]setup=(\w+)/)?.[1];
+
 /* ---------- events ---------- */
+$('#guide').addEventListener('close', () => setAddress(address()));
+
+document.addEventListener('input', (e) => {
+  const key = e.target.dataset?.fill;
+  if (!key) return;
+  guide[key] = e.target.value.trim().replace(/[^\w.:-]/g, '');
+  remember.set(key, guide[key]);
+  // Only the commands change, so the person can go on typing.
+  guide.steps.forEach((s, i) => s.cmd.forEach((c, k) => { document.querySelector(`[data-cmd="${i}-${k}"]`).closest('.cmd').outerHTML = command(c, `${i}-${k}`); }));
+});
+
 document.addEventListener('submit', (e) => {
   e.preventDefault();
   const typed = $('#laptop').value.trim();
@@ -203,6 +271,23 @@ document.addEventListener('submit', (e) => {
 });
 
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'brand') {
+    guide.brand = e.target.value || null;
+    const { scrollTop } = $('#guide');
+    drawGuide();
+    $('#guide').scrollTop = scrollTop;
+    return $('#brand').focus({ preventScroll: true });
+  }
+  if (e.target.dataset?.step) {
+    const done = doneSteps(guide.id);
+    done[e.target.checked ? 'add' : 'delete'](Number(e.target.dataset.step));
+    remember.set(`done:${guide.id}`, [...done].join());
+    e.target.closest('li').classList.toggle('did', e.target.checked);
+    const count = document.querySelectorAll('#guide .did').length;
+    $('#guide .count').textContent = t().done(count, guide.steps.length);
+    $('#guide progress').value = count;
+    return;
+  }
   const key = e.target.dataset?.field;
   if (!key) return;
   const raw = e.target.value;
@@ -223,8 +308,13 @@ document.addEventListener('toggle', (e) => { if (e.target.matches?.('.reader')) 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  const { lang, tab, ram } = b.dataset;
-  if (lang) { state.lang = lang; remember.set('lang', lang); render({ keepFocus: true }); }
+  const { lang, tab, ram, cmd } = b.dataset;
+  if (b.dataset.guide) openGuide(b.dataset.guide);
+  else if ('shut' in b.dataset) $('#guide').close();
+  else if (cmd) { const [i, k] = cmd.split('-'); copy(filled(guide.steps[i].cmd[k]), b); }
+  else if (b.id === 'copy-guide') copy(`${SITE}${state.lang === 'es' ? '?lang=es' : ''}#${address(`&setup=${guide.id}`)}`, b);
+  else if (b.id === 'print-guide') print();
+  else if (lang) { state.lang = lang; remember.set('lang', lang); render({ keepFocus: true }); }
   else if (tab) { state.tab = tab; render({ keepFocus: true }); }
   else if (ram) { state.extra.ram = state.extra.ram === Number(ram) ? null : Number(ram); render({ keepFocus: true }); }
   else if ('ssd' in b.dataset) { state.extra.ssd = !state.extra.ssd; render({ keepFocus: true }); }
@@ -236,9 +326,11 @@ document.addEventListener('click', (e) => {
 
 window.addEventListener('hashchange', () => {
   const spec = fromAddress();
-  if (!spec) return; // a sticker link, such as #job-photos
+  if (!spec) return asksForGuide() ? openGuide(asksForGuide()) : undefined; // or a sticker link, such as #job-photos
   Object.assign(state, { spec, example: false, extra: { ram: null, ssd: false } });
   render();
+  if (asksForGuide()) openGuide(asksForGuide());
 });
 
 render();
+if (asksForGuide()) openGuide(asksForGuide());

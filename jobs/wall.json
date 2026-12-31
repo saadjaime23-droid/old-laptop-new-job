@@ -28,9 +28,103 @@
     "en": "Not if the battery is swollen or gets hot. Take the battery out if it comes off.",
     "es": "No lo hagas si la batería está inflada o se calienta. Quítale la batería si se puede."
   },
-  "first": {
-    "en": "Open the page you want in a browser and press F11 for full screen.",
-    "es": "Abre la página que quieras en un navegador y presiona F11 para verla completa."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 4 GB or more",
+        "es": "Una USB de 4 GB o más"
+      },
+      {
+        "en": "Another computer that works",
+        "es": "Otra computadora que funcione"
+      },
+      {
+        "en": "A place near an outlet",
+        "es": "Un lugar cerca de un contacto"
+      }
+    ],
+    "steps": [
+      {
+        "title": {
+          "en": "Look at the battery first",
+          "es": "Primero mira la batería"
+        },
+        "text": {
+          "en": "This laptop will be plugged in all day. If the battery comes off, take it off. If it is swollen or gets hot, do not go on.",
+          "es": "Esta laptop va a estar conectada todo el día. Si la batería se puede quitar, quítasela. Si está inflada o se calienta, no sigas."
+        }
+      },
+      "save",
+      {
+        "step": "flash",
+        "what": {
+          "en": "antiX full, 64-bit",
+          "es": "antiX full, de 64 bits"
+        },
+        "what32": {
+          "en": "antiX full, 32-bit, the one for a processor like yours",
+          "es": "antiX full, de 32 bits, la que va con un procesador como el tuyo"
+        },
+        "links": [
+          {
+            "name": "antiX",
+            "url": "https://antixlinux.com/download/"
+          }
+        ]
+      },
+      "boot",
+      {
+        "title": {
+          "en": "Try it before you decide",
+          "es": "Pruébalo antes de decidir"
+        },
+        "text": {
+          "en": "If it asks, the user is demo and the password is demo. It runs from the stick without touching the drive. Check the keyboard, the screen and the Wi-Fi.",
+          "es": "Si lo pide, el usuario es demo y la contraseña es demo. Corre desde la USB sin tocar el disco. Revisa el teclado, la pantalla y el Wi-Fi."
+        }
+      },
+      {
+        "title": {
+          "en": "Install it",
+          "es": "Instálalo"
+        },
+        "text": {
+          "en": "Open the installer on the desktop. If it asks for the administrator password, it is root. Choose the automatic installation on the whole drive, create your user, and restart without the stick.",
+          "es": "Abre el instalador en el escritorio. Si pide la contraseña de administrador, es root. Elige la instalación automática en todo el disco, crea tu usuario y reinicia sin la USB."
+        },
+        "note": {
+          "en": "This is the step that erases the drive.",
+          "es": "Este es el paso que borra el disco."
+        }
+      },
+      {
+        "title": {
+          "en": "Keep the screen awake",
+          "es": "Que la pantalla no se apague"
+        },
+        "text": {
+          "en": "Open a terminal and paste this. It lasts until you restart.",
+          "es": "Abre una terminal y pega esto. Dura hasta que reinicies."
+        },
+        "cmd": [
+          "xset s off -dpms"
+        ]
+      },
+      {
+        "title": {
+          "en": "Put your page up",
+          "es": "Pon tu página"
+        },
+        "text": {
+          "en": "Open the browser with your calendar, a shared photo album or the weather, and press F11 to fill the screen. Press it again to get out.",
+          "es": "Abre el navegador con tu calendario, un álbum de fotos compartido o el clima, y presiona F11 para llenar la pantalla. Presiónala otra vez para salir."
+        }
+      }
+    ],
+    "official": {
+      "name": "antiX FAQ",
+      "url": "https://robin-antix.codeberg.page/antiX-FAQ/antiX26/"
+    }
   },
   "sources": [
     {

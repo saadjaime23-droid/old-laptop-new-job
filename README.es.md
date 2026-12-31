@@ -16,7 +16,8 @@ No se instala nada. Es una sola página web y funciona en tu celular.
 
 ## Qué hace
 
-- **Le busca trabajo.** Respaldo de fotos, consola retro, cerebro de la casa, bloqueador de anuncios, primera compu para un niño: van 14. Cada uno dice qué instalar, por dónde empezar y cuál es la desventaja.
+- **Le busca trabajo.** Respaldo de fotos, consola retro, cerebro de la casa, bloqueador de anuncios, primera compu para un niño: van 14. Cada uno dice qué instalar y cuál es la desventaja.
+- **Te dice cómo dejarla lista.** Cada trabajo trae una guía paso a paso: qué archivo bajar, la tecla que abre el menú de arranque en tu marca de laptop y los comandos listos para copiar, ya con tu dirección. Ábrela en tu celular o imprímela, y marca los pasos conforme avanzas.
 - **Entiende como escribe la gente.** `ThinkPad T430 i5-3320M 8GB 500GB HDD`, `laptop 2009 3 gigas` o el texto de un anuncio de segunda mano.
 - **Te dice cuánto vale una mejora.** Elige una memoria o un SSD y mira qué stickers aparecen, antes de gastar.
 - **Dice que no, y por qué.**
@@ -24,7 +25,11 @@ No se instala nada. Es una sola página web y funciona en tu celular.
 - **Crea una imagen de tu tapa** para compartir.
 
 <p align="center">
-  <img src="docs/jobs.png" width="820" alt="Tres trabajos en bloques de color. Cada uno dice qué instalar, por dónde empezar y cuál es la desventaja.">
+  <img src="docs/guide.png" width="620" alt="La guía de respaldo de fotos: 12 pasos numerados con casillas, la tecla de arranque de una Lenovo y comandos con botón de copiar.">
+</p>
+
+<p align="center">
+  <img src="docs/jobs.png" width="820" alt="Tres trabajos en bloques de color. Cada uno dice qué instalar, cuál es la desventaja y tiene un botón que abre su guía.">
 </p>
 
 ## Si no sabes qué tiene

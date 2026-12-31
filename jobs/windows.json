@@ -38,10 +38,6 @@
       "en": "Only with Windows 10, and only until October 12, 2027, when its free security updates end.",
       "es": "Solo con Windows 10, y solo hasta el 12 de octubre de 2027, cuando terminan sus actualizaciones de seguridad gratuitas."
     },
-    "first": {
-      "en": "Open Settings, Windows Update, and enroll in Extended Security Updates.",
-      "es": "Abre Configuración, Windows Update, e inscríbete en las actualizaciones de seguridad extendidas."
-    },
     "use": {
       "name": "Windows 10, with Extended Security Updates",
       "url": "https://www.microsoft.com/en-us/windows/extended-security-updates"
@@ -49,15 +45,119 @@
     "catch": {
       "en": "After that date nobody fixes its security holes. Plan the move to another system before then.",
       "es": "Después de esa fecha nadie corrige sus fallas de seguridad. Planea el cambio a otro sistema antes."
+    },
+    "setup": {
+      "need": [
+        {
+          "en": "Internet and the charger",
+          "es": "Internet y el cargador"
+        },
+        {
+          "en": "A Microsoft account",
+          "es": "Una cuenta de Microsoft"
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "en": "Check your version",
+            "es": "Revisa tu versión"
+          },
+          "text": {
+            "en": "Press the Windows key and R, type winver and press Enter. It has to say version 22H2. If it does not, install every update first.",
+            "es": "Presiona la tecla Windows y R, escribe winver y presiona Enter. Tiene que decir versión 22H2. Si no, primero instala todas las actualizaciones."
+          }
+        },
+        {
+          "title": {
+            "en": "Install everything pending",
+            "es": "Instala todo lo pendiente"
+          },
+          "text": {
+            "en": "Open Settings, Update & Security, Windows Update. Press Check for updates, install what appears and restart. Repeat until there is nothing left.",
+            "es": "Abre Configuración, Actualización y seguridad, Windows Update. Presiona Buscar actualizaciones, instala lo que salga y reinicia. Repite hasta que no quede nada."
+          }
+        },
+        {
+          "title": {
+            "en": "Enroll",
+            "es": "Inscríbela"
+          },
+          "text": {
+            "en": "On that same screen, press Enroll now. It costs nothing if you let Windows Backup sync your settings. The other two ways are 1,000 Microsoft Rewards points or one payment of 30 US dollars.",
+            "es": "En esa misma pantalla, presiona Inscribirse ahora. No cuesta nada si dejas que Copias de seguridad de Windows sincronice tu configuración. Las otras dos formas son 1,000 puntos de Microsoft Rewards o un pago único de 30 dólares."
+          }
+        },
+        {
+          "title": {
+            "en": "Put a date on the goodbye",
+            "es": "Ponle fecha al adiós"
+          },
+          "text": {
+            "en": "Security updates end on October 12, 2027. Write it in your calendar a month earlier, and choose another job from this page for the day after.",
+            "es": "Las actualizaciones de seguridad terminan el 12 de octubre de 2027. Anótalo en tu calendario un mes antes y elige otro trabajo de esta página para el día siguiente."
+          }
+        }
+      ],
+      "official": {
+        "name": "Windows 10 Extended Security Updates",
+        "url": "https://www.microsoft.com/en-us/windows/extended-security-updates"
+      }
     }
   },
   "catch": {
     "en": "The final word is Microsoft's PC Health Check app: it also looks for a TPM 2.0 chip, which we cannot see from here.",
     "es": "La última palabra la tiene la app Comprobación de estado del PC de Microsoft: también busca un chip TPM 2.0, que desde aquí no vemos."
   },
-  "first": {
-    "en": "Run PC Health Check from Microsoft.",
-    "es": "Corre la app Comprobación de estado del PC, de Microsoft."
+  "setup": {
+    "need": [
+      {
+        "en": "Internet and the charger",
+        "es": "Internet y el cargador"
+      }
+    ],
+    "steps": [
+      {
+        "title": {
+          "en": "Ask Microsoft's own app",
+          "es": "Pregúntale a la app de Microsoft"
+        },
+        "text": {
+          "en": "Download PC Health Check from Microsoft's page, open it and press Check now. If it says the laptop meets the requirements, go on.",
+          "es": "Descarga Comprobación de estado del PC desde la página de Microsoft, ábrela y presiona Comprobar ahora. Si dice que la laptop cumple, sigue."
+        },
+        "links": [
+          {
+            "name": "Windows 11 requirements",
+            "url": "https://www.microsoft.com/windows/windows-11-specifications"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Get your files out, just in case",
+          "es": "Saca tus archivos, por si acaso"
+        },
+        "text": {
+          "en": "The upgrade keeps your programs and files, but copy the important ones somewhere else before you start.",
+          "es": "La actualización conserva tus programas y archivos, pero copia los importantes a otro lado antes de empezar."
+        }
+      },
+      {
+        "title": {
+          "en": "Install the upgrade",
+          "es": "Instala la actualización"
+        },
+        "text": {
+          "en": "Open Settings, Update & Security, Windows Update and press Check for updates. When Windows 11 appears, press Download and install. Leave it plugged in: it restarts several times.",
+          "es": "Abre Configuración, Actualización y seguridad, Windows Update y presiona Buscar actualizaciones. Cuando aparezca Windows 11, presiona Descargar e instalar. Déjala conectada: se reinicia varias veces."
+        }
+      }
+    ],
+    "official": {
+      "name": "Windows 11 requirements",
+      "url": "https://www.microsoft.com/windows/windows-11-specifications"
+    }
   },
   "sources": [
     {

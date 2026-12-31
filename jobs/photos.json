@@ -41,9 +41,153 @@
     "en": "One laptop is one copy. Keep a second one somewhere else before you delete anything.",
     "es": "Una laptop es una sola copia. Ten otra en otro lado antes de borrar nada."
   },
-  "first": {
-    "en": "Install Debian or Ubuntu Server and Docker, then follow Immich's quick start.",
-    "es": "Instala Debian o Ubuntu Server y Docker, y sigue la guía rápida de Immich."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 2 GB or more",
+        "es": "Una USB de 2 GB o más"
+      },
+      {
+        "en": "Another computer that works",
+        "es": "Otra computadora que funcione"
+      },
+      {
+        "en": "A network cable to your router",
+        "es": "Un cable de red hasta tu módem"
+      },
+      {
+        "en": "Your phone",
+        "es": "Tu celular"
+      }
+    ],
+    "steps": [
+      "save",
+      {
+        "step": "flash",
+        "what": {
+          "en": "the small Debian installer (netinst)",
+          "es": "el instalador pequeño de Debian (netinst)"
+        },
+        "what32": {
+          "en": "Debian 12 for 32-bit computers (i386, netinst), the last one made for a processor like yours",
+          "es": "Debian 12 para computadoras de 32 bits (i386, netinst), la última hecha para un procesador como el tuyo"
+        },
+        "links": [
+          {
+            "name": "Debian",
+            "url": "https://www.debian.org/distrib/netinst"
+          }
+        ],
+        "links32": [
+          {
+            "name": "Debian 12 i386",
+            "url": "https://www.debian.org/releases/bookworm/debian-installer/"
+          }
+        ]
+      },
+      "boot",
+      "debian",
+      "ssh",
+      "lid",
+      {
+        "title": {
+          "en": "Install Docker",
+          "es": "Instala Docker"
+        },
+        "text": {
+          "en": "Docker runs Immich and the pieces it needs. This is Docker's own script.",
+          "es": "Docker corre Immich y las piezas que necesita. Este es el script de Docker."
+        },
+        "cmd": [
+          "sudo apt update && sudo apt install -y curl wget\ncurl -fsSL https://get.docker.com -o get-docker.sh\nsudo sh get-docker.sh"
+        ],
+        "note": {
+          "en": "Docker suggests this script for home and testing. Its longer way, for servers that matter, is in the link.",
+          "es": "Docker recomienda este script para casa y pruebas. En el enlace está su forma más larga, para servidores importantes."
+        },
+        "links": [
+          {
+            "name": "Docker on Debian",
+            "url": "https://docs.docker.com/engine/install/debian/"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Download Immich",
+          "es": "Descarga Immich"
+        },
+        "text": {
+          "en": "It is two files in a folder of their own.",
+          "es": "Son dos archivos en su propia carpeta."
+        },
+        "cmd": [
+          "mkdir -p ~/immich-app && cd ~/immich-app\nwget -O docker-compose.yml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml\nwget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env"
+        ]
+      },
+      {
+        "title": {
+          "en": "Change its password",
+          "es": "Cambia su contraseña"
+        },
+        "text": {
+          "en": "The first command puts a random password in the settings file. If your photos go on another drive, open the file with the second one and change UPLOAD_LOCATION to that folder.",
+          "es": "El primer comando pone una contraseña al azar en el archivo de configuración. Si tus fotos van en otro disco, abre el archivo con el segundo y cambia UPLOAD_LOCATION por esa carpeta."
+        },
+        "cmd": [
+          "cd ~/immich-app && sed -i \"s/^DB_PASSWORD=.*/DB_PASSWORD=$(tr -dc A-Za-z0-9 < /dev/urandom | head -c 24)/\" .env",
+          "nano ~/immich-app/.env"
+        ],
+        "note": {
+          "en": "Do this before the next step. Afterwards the password cannot be changed from here.",
+          "es": "Hazlo antes del siguiente paso. Después ya no se puede cambiar desde aquí."
+        }
+      },
+      {
+        "title": {
+          "en": "Start it",
+          "es": "Enciéndelo"
+        },
+        "text": {
+          "en": "The first time it downloads several gigabytes. From then on it starts by itself with the laptop.",
+          "es": "La primera vez descarga varios gigas. Después arranca solo junto con la laptop."
+        },
+        "cmd": [
+          "cd ~/immich-app && sudo docker compose up -d"
+        ]
+      },
+      {
+        "title": {
+          "en": "Create your account",
+          "es": "Crea tu cuenta"
+        },
+        "text": {
+          "en": "Open this address on your computer and press Getting Started. The first account is the administrator. From there you can create one for each person at home.",
+          "es": "Abre esta dirección en tu computadora y presiona Getting Started. La primera cuenta es la del administrador. Desde ahí puedes crear una para cada persona de la casa."
+        },
+        "cmd": [
+          "http://{ip}:2283"
+        ]
+      },
+      {
+        "title": {
+          "en": "Connect your phone",
+          "es": "Conecta tu celular"
+        },
+        "text": {
+          "en": "Install the Immich app, write that same address and sign in. Tap the cloud, choose your albums and turn the backup on.",
+          "es": "Instala la app de Immich, escribe esa misma dirección y entra. Toca la nube, elige tus álbumes y activa el respaldo."
+        },
+        "note": {
+          "en": "Do not delete photos from your phone yet. One laptop is one copy: keep a second one on another drive, in another place.",
+          "es": "Todavía no borres las fotos del celular. Una laptop es una sola copia: guarda otra en otro disco y en otro lugar."
+        }
+      }
+    ],
+    "official": {
+      "name": "Immich installation",
+      "url": "https://docs.immich.app/install/docker-compose"
+    }
   },
   "sources": [
     {

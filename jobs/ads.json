@@ -24,9 +24,126 @@
     "en": "While it is off, nobody has internet unless you set a second DNS. It does not remove YouTube ads.",
     "es": "Si se apaga, nadie tiene internet a menos que pongas un segundo DNS. No quita los anuncios de YouTube."
   },
-  "first": {
-    "en": "Install Debian without a desktop. A 32-bit laptop needs Debian 12, the last one made for it.",
-    "es": "Instala Debian sin escritorio. Si es de 32 bits necesita Debian 12, la última que salió para esas."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 2 GB or more",
+        "es": "Una USB de 2 GB o más"
+      },
+      {
+        "en": "Another computer that works",
+        "es": "Otra computadora que funcione"
+      },
+      {
+        "en": "A network cable to your router",
+        "es": "Un cable de red hasta tu módem"
+      },
+      {
+        "en": "The password of your router",
+        "es": "La contraseña de tu módem"
+      }
+    ],
+    "steps": [
+      "save",
+      {
+        "step": "flash",
+        "what": {
+          "en": "the small Debian installer (netinst)",
+          "es": "el instalador pequeño de Debian (netinst)"
+        },
+        "what32": {
+          "en": "Debian 12 for 32-bit computers (i386, netinst), the last one made for a processor like yours",
+          "es": "Debian 12 para computadoras de 32 bits (i386, netinst), la última hecha para un procesador como el tuyo"
+        },
+        "links": [
+          {
+            "name": "Debian",
+            "url": "https://www.debian.org/distrib/netinst"
+          }
+        ],
+        "links32": [
+          {
+            "name": "Debian 12 i386",
+            "url": "https://www.debian.org/releases/bookworm/debian-installer/"
+          }
+        ]
+      },
+      "boot",
+      "debian",
+      "ssh",
+      "lid",
+      {
+        "title": {
+          "en": "Install Pi-hole",
+          "es": "Instala Pi-hole"
+        },
+        "text": {
+          "en": "It asks a few questions in blue screens. The suggested answers are fine: press Enter on each. The last screen shows a password. Write it down.",
+          "es": "Hace algunas preguntas en pantallas azules. Las respuestas sugeridas están bien: presiona Enter en cada una. La última pantalla muestra una contraseña. Anótala."
+        },
+        "cmd": [
+          "sudo apt update && sudo apt install -y curl\ncurl -sSL https://install.pi-hole.net | bash"
+        ],
+        "note": {
+          "en": "To read the script before you run it, or to install it another way, see the official guide.",
+          "es": "Si quieres leer el script antes de correrlo, o instalarlo de otra forma, ve la guía oficial."
+        }
+      },
+      {
+        "title": {
+          "en": "Test it with one device",
+          "es": "Pruébalo con un solo equipo"
+        },
+        "text": {
+          "en": "On your computer, change the DNS server of your connection to this address and visit a page full of ads. If it works, go on.",
+          "es": "En tu computadora, cambia el servidor DNS de tu conexión por esta dirección y visita una página llena de anuncios. Si funciona, sigue."
+        },
+        "cmd": [
+          "{ip}"
+        ]
+      },
+      {
+        "title": {
+          "en": "Turn it on for the whole house",
+          "es": "Actívalo en toda la casa"
+        },
+        "text": {
+          "en": "Enter your router's settings, find DNS inside the DHCP or local network section, and write that same address. Turn each device's Wi-Fi off and on to make it notice.",
+          "es": "Entra a la configuración de tu módem, busca DNS dentro de la sección de DHCP o red local y escribe esa misma dirección. Apaga y prende el Wi-Fi de cada equipo para que se entere."
+        },
+        "note": {
+          "en": "Some routers from internet companies do not let you change it. Then turn off the router's DHCP and turn on Pi-hole's.",
+          "es": "Algunos módems de las compañías no dejan cambiarlo. En ese caso, apaga el DHCP del módem y prende el de Pi-hole."
+        },
+        "links": [
+          {
+            "name": "After installing",
+            "url": "https://docs.pi-hole.net/main/post-install/"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "See what it blocks",
+          "es": "Mira lo que bloquea"
+        },
+        "text": {
+          "en": "This page shows every request. If a site stops working, find it in the Query Log and allow it.",
+          "es": "Esta página muestra cada petición. Si un sitio deja de funcionar, búscalo en Query Log y permítelo."
+        },
+        "cmd": [
+          "http://{ip}/admin"
+        ],
+        "note": {
+          "en": "If you unplug the laptop one day, first put your router's DNS back as it was, or nobody will have internet.",
+          "es": "Si un día desconectas la laptop, primero regresa el DNS del módem a como estaba, o nadie tendrá internet."
+        }
+      }
+    ],
+    "official": {
+      "name": "Pi-hole documentation",
+      "url": "https://docs.pi-hole.net/main/basic-install/"
+    }
   },
   "sources": [
     {

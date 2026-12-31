@@ -26,9 +26,122 @@
     "en": "It wants a disk of its own for the system. Keep your files on a second drive, such as a USB one.",
     "es": "Quiere un disco solo para el sistema. Guarda tus archivos en otro, por ejemplo uno USB."
   },
-  "first": {
-    "en": "Connect the laptop to the router with a cable. Wi-Fi will feel slow for this.",
-    "es": "Conecta la laptop al módem con un cable. Por Wi-Fi se va a sentir lento."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 2 GB or more",
+        "es": "Una USB de 2 GB o más"
+      },
+      {
+        "en": "Another computer that works",
+        "es": "Otra computadora que funcione"
+      },
+      {
+        "en": "A network cable to your router",
+        "es": "Un cable de red hasta tu módem"
+      },
+      {
+        "en": "A second drive for your files, such as a USB one",
+        "es": "Un segundo disco para tus archivos, por ejemplo uno USB"
+      }
+    ],
+    "steps": [
+      "save",
+      {
+        "step": "flash",
+        "what": {
+          "en": "the openmediavault ISO",
+          "es": "el ISO de openmediavault"
+        },
+        "links": [
+          {
+            "name": "openmediavault",
+            "url": "https://www.openmediavault.org/download.html"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Unplug every other drive",
+          "es": "Desconecta los demás discos"
+        },
+        "text": {
+          "en": "Leave only the laptop's own drive and the network cable. The installer takes the whole first drive it finds and does not ask twice.",
+          "es": "Deja solo el disco de la laptop y el cable de red. El instalador usa completo el primer disco que encuentra y no pregunta dos veces."
+        }
+      },
+      "boot",
+      {
+        "title": {
+          "en": "Install it",
+          "es": "Instálalo"
+        },
+        "text": {
+          "en": "Choose Install, your language and a root password, and write that password down. When it finishes, take the stick out and restart.",
+          "es": "Elige Install, tu idioma y una contraseña de root, y anótala. Al terminar, saca la USB y reinicia."
+        },
+        "note": {
+          "en": "This is the step that erases the drive.",
+          "es": "Este es el paso que borra el disco."
+        }
+      },
+      {
+        "title": {
+          "en": "Open its control panel",
+          "es": "Abre su panel de control"
+        },
+        "text": {
+          "en": "The laptop's screen shows its address. Write it in the box below and open it from your computer. The user is admin and the password is openmediavault.",
+          "es": "La pantalla de la laptop muestra su dirección. Escríbela en la casilla de abajo y ábrela desde tu computadora. El usuario es admin y la contraseña es openmediavault."
+        },
+        "cmd": [
+          "http://{ip}"
+        ],
+        "note": {
+          "en": "Change that password before anything else, in the user menu at the top right. Everybody knows the original.",
+          "es": "Cambia esa contraseña antes que nada, en el menú de usuario de arriba a la derecha. La original la conoce todo el mundo."
+        },
+        "fill": "ip"
+      },
+      {
+        "title": {
+          "en": "Prepare the drive for your files",
+          "es": "Prepara el disco para tus archivos"
+        },
+        "text": {
+          "en": "Plug the second drive in. In Storage, File Systems, create an ext4 one on it and mount it. This erases that drive. Then in Storage, Shared Folders, create a folder there.",
+          "es": "Conecta el segundo disco. En Almacenamiento, Sistemas de archivos, crea uno ext4 en él y móntalo. Esto borra ese disco. Luego, en Carpetas compartidas, crea una carpeta ahí."
+        }
+      },
+      {
+        "title": {
+          "en": "Share it",
+          "es": "Compártela"
+        },
+        "text": {
+          "en": "In Users, create one for each person and give them permission on the folder. In Services, SMB/CIFS, enable it and add your folder in Shares. Press Apply every time the yellow notice appears.",
+          "es": "En Usuarios, crea uno por persona y dale permiso sobre la carpeta. En Servicios, SMB/CIFS, actívalo y agrega tu carpeta en Compartidos. Presiona Aplicar cada vez que salga el aviso amarillo."
+        }
+      },
+      {
+        "title": {
+          "en": "Use it from any device",
+          "es": "Úsalo desde cualquier equipo"
+        },
+        "text": {
+          "en": "On Windows, paste the first line in File Explorer's address bar. On a Mac, in Finder press Command and K and paste the second.",
+          "es": "En Windows, pega la primera línea en la barra del Explorador de archivos. En Mac, en Finder presiona Comando y K y pega la segunda."
+        },
+        "cmd": [
+          "\\\\{ip}",
+          "smb://{ip}"
+        ]
+      }
+    ],
+    "official": {
+      "name": "openmediavault documentation",
+      "url": "https://docs.openmediavault.org/en/8.x/installation/via_iso.html"
+    }
   },
   "sources": [
     {

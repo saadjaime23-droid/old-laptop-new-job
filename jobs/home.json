@@ -29,9 +29,93 @@
     "en": "It takes over the whole laptop, and it has to stay on.",
     "es": "Ocupa la laptop completa y tiene que quedarse encendida."
   },
-  "first": {
-    "en": "Turn off Secure Boot in the laptop's setup screen before you install it.",
-    "es": "Desactiva Secure Boot en la configuración de arranque antes de instalarlo."
+  "setup": {
+    "need": [
+      {
+        "en": "A USB stick of 4 GB or more",
+        "es": "Una USB de 4 GB o más"
+      },
+      {
+        "en": "Another computer that works",
+        "es": "Otra computadora que funcione"
+      },
+      {
+        "en": "A network cable to your router",
+        "es": "Un cable de red hasta tu módem"
+      }
+    ],
+    "steps": [
+      "save",
+      {
+        "title": {
+          "en": "Make the USB stick",
+          "es": "Prepara la USB"
+        },
+        "text": {
+          "en": "On a computer that works, open Home Assistant's page and download the Home Assistant Installer. In it, choose Mini PC or other computer, then Create a USB installer, and choose the stick. Everything on it is erased.",
+          "es": "En una computadora que funcione, abre la página de Home Assistant y descarga el Home Assistant Installer. Ahí elige Mini PC or other computer, luego Create a USB installer, y elige la USB. Se borra todo lo que tenga."
+        },
+        "links": [
+          {
+            "name": "Home Assistant Installer",
+            "url": "https://www.home-assistant.io/installation/generic-x86-64"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Prepare the laptop's settings",
+          "es": "Prepara los ajustes de la laptop"
+        },
+        "text": {
+          "en": "Turn it on and enter its setup. {setupkey} Set the boot mode to UEFI, turn Secure Boot off and allow starting from USB. Save and exit, usually with F10.",
+          "es": "Enciéndela y entra a su configuración. {setupkey} Pon el modo de arranque en UEFI, apaga Secure Boot y permite arrancar desde USB. Guarda y sal, casi siempre con F10."
+        }
+      },
+      "boot",
+      {
+        "title": {
+          "en": "Install it",
+          "es": "Instálalo"
+        },
+        "text": {
+          "en": "Choose the laptop's drive and then Erase and install. Take the stick out when it finishes, connect the network cable and turn it on.",
+          "es": "Elige el disco de la laptop y luego Erase and install. Saca la USB cuando termine, conecta el cable de red y enciéndela."
+        },
+        "note": {
+          "en": "This is the step that erases the drive. Check that you did not choose another one.",
+          "es": "Este es el paso que borra el disco. Revisa que no hayas elegido otro."
+        }
+      },
+      {
+        "title": {
+          "en": "Create your home",
+          "es": "Crea tu casa"
+        },
+        "text": {
+          "en": "Give it about 20 minutes to get ready. Then open the first address from your computer. If it does not answer, try the second.",
+          "es": "Dale unos 20 minutos para prepararse. Luego abre la primera dirección desde tu computadora. Si no contesta, prueba la segunda."
+        },
+        "cmd": [
+          "http://homeassistant.local",
+          "http://homeassistant.local:8123"
+        ]
+      },
+      {
+        "title": {
+          "en": "Leave the lid open",
+          "es": "Déjale la tapa abierta"
+        },
+        "text": {
+          "en": "Closing it can put the laptop to sleep, and your lights with it. Turn the screen's brightness all the way down instead.",
+          "es": "Al cerrarla se puede dormir, y tus luces con ella. Mejor baja el brillo de la pantalla al mínimo."
+        }
+      }
+    ],
+    "official": {
+      "name": "Home Assistant on generic x86-64",
+      "url": "https://www.home-assistant.io/installation/generic-x86-64"
+    }
   },
   "sources": [
     {
