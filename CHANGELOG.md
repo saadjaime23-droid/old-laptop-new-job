@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+It understands laptops the way people and shops describe them: `i5 8va gen`, `8th Gen Intel Core i5`, `16 de ram`, `ssd 480`, `3 gigas`, `512mb`, and slips such as `Lattitude` or `t 480`. Laptops that never had a spinning drive, such as the MacBook Air, are not given one.
+
 ## 0.5.0
 
 Each of the 14 guides now has a page of its own, in English and Spanish, that you can link, print or read without running anything: what the job needs, the steps, the boot key of every brand and where each requirement comes from. The Spanish version of the site has its own address, `/es/`.

@@ -25,6 +25,31 @@ test('Sizes in any order', () => {
   has('16GB RAM', { ram: 16, disk: null });
 });
 
+test('The way people and shops say it, in both languages', () => {
+  has('i5 8va gen 8 de ram ssd 480', { cpu: 'Intel Core i5 (gen 8)', year: 2017, ram: 8, disk: 480, ssd: true, win11: true });
+  has('Vendo laptop Dell core i3 6ta gen 4gb ram 500gb disco duro windows 10', { model: 'laptop Dell', year: 2015, ram: 4, disk: 500, ssd: false, win11: false });
+  has('laptop hp core i7 cuarta generación 16 gb ram 1 tera', { model: 'laptop hp', year: 2013, ram: 16, disk: 1000 });
+  has('Lenovo 8th Gen Intel Core i5, 16GB, 512GB SSD', { year: 2017, ram: 16, disk: 512, win11: true });
+  has('HP Pavilion i5 11a generación 8 RAM 256 SSD', { year: 2020, ram: 8, disk: 256, ssd: true });
+  has('i7 gen 10 16gb', { year: 2019, ram: 16 });
+  has('core i5 décima generación', { year: 2019, win11: true });
+  has('laptop hp de 2015 con 4 de ram', { model: 'laptop hp', year: 2015, ram: 4 });
+  has('laptop 2009 3 gigas', { year: 2009, ram: 3 });
+  has('Pentium 4 512mb 40gb', { ram: 0.5, disk: 40, arch: 'x86' });
+  has('Toshiba 2 gigas de ram 500 de disco', { ram: 2, disk: 500 });
+  has('MacBook Pro Retina mid 2014 16GB', { model: 'MacBook Pro Retina', year: 2014, ram: 16 });
+  // The generation of the laptop is not that of its processor.
+  has('ThinkPad T14 Gen 2 i5', { year: 2021, cpu: 'Intel Core i5' });
+  has('HP 14 con 4 de ram', { ram: 4, disk: null });
+});
+
+test('Slips of the finger', () => {
+  has('Dell Lattitude 7490', { model: 'Dell Latitude 7490', year: 2018 });
+  has('dell inspirion 3521', { year: 2013 });
+  has('think pad t 480', { model: 'ThinkPad t480', year: 2018 });
+  has('hp elite book 840 g3', { year: 2016 });
+});
+
 test('Processors: generation, year and what they can run', () => {
   const cpu = (t) => decodeCpu(t);
   assert.equal(cpu('Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz').year, 2017);
@@ -96,6 +121,16 @@ test('With only a year, the rest is filled with what was usual, and marked', () 
   const told = assume(read('Dell Latitude 7490 16GB 512GB SSD'));
   assert.deepEqual([told.spec.ram, told.spec.disk, told.guess.has('ram')], [16, 512, false]);
   assert.equal(assume(read('Acer Aspire One')).spec.arch, 'x86');
+});
+
+test('Laptops that never had a spinning drive are not given one', () => {
+  for (const name of ['MacBook Air 2015', 'Surface Pro 4', 'XPS 13 9360', 'X1 Carbon 5th']) assert.equal(assume(read(name)).spec.ssd, true, name);
+  assert.equal(assume(read('MacBook Pro 2012')).spec.ssd, false);
+});
+
+test('The generation survives the trip through the address', () => {
+  const spec = read('i5 8va gen 8 de ram');
+  assert.deepEqual([parseCode(toCode(spec)).cpu, parseCode(toCode(spec)).year], [spec.cpu, 2017]);
 });
 
 test('Without the year there is one question, and it depends on the laptop', () => {

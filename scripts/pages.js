@@ -176,7 +176,7 @@ ${main.list}
 ${second}
 <section class="stuck"><h2>${t.stuckTitle}</h2>${main.usb ? `<dl>${t.stuck.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}<p class="go">${link(main.official.url, `${t.official}: ${main.official.name}`)}${link(`${REPO}/issues/new?template=tried-it.yml`, t.tellUs)}</p></section>
 <section class="from"><h2>${t.sources}</h2><ul>${job.sources.map((s) => `<li><a href="${esc(s.url)}" lang="en">${esc(s.what)}</a>, ${t.checked(s.checked)}</li>`).join('')}</ul></section>
-<nav class="others"><h2>${w.more}</h2><ul class="guides">${jobs.filter((j) => j !== job).map((j) => `<li><a href="${root}${guidePath(j, lang)}">${stickerSvg(j.id, lang)}<span>${esc(j.name[lang])}</span></a></li>`).join('')}</ul></nav>
+<nav class="others" aria-labelledby="others"><h2 id="others">${w.more}</h2><ul class="guides">${jobs.filter((j) => j !== job).map((j) => `<li><a href="${root}${guidePath(j, lang)}">${stickerSvg(j.id, lang)}<span>${esc(j.name[lang])}</span></a></li>`).join('')}</ul></nav>
 </article>
 </main>
 <footer class="wrap foot"><span>${w.credit}</span><a href="${REPO}">${w.star}</a><a href="${REPO}/issues/new/choose">${w.wrong}</a></footer>

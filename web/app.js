@@ -169,13 +169,13 @@ function render({ keepFocus = false } = {}) {
 ${arm ? '' : `<div class="laptop">${lidSvg({ stuck, fresh, lang: l, title: esc(title), links: names })}${ask ? '' : `<button type="button" class="btn" id="open-share">${t().share}</button>`}</div>
 <div class="knobs">${fields(view)}${ask ? '' : whatIf(results, view.spec)}</div>`}</div>
 </main></div>${screws()}${driver()}</div>
-<div class="sheet">
+<section class="sheet" aria-label="${t().rest}">
 ${arm || ask ? '' : group('can', can, true) + group('ask', results.filter((r) => r.status === 'ask'), false) + group('upgrade', results.filter((r) => r.status === 'upgrade'), false) + group('no', results.filter((r) => r.status === 'no'), false, 'off')}
 <section class="before"><div class="wrap"><h2>${t().before_}</h2><dl class="tips">${t().tips.map(([a, b], i) => `<div>${warningSvg(i)}<dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
 <section class="wrap group"><h2>${t().goodbye}</h2><p class="bye">${t().goodbyeText}</p></section>
 <nav class="wrap group" aria-labelledby="all"><h2 id="all">${t().allGuides(jobs.length)}</h2><ul class="guides">${jobs.map((j) => `<li><a href="${homeOf(l)}${j.page[l].slug}/">${stickerSvg(j.id, l)}<span>${esc(j.page[l].title)}</span></a></li>`).join('')}</ul></nav>
 <footer class="wrap foot"><span>${t().foot}</span><a href="${REPO}/issues/new/choose">${t().wrong}</a><a href="${REPO}">${t().project}</a></footer>
-</div>`;
+</section>`;
 
   if (focus) {
     const key = Object.keys(focus)[0];
