@@ -1,7 +1,8 @@
 import { REPO, SITE, STRINGS, pickLanguage, size } from './strings.js';
 import { blank, parseCode, ramLimit, read, toCode } from './spec.js';
 import { CAN, bestUpgrade, countJobs, judgeAll } from './judge.js';
-import { lidSvg, stickerSvg } from './stickers.js';
+import { TILES, lidSvg, stickerSvg } from './stickers.js';
+import { driver, meter, ramPart, screws, ssdPart, warningSvg } from './bench.js';
 import { cardSvg } from './card.js';
 
 const { jobs, readers, fonts } = globalThis.OLD_LAPTOP;
@@ -63,8 +64,9 @@ function whatIf(results) {
   const changed = extra.ram || extra.ssd;
   const gain = countJobs(results) - countJobs(base);
   const line = changed ? (gain > 0 ? t().gain(gain) : t().noGain) : best ? t().best(best) : '';
-  const buttons = rams.map((n) => `<button type="button" class="opt" data-ram="${n}" aria-pressed="${extra.ram === n}">${t().withRam(n)}</button>`).join('') + (ssd ? `<button type="button" class="opt" data-ssd aria-pressed="${extra.ssd}">${t().withSsd}</button>` : '');
-  return `<div class="whatif">${buttons ? `<fieldset><legend>${t().whatIf}</legend>${buttons}</fieldset><output>${line}</output>` : ''}<button type="button" class="btn" id="open-share">${t().share}</button></div>
+  const buttons = rams.map((n) => `<button type="button" class="part" data-ram="${n}" aria-pressed="${extra.ram === n}">${ramPart(n)}<span>${t().withRam(n)}</span></button>`).join('') + (ssd ? `<button type="button" class="part ssd" data-ssd aria-pressed="${extra.ssd}">${ssdPart()}<span>${t().withSsd}</span></button>` : '');
+  if (!buttons) return '';
+  return `<div class="whatif"><fieldset><legend>${t().whatIf}</legend><div class="parts">${buttons}</div></fieldset><output>${line}</output></div>
 ${spec.maxRam ? `<p class="note">${t().maxRam(spec.maxRam, spec.usedSlots, spec.slots)}</p>` : rams.length ? `<p class="note">${t().soldered}</p>` : ''}`;
 }
 
@@ -82,19 +84,24 @@ function jobRow(r, full) {
   const { job, status } = r;
   const l = state.lang;
   const text = { ...job, ...(status === 'limited' ? job.otherwise : {}) };
-  const why = reason(r);
-  const head = `${stickerSvg(job.id, l)}<div><h3>${esc(job.name[l])}</h3>`;
-  if (!full) return `<article class="job" id="job-${job.id}">${head}<p>${esc(why)}</p></div></article>`;
-  return `<article class="job" id="job-${job.id}">${head}<p class="pitch">${esc(text.pitch[l])}</p>
-<p class="fit">${t().status[status]}${why ? `. <span>${esc(why)}</span>` : ''}${job.alwaysOn ? `<br><span>${t().alwaysOn}</span>` : ''}</p></div>
-<dl><div><dt>${t().use}</dt><dd><a href="${esc(job.use.url)}" target="_blank" rel="noreferrer">${esc(job.use.name)}</a></dd></div>
+  const why = reason(r).replace(/(\d) (?=[MGT]B)/g, '$1\u00a0');
+  if (!full) return `<article class="job" id="job-${job.id}">${stickerSvg(job.id, l)}<div><h3>${esc(job.name[l])}</h3><p>${esc(why)}</p></div></article>`;
+  const [back, ink] = TILES[job.id] ?? ['#DCE6F1', '#10233A'];
+  return `<article class="tile" id="job-${job.id}" style="--c:${back};--t:${ink}">${stickerSvg(job.id, l, 'big')}
+<div class="what"><h3>${esc(job.name[l])}</h3><p class="pitch">${esc(text.pitch[l])}</p>
+<p class="fit">${meter({ great: 3, fits: 2, limited: 1 }[status])}<span><b>${t().status[status]}.</b> ${esc(why)}${job.alwaysOn ? ` ${t().alwaysOn}.` : ''}</span></p></div>
+<dl><div><dt>${t().use}</dt><dd class="use"><a href="${esc(text.use.url)}" target="_blank" rel="noreferrer">${esc(text.use.name)}</a></dd></div>
 <div><dt>${t().first}</dt><dd>${esc((text.first ?? job.first)[l])}</dd></div>
-<div><dt>${t().catch}</dt><dd>${esc(job.catch[l])}</dd></div></dl>
-<details class="sources"><summary>${t().sources}</summary><ul>${job.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.what)}</a>, ${t().checked(s.checked)}</li>`).join('')}</ul></details></article>`;
+<div><dt>${t().catch}</dt><dd>${esc(text.catch[l])}</dd></div></dl>
+<details class="sources"><summary>${t().sources}</summary><ul>${job.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.what)}</a>, ${t().checked(x.checked)}</li>`).join('')}</ul></details></article>`;
 }
 
 function group(name, rows, full, cls = '') {
-  return rows.length ? `<section class="group ${full ? '' : 'small'} ${cls}"><h2>${t().groups[name]}</h2>${rows.map((r) => jobRow(r, full)).join('')}</section>` : '';
+  if (!rows.length) return '';
+  const list = rows.map((r) => jobRow(r, full)).join('');
+  // Some blocks are double so the last row is never left with a hole.
+  if (full) return `<section class="can"><h2 class="wrap">${t().groups[name]}</h2><div class="quilt left${rows.length % 3}${rows.length % 2 ? ' odd' : ''}">${list}</div></section>`;
+  return `<section class="wrap group small ${cls}"><h2>${t().groups[name]}</h2><div class="few">${list}</div></section>`;
 }
 
 /* ---------- page ---------- */
@@ -125,18 +132,17 @@ function render({ keepFocus = false } = {}) {
 <div class="row"><input id="laptop" name="laptop" autocomplete="off" spellcheck="false" aria-describedby="hint" placeholder="${esc(t().placeholder)}" value="${esc(state.typed)}"><button class="btn">${t().go}</button></div></form>
 <details class="reader"${state.reader ? ' open' : ''}><summary>${t().readSelf}</summary><div><div class="tabs" role="group">${['windows', 'unix'].map((k) => `<button type="button" data-tab="${k}" aria-pressed="${state.tab === k}">${t().tabs[k]}</button>`).join('')}</div>
 <p>${t().readSteps[state.tab]}</p><pre tabindex="0"><code>${esc(code)}</code></pre><button type="button" class="btn" id="copy-reader">${t().copy}</button><p class="safe">${t().readSafe}</p></div></details>
-<h1>${esc(title)}</h1>
-<p class="about">${state.example ? `<span class="example">${t().example}</span> ` : ''}${esc(arm ? t().arm : about)}</p>
-${arm ? '' : `${fields()}
-${lidSvg({ stuck, fresh, lang: l, title: esc(title), links: names })}
-${whatIf(results)}`}
-</main></div></div>
-<div class="sheet"><div class="wrap">
+<div class="bench${arm ? ' alone' : ''}"><div class="says"><h1>${esc(title)}</h1>
+<p class="about">${state.example ? `<span class="example">${t().example}</span> ` : ''}${esc(arm ? t().arm : about)}</p></div>
+${arm ? '' : `<div class="laptop">${lidSvg({ stuck, fresh, lang: l, title: esc(title), links: names })}<button type="button" class="btn" id="open-share">${t().share}</button></div>
+<div class="knobs">${fields()}${whatIf(results)}</div>`}</div>
+</main></div>${screws()}${driver()}</div>
+<div class="sheet">
 ${arm ? '' : group('can', can, true) + group('ask', results.filter((r) => r.status === 'ask'), false) + group('upgrade', results.filter((r) => r.status === 'upgrade'), false) + group('no', results.filter((r) => r.status === 'no'), false, 'off')}
-<section class="group"><h2>${t().before_}</h2><dl class="tips">${t().tips.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
-<section class="group"><h2>${t().goodbye}</h2><p style="max-width:70ch;margin-top:12px">${t().goodbyeText}</p></section>
-<footer class="foot"><span>${t().foot}</span><a href="${REPO}/issues/new/choose">${t().wrong}</a><a href="${REPO}">${t().project}</a></footer>
-</div></div>`;
+<section class="before"><div class="wrap"><h2>${t().before_}</h2><dl class="tips">${t().tips.map(([a, b], i) => `<div>${warningSvg(i)}<dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
+<section class="wrap group"><h2>${t().goodbye}</h2><p class="bye">${t().goodbyeText}</p></section>
+<footer class="wrap foot"><span>${t().foot}</span><a href="${REPO}/issues/new/choose">${t().wrong}</a><a href="${REPO}">${t().project}</a></footer>
+</div>`;
 
   if (focus) {
     const key = Object.keys(focus)[0];
@@ -192,7 +198,8 @@ document.addEventListener('submit', (e) => {
   if (!typed) return $('#laptop').focus();
   setSpec(read(typed) ?? blank(), { typed });
   render();
-  $('h1').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  // On a phone the answer is below the question.
+  if (matchMedia('(max-width: 860px)').matches) $('h1').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 });
 
 document.addEventListener('change', (e) => {

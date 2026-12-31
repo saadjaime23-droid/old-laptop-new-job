@@ -12,14 +12,14 @@ Copy a file in `jobs/`. The fields:
 
 - `needs`: the published minimum. Memory and disk in GB. Also `arch` (`x64`, `x86`), `cores`, `year`, `sse41`, `uefi`.
 - `better`: what makes it pleasant. This one is an opinion, and the page says so.
-- `otherwise`: optional. A reduced way it still works, with its own `needs` and `pitch`.
+- `otherwise`: optional. A reduced way it still works, with its own `needs` and `pitch`, and its own `use`, `first` and `catch` if they change.
 - `catch`: what people find out too late. A job without a catch is an advertisement.
 - `first`: the first step, safe to do before erasing anything.
 - `sources`: what each page says, its address and the date you looked.
 
 A job should be something people want done, use software that still gets updates, and be free. You may suggest your own project. Say that it is yours.
 
-Every job needs a sticker in `web/stickers.js`: a 100 x 100 drawing with flat colours, no logos. If drawing is not your thing, send the rest and somebody will help.
+Every job needs a sticker in `web/stickers.js`: a 100 x 100 drawing with flat colours, no logos. Give it a place on the lid (`PLACES`) and a colour for its block (`TILES`) that makes it stand out. If drawing is not your thing, send the rest and somebody will help.
 
 ## Change the code
 
@@ -33,5 +33,6 @@ There is nothing to install.
 
 - `web/spec.js` turns text into a laptop. Add the processor it missed, and a line in `test/spec.test.js`.
 - `web/judge.js` compares it with the jobs.
+- `web/stickers.js` draws the laptop and its stickers, and `web/bench.js` the spare parts and tools around it.
 - `web/strings.js` holds every text. A new language is one more block there.
 - `read/` has the scripts for the old laptop. They only read, and a test checks it.

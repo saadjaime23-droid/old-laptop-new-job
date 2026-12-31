@@ -47,7 +47,7 @@ export const STICKERS = {
     art: () => `<rect x="4" y="27" width="92" height="48" rx="24" fill="#6C4BD8"/><path d="M22 45h6v-6h8v6h6v8h-6v6h-8v-6h-6z" fill="#fff"/><circle cx="68" cy="56" r="6.500" fill="#FFC531"/><circle cx="80" cy="45" r="6.500" fill="#F0503C"/><path d="M47 64h5M56 64h5" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
   },
   tv: {
-    cut: '<rect x="8" y="29" width="84" height="58" rx="9"/><path d="M50 30L31 9M50 30L69 9" stroke-width="15" stroke-linecap="round"/>',
+    cut: '<rect x="8" y="29" width="84" height="58" rx="9"/><path d="M47 33L28.500 11.500l5-5L50 26l16.500-19.500 5 5L53 33z"/>',
     art: () => `<path d="M50 30L31 9M50 30L69 9" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><rect x="8" y="29" width="84" height="58" rx="9" fill="#14746F"/><rect x="16" y="37" width="52" height="42" rx="7" fill="#D6F5EC"/><path d="M36 47l18 11-18 11z" fill="${INK}"/><circle cx="80" cy="46" r="5" fill="#FFC531"/><circle cx="80" cy="60" r="5" fill="#fff"/><path d="M75 71h10M75 77h10" stroke="#fff" stroke-width="2.500"/>`,
   },
   library: {
@@ -70,7 +70,15 @@ const PLACES = {
   files: [214, 322, 4], ads: [406, 318, -4], home: [600, 324, 3], tv: [788, 322, -5],
   kids: [122, 520, 6], writing: [308, 524, -2], library: [502, 522, 5], wall: [694, 520, -6], windows: [876, 522, 4],
 };
-export const LID = { width: 1000, height: 668 };
+export const LID = { width: 1000, height: 742 };
+
+/** Colour of the job's block on the page: background and text. Each one makes its own sticker stand out. */
+export const TILES = {
+  everyday: ['#5A3BC4', '#FFFFFF'], web: ['#FFD3B0', INK], windows: ['#17704A', '#FFFFFF'], kids: ['#A9E5C4', INK],
+  photos: ['#F9A3B6', INK], movies: ['#1B57A0', '#FFFFFF'], files: ['#FFC531', INK], home: ['#3CC4B1', INK],
+  ads: ['#8FD3F4', INK], retro: ['#FF9A52', INK], tv: ['#FF9484', INK], library: ['#CDBFFA', INK],
+  writing: ['#10233A', '#FFFFFF'], wall: ['#FFE08A', INK],
+};
 
 export const sticker = (id, lang) => {
   const s = STICKERS[id];
@@ -80,10 +88,10 @@ export const sticker = (id, lang) => {
 export const stickerSvg = (id, lang, className = '') => `<svg class="${className}" viewBox="-4 -4 108 108" aria-hidden="true">${sticker(id, lang)}</svg>`;
 
 /**
- * The closed laptop seen from above.
+ * The open laptop seen from behind, the side that gets the stickers.
  * stuck: ids that fit. The rest leave only the mark of where they would go.
  */
-export function lidSvg({ stuck, fresh = new Set(), ids = Object.keys(PLACES), lang = 'en', title = '', links = false, scale = 1.68 }) {
+export function lidSvg({ uid = 'lid', stuck, fresh = new Set(), ids = Object.keys(PLACES), lang = 'en', title = '', links = false, scale = 1.68 }) {
   const { width, height } = LID;
   const marks = [];
   const on = [];
@@ -94,12 +102,19 @@ export function lidSvg({ stuck, fresh = new Set(), ids = Object.keys(PLACES), la
     if (stuck.has(id)) {
       const g = `<g transform="${at}"><g class="sticker${fresh.has(id) ? ' fresh' : ''}" data-job="${id}"><g class="shade" transform="translate(1 2.500)" fill="#10233A" opacity=".28" stroke="#10233A" stroke-width="9" stroke-linejoin="round">${STICKERS[id].cut}</g>${sticker(id, lang)}</g></g>`;
       on.push(links ? `<a href="#job-${id}" aria-label="${links[id] ?? id}">${g}</a>` : g);
-    } else marks.push(`<g transform="${at}" fill="#B6BDC6" stroke="#A3ACB7" stroke-width="1.600" stroke-dasharray="4 3.500">${STICKERS[id].cut}</g>`);
+    } else marks.push(`<g transform="${at}" fill="#8C98A6" fill-opacity=".28" stroke="#7F8B99" stroke-width="1.700" stroke-dasharray="4 3.500">${STICKERS[id].cut}</g>`);
   }
   return `<svg class="lid" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="${links ? 'group' : 'img'}" aria-label="${title}">
-<rect x="70" y="${height - 34}" width="${width - 140}" height="30" rx="8" fill="#6F7986"/>
-<path d="M0 36a36 36 0 0 1 36-36h${width - 72}a36 36 0 0 1 36 36v${height - 70}a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z" fill="#C6CCD4"/>
-<path d="M36 3h${width - 72}" stroke="#E4E8ED" stroke-width="5" stroke-linecap="round"/>
-<path d="M4 ${height - 44}h${width - 8}" stroke="#AAB2BD" stroke-width="4"/>
+<defs><linearGradient id="${uid}-metal" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#E9EDF2"/><stop offset=".45" stop-color="#C9D0D9"/><stop offset="1" stop-color="#AEB7C3"/></linearGradient><linearGradient id="${uid}-base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77828F"/><stop offset=".3" stop-color="#5B6675"/><stop offset="1" stop-color="#333D4A"/></linearGradient><linearGradient id="${uid}-shine" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".33" stop-color="#fff" stop-opacity=".12"/><stop offset=".335" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="500" cy="724" rx="478" ry="17" fill="#071322" opacity=".38"/>
+<path d="M14 662h972l-8 44a12 12 0 0 1-12 10H34a12 12 0 0 1-12-10z" fill="url(#${uid}-base)"/><path d="M60 716h70v8H60zM870 716h70v8h-70z" fill="#1C2530"/>
+<rect x="70" y="646" width="150" height="26" rx="8" fill="#3D4856"/><rect x="780" y="646" width="150" height="26" rx="8" fill="#3D4856"/>
+<g fill="#1C2530">${Array.from({ length: 11 }, (_, i) => `<rect x="${250 + i * 15}" y="677" width="8" height="26" rx="3"/>`).join('')}<rect x="52" y="680" width="34" height="22" rx="3"/><circle cx="119" cy="691" r="10"/></g><circle cx="119" cy="691" r="3.500" fill="#FFC531"/>
+<path d="M462 679h74l-7 24h-60z" fill="#2F6FD0" stroke="#A9B4C1" stroke-width="3" stroke-linejoin="round"/><g fill="#0E2C5C">${[0, 1, 2, 3, 4].map((i) => `<circle cx="${479 + i * 10}" cy="687" r="2.600"/><circle cx="${479 + i * 10}" cy="695" r="2.600"/>`).join('')}</g>
+<g fill="#1C2530" stroke="#A9B4C1" stroke-width="2.500"><rect x="566" y="682" width="38" height="18" rx="2"/><rect x="618" y="682" width="38" height="18" rx="2"/></g><path d="M572 691h26M624 691h26" stroke="#D5DCE4" stroke-width="4"/>
+<g fill="#1C2530">${Array.from({ length: 11 }, (_, i) => `<rect x="${690 + i * 15}" y="677" width="8" height="26" rx="3"/>`).join('')}</g>
+<path d="M0 40a40 40 0 0 1 40-40h920a40 40 0 0 1 40 40v596a22 22 0 0 1-22 22H22a22 22 0 0 1-22-22z" fill="#8C97A5"/><path d="M0 38a38 38 0 0 1 38-38h924a38 38 0 0 1 38 38v592a20 20 0 0 1-20 20H20a20 20 0 0 1-20-20z" fill="url(#${uid}-metal)"/>
+<path d="M9 40a31 31 0 0 1 31-31h920a31 31 0 0 1 31 31v588a13 13 0 0 1-13 13H22a13 13 0 0 1-13-13z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.500"/>
+<path d="M0 38a38 38 0 0 1 38-38h924a38 38 0 0 1 38 38v592a20 20 0 0 1-20 20H20a20 20 0 0 1-20-20z" fill="url(#${uid}-shine)"/>
 ${marks.join('')}${on.join('')}</svg>`;
 }

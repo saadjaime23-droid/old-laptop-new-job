@@ -41,6 +41,14 @@
     "first": {
       "en": "Open Settings, Windows Update, and enroll in Extended Security Updates.",
       "es": "Abre Configuración, Windows Update, e inscríbete en las actualizaciones de seguridad extendidas."
+    },
+    "use": {
+      "name": "Windows 10, with Extended Security Updates",
+      "url": "https://www.microsoft.com/en-us/windows/extended-security-updates"
+    },
+    "catch": {
+      "en": "After that date nobody fixes its security holes. Plan the move to another system before then.",
+      "es": "Después de esa fecha nadie corrige sus fallas de seguridad. Planea el cambio a otro sistema antes."
     }
   },
   "catch": {
@@ -54,12 +62,12 @@
   "sources": [
     {
       "what": "4 GB of RAM, 64 GB of storage, UEFI, TPM 2.0 and a processor on the approved list",
-      "url": "https://support.microsoft.com/windows/windows-11-systemkrav-86c11283-ea52-4782-9efd-7674389a7ba3",
+      "url": "https://support.microsoft.com/windows/windows-11-system-requirements-86c11283-ea52-4782-9efd-7674389a7ba3",
       "checked": "2026-12-30"
     },
     {
       "what": "Free Windows 10 security updates run until October 12, 2027",
-      "url": "https://www.techrepublic.com/article/news-windows-10-esu-eligibility/",
+      "url": "https://www.microsoft.com/en-us/windows/extended-security-updates",
       "checked": "2026-12-30"
     }
   ]

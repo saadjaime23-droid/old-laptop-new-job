@@ -37,6 +37,6 @@ test('The readers only read', () => {
 
 test('The page is one file that loads nothing from outside', () => {
   const html = build();
-  assert.ok(!/<script[^>]+src=|<link[^>]+href="(?!data:)|@import|url\((?!["']?data:|\$)/.test(html));
+  assert.ok(!/<script[^>]+src=|<link[^>]+href="(?!data:)|@import|url\((?!["']?data:|#|\$)/.test(html));
   assert.ok(html.includes('OLD_LAPTOP'));
 });

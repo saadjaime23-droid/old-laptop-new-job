@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" width="820" alt="Typing the specs of an old Dell puts nine stickers on a laptop lid, one for each job it can do. Adding 4 GB of memory adds two more.">
+  <img src="docs/demo.gif" width="820" alt="Typing the specs of a 2007 ThinkPad puts five stickers on its lid, one for each job it can do. Clicking a 4 GB memory stick makes six more appear.">
 </p>
 
 <p align="center">
@@ -18,10 +18,14 @@ There is nothing to install. It is one web page, and it works on your phone.
 
 - **Finds it a job.** Photo backup, retro console, smart home brain, ad blocker for the whole house, first computer for a kid: 14 so far. Each one says what to install, how to start and what the catch is.
 - **Understands how people write.** `ThinkPad T430 i5-3320M 8GB 500GB HDD`, `laptop 2009 3 gigas`, or the text of a second-hand ad.
-- **Shows what an upgrade is worth.** Add memory or an SSD and see which stickers appear, before you spend anything.
+- **Shows what an upgrade is worth.** Click a memory stick or an SSD and see which stickers appear, before you spend anything.
 - **Says no, and why.** "Its processor is missing an instruction this program requires" saves you an evening.
 - **Shows its sources.** Every requirement links to the project's own page, with the date somebody checked it.
 - **Makes a picture of your lid** to share.
+
+<p align="center">
+  <img src="docs/jobs.png" width="820" alt="Three jobs as blocks of colour: ad blocker for the whole house, writing machine, and photo frame. Each one says what to install, how to start and what the catch is.">
+</p>
 
 ## If you do not know the specs
 

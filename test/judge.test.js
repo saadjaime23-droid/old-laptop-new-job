@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { read } from '../web/spec.js';
 import { CAN, bestUpgrade, countJobs, judgeAll } from '../web/judge.js';
-import { STICKERS, lidSvg } from '../web/stickers.js';
+import { STICKERS, TILES, lidSvg } from '../web/stickers.js';
 import { cardSvg } from '../web/card.js';
 import { STRINGS } from '../web/strings.js';
 import { loadJobs } from '../scripts/jobs.js';
@@ -77,4 +77,16 @@ test('Pictures: names cannot inject markup, and every job has its place', () => 
   assert.ok(!cardSvg({ stuck: new Set(), count: 3, model: '<image href=x onerror=1>' }).includes('<image'));
   const all = lidSvg({ stuck: new Set(jobs.map((j) => j.id)) });
   for (const j of jobs) assert.ok(all.includes(`data-job="${j.id}"`), j.id);
+});
+
+test('Every job has a block of colour with text that can be read', () => {
+  const light = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (const j of jobs) {
+    const [a, b] = TILES[j.id].map(light);
+    const contrast = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    assert.ok(contrast >= 4.5, `${j.id}: ${contrast.toFixed(1)}`);
+  }
 });
