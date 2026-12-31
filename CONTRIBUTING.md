@@ -36,6 +36,7 @@ npm run check:jobs  # opens every link
 There is nothing to install.
 
 - `web/spec.js` turns text into a laptop. Add the processor it missed, and a line in `test/spec.test.js`.
+- `web/models.js` knows the year of each model. Add the one it missed with a page that says when it came out.
 - `web/judge.js` compares it with the jobs.
 - `web/stickers.js` draws the laptop and its stickers, and `web/bench.js` the spare parts and tools around it.
 - `web/strings.js` holds every text. A new language is one more block there.

@@ -1,5 +1,5 @@
-import { REPO, SITE, STRINGS, pickLanguage, size } from './strings.js';
-import { blank, parseCode, ramLimit, read, toCode } from './spec.js';
+import { ERAS, REPO, SITE, STRINGS, pickLanguage, size } from './strings.js';
+import { assume, blank, parseCode, ramLimit, read, toCode, withCpu, withYear } from './spec.js';
 import { CAN, bestUpgrade, countJobs, judgeAll } from './judge.js';
 import { TILES, lidSvg, stickerSvg } from './stickers.js';
 import { driver, meter, ramPart, screws, ssdPart, warningSvg } from './bench.js';
@@ -29,35 +29,52 @@ const state = {
 };
 const t = () => STRINGS[state.lang];
 
+/** state.spec is what we were told. This adds what is usual for its year, and keeps track of which is which. */
+const usual = () => assume(state.spec);
+
 /** The laptop with the what-if parts in it. */
-const improved = () => ({
-  ...state.spec,
+const improved = (spec = usual().spec) => ({
+  ...spec,
   ...(state.extra.ram ? { ram: state.extra.ram } : {}),
-  ...(state.extra.ssd ? { ssd: true, disk: Math.max(state.spec.disk ?? 0, 240) } : {}),
+  ...(state.extra.ssd ? { ssd: true, disk: Math.max(spec.disk ?? 0, 240) } : {}),
 });
 
 /* ---------- pieces ---------- */
 const option = (value, label, current) => `<option value="${value}"${String(current) === String(value) ? ' selected' : ''}>${esc(label)}</option>`;
 
-function select(key, options) {
-  const value = state.spec[key];
+function select(key, options, { spec, guess }) {
+  const value = spec[key];
   const current = value === null ? '' : value;
   if (value !== null && !options.some(([v]) => String(v) === String(value))) options = [...options, [value, key === 'year' ? value : size(value, state.lang)]].sort((a, b) => a[0] - b[0]);
-  return `<label>${t().fields[key]}<select data-field="${key}"${value === null ? ' class="missing"' : ''}>${option('', t().unsure, current)}${options.map(([v, l]) => option(v, l, current)).join('')}</select></label>`;
+  const kind = value === null ? ' class="missing"' : guess.has(key) ? ' class="guess"' : '';
+  return `<label><span>${t().fields[key]}${guess.has(key) ? ` <i>${t().guessed}</i>` : ''}</span><select data-field="${key}"${kind}>${option('', t().unsure, current)}${options.map(([v, l]) => option(v, l, current)).join('')}</select></label>`;
 }
 
-function fields() {
+function fields(view) {
+  const { spec } = view;
   const sizes = (list) => list.map((n) => [n, size(n, state.lang)]);
   const years = Array.from({ length: 21 }, (_, i) => 2024 - i).map((y) => [y, y === 2004 ? `2004 ${t().before}` : y]);
   const yesNo = [[true, t().yes], [false, t().no]];
-  const parts = [select('ram', sizes([0.5, 1, 2, 3, 4, 6, 8, 12, 16, 32])), select('disk', sizes([16, 32, 64, 128, 256, 320, 500, 1000, 2000])), select('ssd', [[true, t().ssd], [false, t().hdd]]), select('year', years)];
-  if (!state.spec.cpu || state.spec.arch === null) parts.push(select('arch', [['x64', t().yes], ['x86', t().no]]));
-  if (state.spec.arch !== 'x86' && (state.spec.uefi === null || state.asked?.has('uefi'))) parts.push(select('uefi', yesNo));
-  return `<div class="fields">${parts.join('')}</div>`;
+  const cpu = `<label class="wide"><span>${t().fields.cpu}</span><input data-cpu value="${esc(state.cpuTyped ?? spec.cpu ?? '')}" placeholder="${t().cpuExample}" autocomplete="off" spellcheck="false"${state.cpuTyped ? ' aria-invalid="true" aria-describedby="cpu-hint"' : ''}>${state.cpuTyped ? `<small id="cpu-hint">${t().cpuUnknown}</small>` : ''}</label>`;
+  const parts = [select('ram', sizes([0.5, 1, 2, 3, 4, 6, 8, 12, 16, 32]), view), select('disk', sizes([16, 32, 64, 128, 256, 320, 500, 1000, 2000]), view), select('ssd', [[true, t().ssd], [false, t().hdd]], view), select('year', years, view)];
+  if (!state.spec.cpu || spec.arch === null) parts.push(select('arch', [['x64', t().yes], ['x86', t().no]], view));
+  if (spec.arch !== 'x86' && (spec.uefi === null || state.asked?.has('uefi'))) parts.push(select('uefi', yesNo, view));
+  return `<div class="fields">${cpu}${parts.join('')}</div>`;
 }
 
-function whatIf(results) {
-  const { spec, extra } = state;
+/** One question with big answers, for when a model alone does not tell the year. */
+function question(ask) {
+  const w = t();
+  const eras = Array.isArray(ask) ? ask.map((y) => [y, y]) : ERAS[ask];
+  const [title, why] = Array.isArray(ask) ? [w.askYear, w.askYearWhy(state.spec.model)] : ask === 'mac' ? [w.askMac, w.askMacWhy] : [w.askWindows, w.askWindowsWhy(state.spec.model)];
+  return `<h1>${esc(title)}</h1><p class="about">${esc(why)}</p>
+<div class="eras">${eras.map(([name, year, span]) => `<button type="button" data-year="${year}"><b>${name}</b>${span ? `<span>${span.replace(/-$/, ` ${w.orLater}`).replace(/(\d)-(\d)/, `$1 ${w.to} $2`)}</span>` : ''}</button>`).join('')}<button type="button" class="dunno" data-dunno>${w.dontKnow}</button></div>`;
+}
+
+const assumed = ({ spec, guess }) => (guess.has('ram') || guess.has('disk') || guess.has('ssd') ? t().assumed({ ram: guess.has('ram') && spec.ram, disk: guess.has('disk') && spec.disk, ssd: guess.has('ssd'), flash: spec.ssd }) : '');
+
+function whatIf(results, spec) {
+  const { extra } = state;
   const base = judgeAll(jobs, spec);
   const rams = [4, 8, 16].filter((n) => n > (spec.ram ?? 99) * 1.2 && n <= ramLimit(spec));
   const ssd = spec.ssd === false;
@@ -112,7 +129,9 @@ function render({ keepFocus = false } = {}) {
   const l = state.lang;
   document.documentElement.lang = l;
   const focus = keepFocus && document.activeElement?.dataset ? { ...document.activeElement.dataset } : null;
-  const spec = improved();
+  const view = usual();
+  const { ask } = view;
+  const spec = improved(view.spec);
   const arm = spec.arch === 'arm';
   const results = judgeAll(jobs, spec);
   const can = results.filter((r) => CAN.has(r.status));
@@ -133,13 +152,13 @@ function render({ keepFocus = false } = {}) {
 <div class="row"><input id="laptop" name="laptop" autocomplete="off" spellcheck="false" aria-describedby="hint" placeholder="${esc(t().placeholder)}" value="${esc(state.typed)}"><button class="btn">${t().go}</button></div></form>
 <details class="reader"${state.reader ? ' open' : ''}><summary>${t().readSelf}</summary><div><div class="tabs" role="group">${['windows', 'unix'].map((k) => `<button type="button" data-tab="${k}" aria-pressed="${state.tab === k}">${t().tabs[k]}</button>`).join('')}</div>
 <p>${t().readSteps[state.tab]}</p><pre tabindex="0"><code>${esc(code)}</code></pre><button type="button" class="btn" id="copy-reader">${t().copy}</button><p class="safe">${t().readSafe}</p></div></details>
-<div class="bench${arm ? ' alone' : ''}"><div class="says"><h1>${esc(title)}</h1>
-<p class="about">${state.example ? `<span class="example">${t().example}</span> ` : ''}${esc(arm ? t().arm : about)}</p></div>
-${arm ? '' : `<div class="laptop">${lidSvg({ stuck, fresh, lang: l, title: esc(title), links: names })}<button type="button" class="btn" id="open-share">${t().share}</button></div>
-<div class="knobs">${fields()}${whatIf(results)}</div>`}</div>
+<div class="bench${arm ? ' alone' : ''}"><div class="says">${ask ? question(ask) : `<h1>${esc(title)}</h1>
+<p class="about">${state.example ? `<span class="example">${t().example}</span> ` : ''}${esc(arm ? t().arm : about)}</p>${assumed(view) ? `<p class="assumed">${esc(assumed(view))}</p>` : ''}`}</div>
+${arm ? '' : `<div class="laptop">${lidSvg({ stuck, fresh, lang: l, title: esc(title), links: names })}${ask ? '' : `<button type="button" class="btn" id="open-share">${t().share}</button>`}</div>
+<div class="knobs">${fields(view)}${ask ? '' : whatIf(results, view.spec)}</div>`}</div>
 </main></div>${screws()}${driver()}</div>
 <div class="sheet">
-${arm ? '' : group('can', can, true) + group('ask', results.filter((r) => r.status === 'ask'), false) + group('upgrade', results.filter((r) => r.status === 'upgrade'), false) + group('no', results.filter((r) => r.status === 'no'), false, 'off')}
+${arm || ask ? '' : group('can', can, true) + group('ask', results.filter((r) => r.status === 'ask'), false) + group('upgrade', results.filter((r) => r.status === 'upgrade'), false) + group('no', results.filter((r) => r.status === 'no'), false, 'off')}
 <section class="before"><div class="wrap"><h2>${t().before_}</h2><dl class="tips">${t().tips.map(([a, b], i) => `<div>${warningSvg(i)}<dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
 <section class="wrap group"><h2>${t().goodbye}</h2><p class="bye">${t().goodbyeText}</p></section>
 <footer class="wrap foot"><span>${t().foot}</span><a href="${REPO}/issues/new/choose">${t().wrong}</a><a href="${REPO}">${t().project}</a></footer>
@@ -152,7 +171,7 @@ ${arm ? '' : group('can', can, true) + group('ask', results.filter((r) => r.stat
 }
 
 function setSpec(spec, { typed = state.typed } = {}) {
-  Object.assign(state, { spec, typed, example: false, extra: { ram: null, ssd: false } });
+  Object.assign(state, { spec, typed, example: false, cpuTyped: null, extra: { ram: null, ssd: false } });
   try { history.replaceState(null, '', `#${toCode(spec)}`); } catch { /* a frame without its own address */ }
 }
 
@@ -266,9 +285,13 @@ document.addEventListener('submit', (e) => {
   if (!typed) return $('#laptop').focus();
   setSpec(read(typed) ?? blank(), { typed });
   render();
-  // On a phone the answer is below the question.
-  if (matchMedia('(max-width: 860px)').matches) $('h1').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  toAnswer();
 });
+
+// On a phone the answer is below the question.
+function toAnswer(target = $('.says')) {
+  if (matchMedia('(max-width: 860px)').matches) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
 
 document.addEventListener('change', (e) => {
   if (e.target.id === 'brand') {
@@ -288,17 +311,20 @@ document.addEventListener('change', (e) => {
     $('#guide progress').value = count;
     return;
   }
+  if ('cpu' in (e.target.dataset ?? {})) {
+    const text = e.target.value.trim();
+    const spec = text ? withCpu(state.spec, text) : withYear({ ...state.spec, cpu: null, cores: null }, state.spec.year);
+    if (spec) setSpec(spec);
+    else state.cpuTyped = text;
+    return render();
+  }
   const key = e.target.dataset?.field;
   if (!key) return;
   const raw = e.target.value;
   const value = raw === '' ? null : raw === 'true' ? true : raw === 'false' ? false : key === 'arch' ? raw : Number(raw);
   if (key === 'uefi') (state.asked ??= new Set()).add('uefi');
-  const spec = { ...state.spec, [key]: value };
-  if (key === 'year' && !spec.cpu) {
-    // Without a processor, the year is the best clue we have.
-    Object.assign(spec, { arch: null, sse41: null, uefi: null, win11: null });
-    Object.assign(spec, parseCode(toCode({ ...spec, ram: spec.ram ?? 1 })), { model: spec.model, ram: spec.ram });
-  }
+  // Without a processor, the year is the best clue we have.
+  const spec = key === 'year' ? withYear(state.spec, value) : { ...state.spec, [key]: value };
   setSpec(spec);
   render({ keepFocus: true });
 });
@@ -310,6 +336,8 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   const { lang, tab, ram, cmd } = b.dataset;
   if (b.dataset.guide) openGuide(b.dataset.guide);
+  else if (b.dataset.year) { setSpec(withYear(state.spec, Number(b.dataset.year))); render(); toAnswer(); }
+  else if ('dunno' in b.dataset) { state.reader = true; $('.reader').open = true; $('.reader').scrollIntoView({ block: 'start' }); $('.reader summary').focus({ preventScroll: true }); }
   else if ('shut' in b.dataset) $('#guide').close();
   else if (cmd) { const [i, k] = cmd.split('-'); copy(filled(guide.steps[i].cmd[k]), b); }
   else if (b.id === 'copy-guide') copy(`${SITE}${state.lang === 'es' ? '?lang=es' : ''}#${address(`&setup=${guide.id}`)}`, b);
@@ -327,7 +355,7 @@ document.addEventListener('click', (e) => {
 window.addEventListener('hashchange', () => {
   const spec = fromAddress();
   if (!spec) return asksForGuide() ? openGuide(asksForGuide()) : undefined; // or a sticker link, such as #job-photos
-  Object.assign(state, { spec, example: false, extra: { ram: null, ssd: false } });
+  Object.assign(state, { spec, example: false, cpuTyped: null, extra: { ram: null, ssd: false } });
   render();
   if (asksForGuide()) openGuide(asksForGuide());
 });

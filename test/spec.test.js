@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { decodeCpu, parseCode, ramLimit, read, toCode } from '../web/spec.js';
+import { assume, decodeCpu, parseCode, ramLimit, read, toCode, withCpu, withYear } from '../web/spec.js';
+import { decodeModel } from '../web/models.js';
 
 const has = (text, expected) => {
   const spec = read(text);
@@ -73,4 +74,44 @@ test('Memory suggestions fit the age of the laptop', () => {
   assert.equal(ramLimit(read('HP Mini Atom N270 1GB')), 4);
   assert.equal(ramLimit(read('i5-3320M 4GB')), 8);
   assert.equal(ramLimit(read('i5-6200U 4GB')), 16);
+});
+
+test('The model alone gives the year', () => {
+  const years = { 'Dell Latitude 7490': [2018], 'latitude e6420': [2011], 'Latitude 6420': [2011], 'Latitude 7640': [2023], 'Latitude 14 5400': [2008, 2019], 'Latitude 7440': [2013, 2023], 'Latitude E7440': [2013], 'Latitude D630': [2007], 'Precision 7670': [2022], 'Inspiron N5110': [2011], 'ThinkPad T430s': [2012], 'T480': [2018], 'ThinkPad E450': [2015], 'ThinkPad T14 Gen 3': [2022], 'X1 Carbon 6th gen': [2018], 'EliteBook 840 G3': [2016], 'HP EliteBook 8460p': [2011], 'ProBook 4530s': [2011], 'Eee PC 901': [2009] };
+  for (const [model, expected] of Object.entries(years)) assert.deepEqual(decodeModel(model)?.years, expected, model);
+  for (const unknown of ['Dell Latitude 7690', 'Latitude 8440', 'HP Pavilion 15', 'Sony Vaio', 'hola', '']) assert.equal(decodeModel(unknown), null, unknown);
+});
+
+test('A model is not mistaken for a processor', () => {
+  for (const model of ['Inspiron N5110', 'Latitude D520', 'ThinkPad E450']) assert.equal(read(model).cpu, null, model);
+  has('Latitude 7440 i5-1345U', { year: 2023, cpu: 'Intel Core i5-1345U' });
+  has('Latitude 7440 i5-4300U', { year: 2013 });
+  has('Latitude 7490 2019', { year: 2019 });
+});
+
+test('With only a year, the rest is filled with what was usual, and marked', () => {
+  const { spec, guess, ask } = assume(read('Dell Latitude 7490'));
+  assert.deepEqual([spec.ram, spec.disk, spec.ssd, spec.arch, ask], [8, 256, true, 'x64', null]);
+  assert.ok(['ram', 'disk', 'ssd'].every((k) => guess.has(k)) && !guess.has('year'));
+  const told = assume(read('Dell Latitude 7490 16GB 512GB SSD'));
+  assert.deepEqual([told.spec.ram, told.spec.disk, told.guess.has('ram')], [16, 512, false]);
+  assert.equal(assume(read('Acer Aspire One')).spec.arch, 'x86');
+});
+
+test('Without the year there is one question, and it depends on the laptop', () => {
+  assert.equal(assume(read('Dell Latitude 7690')).ask, 'windows');
+  assert.deepEqual(assume(read('Latitude 7440')).ask, [2013, 2023]);
+  assert.equal(assume(read('MacBook Pro')).ask, 'mac');
+  assert.equal(assume(read('MacBook Air M1')).ask, null);
+});
+
+test('Answers can be added and corrected', () => {
+  const spec = withYear(read('Dell Latitude 7690'), 2010);
+  assert.equal(assume(withYear(spec, 2022)).spec.win11, true);
+  assert.equal(withCpu(spec, 'i5-8350U').win11, true);
+  assert.equal(withCpu(spec, 'the fast one'), null);
+});
+
+test('A link to a laptop with only a model still works', () => {
+  for (const text of ['Dell Latitude 7490', 'Latitude 7440', 'Dell Latitude 7690', 'laptop 2015']) assert.deepEqual(parseCode(toCode(read(text))), read(text), text);
 });

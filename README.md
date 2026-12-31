@@ -18,7 +18,8 @@ There is nothing to install. It is one web page, and it works on your phone.
 
 - **Finds it a job.** Photo backup, retro console, smart home brain, ad blocker for the whole house, first computer for a kid: 14 so far. Each one says what to install and what the catch is.
 - **Shows you how to set it up.** Every job has a step-by-step guide: which file to download, the key that opens the boot menu on your brand of laptop, and the commands ready to copy with your own address in them. Open it on your phone or print it, and tick the steps as you go.
-- **Understands how people write.** `ThinkPad T430 i5-3320M 8GB 500GB HDD`, `laptop 2009 3 gigas`, or the text of a second-hand ad.
+- **Understands how people write.** `Dell Latitude 7490`, `ThinkPad T430 i5-3320M 8GB 500GB HDD`, `laptop 2009 3 gigas`, or the text of a second-hand ad.
+- **Works with only the model.** It knows the year of the common Latitude, Precision, XPS, Inspiron, ThinkPad, EliteBook and ProBook laptops. For the rest it asks which Windows they came with. What you do not say is filled with what was usual that year, marked as a guess, and you can change it.
 - **Shows what an upgrade is worth.** Click a memory stick or an SSD and see which stickers appear, before you spend anything.
 - **Says no, and why.** "Its processor is missing an instruction this program requires" saves you an evening.
 - **Shows its sources.** Every requirement links to the project's own page, with the date somebody checked it.
@@ -65,4 +66,4 @@ Each job is a small JSON file in [`jobs/`](jobs), in English and Spanish. [CONTR
 
 ## About
 
-Built with help from AI (Claude). MIT licensed. The typefaces, [Dela Gothic One](https://github.com/syakuzen/DelaGothic) and [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), are under the SIL Open Font License. The names of systems and programs belong to their owners, and none of them is behind this page.
+Built with help from AI. MIT licensed. The typefaces, [Dela Gothic One](https://github.com/syakuzen/DelaGothic) and [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), are under the SIL Open Font License. The names of systems and programs belong to their owners, and none of them is behind this page.

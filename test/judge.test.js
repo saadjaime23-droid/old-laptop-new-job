@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { read } from '../web/spec.js';
+import { assume, read, withYear } from '../web/spec.js';
 import { CAN, bestUpgrade, countJobs, judgeAll } from '../web/judge.js';
 import { BRANDS, brandOf, guideFor } from '../web/guide.js';
 import { STICKERS, TILES, lidSvg } from '../web/stickers.js';
@@ -38,6 +38,17 @@ test('A missing detail asks, it does not refuse', () => {
   assert.equal(of('i5-3320M 4GB 256GB').home, 'ask');
   assert.equal(countJobs(judgeAll(jobs, read('Sony Vaio'))), 0);
   assert.ok(judgeAll(jobs, read('Sony Vaio')).every((r) => r.status === 'ask'));
+});
+
+test('A model or a year is enough to get an answer, whatever the laptop', () => {
+  for (let year = 2004; year <= 2024; year += 1) {
+    const { spec, ask } = assume(withYear(read('Some Brand 123'), year));
+    assert.equal(ask, null);
+    assert.ok(countJobs(judgeAll(jobs, spec)) >= 1, String(year));
+  }
+  // What a person typed on a phone, field by field. Nothing is left waiting for a detail.
+  const typed = { ...withYear(read('Dell latitude 7690'), 2023), ram: 16, disk: 256, ssd: true };
+  assert.equal(countJobs(judgeAll(jobs, assume(typed).spec)), jobs.length);
 });
 
 test('The best upgrade is the smallest one that opens the most jobs', () => {

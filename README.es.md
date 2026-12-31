@@ -18,7 +18,8 @@ No se instala nada. Es una sola página web y funciona en tu celular.
 
 - **Le busca trabajo.** Respaldo de fotos, consola retro, cerebro de la casa, bloqueador de anuncios, primera compu para un niño: van 14. Cada uno dice qué instalar y cuál es la desventaja.
 - **Te dice cómo dejarla lista.** Cada trabajo trae una guía paso a paso: qué archivo bajar, la tecla que abre el menú de arranque en tu marca de laptop y los comandos listos para copiar, ya con tu dirección. Ábrela en tu celular o imprímela, y marca los pasos conforme avanzas.
-- **Entiende como escribe la gente.** `ThinkPad T430 i5-3320M 8GB 500GB HDD`, `laptop 2009 3 gigas` o el texto de un anuncio de segunda mano.
+- **Entiende como escribe la gente.** `Dell Latitude 7490`, `ThinkPad T430 i5-3320M 8GB 500GB HDD`, `laptop 2009 3 gigas` o el texto de un anuncio de segunda mano.
+- **Le basta el modelo.** Conoce el año de las Latitude, Precision, XPS, Inspiron, ThinkPad, EliteBook y ProBook más comunes. Para las demás pregunta con qué Windows venían. Lo que no digas lo llena con lo típico de ese año, lo marca como supuesto y lo puedes cambiar.
 - **Te dice cuánto vale una mejora.** Elige una memoria o un SSD y mira qué stickers aparecen, antes de gastar.
 - **Dice que no, y por qué.**
 - **Enseña sus fuentes.** Cada requisito lleva a la página oficial del proyecto, con la fecha en que se revisó.
@@ -46,4 +47,4 @@ Los mínimos son los que publica cada proyecto. No hemos instalado los 14 en tod
 
 Cada trabajo es un archivo JSON pequeño en [`jobs/`](jobs). [CONTRIBUTING.md](CONTRIBUTING.md) explica los campos. Puedes escribir en español.
 
-Hecho con ayuda de IA (Claude). Licencia MIT.
+Hecho con ayuda de IA. Licencia MIT.

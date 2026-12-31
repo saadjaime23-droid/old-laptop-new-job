@@ -1,7 +1,9 @@
+import { decodeModel } from './models.js';
+
 /**
  * Turns whatever people know about a laptop into a spec:
  * { model, cpu, year, arch: 'x64'|'x86'|'arm', sse41, uefi, win11, cores, ram, disk, ssd, maxRam, slots, usedSlots }
- * Anything we cannot tell is null, never a guess dressed up as a fact.
+ * Anything we cannot tell is null. assume() fills those with what is usual for the year, and says which ones it filled.
  */
 
 const CORE_YEARS = { 1: 2010, 2: 2011, 3: 2012, 4: 2013, 5: 2015, 6: 2015, 7: 2016, 8: 2017, 9: 2019, 10: 2019, 11: 2020, 12: 2022, 13: 2023, 14: 2024 };
@@ -87,7 +89,9 @@ export const ramLimit = (spec) => spec.maxRam ?? (spec.arch === 'x86' || (spec.y
 /** Reads free text: a sticker, an ad, or "ThinkPad T430 i5-3320M 8GB 500GB HDD". */
 export function parseText(text) {
   const t = ` ${String(text ?? '').replace(/\((r|tm|c)\)/gi, ' ').replace(/,(?!\d)|[|;/\n\t]+/g, ' ').replace(/ +/g, ' ')} `;
-  const cpu = decodeCpu(t);
+  const known = decodeModel(t);
+  // "Inspiron N5110" and "Latitude D520" are not processors, so the model is out of sight while we look for one.
+  const cpu = decodeCpu(known ? t.slice(0, known.at) + '_'.repeat(known.text.length) + t.slice(known.at + known.text.length) : t);
   const spec = blank();
   if (cpu) Object.assign(spec, fromCpu(cpu));
 
@@ -114,8 +118,9 @@ export function parseText(text) {
   }
 
   const said = t.match(/\b(199\d|20[0-3]\d)\b/);
-  if (said) spec.year = Number(said[1]);
   spec.mac = /\bmac(book)?\b/i.test(t);
+  Object.assign(spec, withModel(spec, known));
+  if (said) spec.year = Number(said[1]);
   Object.assign(spec, guessFromYear(spec));
 
   // What is written before the first number we understood is usually the model.
@@ -126,6 +131,53 @@ export function parseText(text) {
 }
 
 export const blank = () => ({ model: null, cpu: null, year: null, arch: null, sse41: null, uefi: null, win11: null, cores: null, ram: null, disk: null, ssd: null, maxRam: null, slots: null, usedSlots: null, mac: false });
+
+/** The year from the model. When two models share a number, the processor says which one it is. */
+function withModel(spec, known) {
+  if (!known) return {};
+  const { years, core: intel } = known;
+  const near = spec.year ? [...years].sort((a, b) => Math.abs(a - spec.year) - Math.abs(b - spec.year))[0] : null;
+  const year = near ?? (years.length === 1 ? years[0] : null);
+  return { year, sse41: spec.sse41 ?? (intel && years[0] >= 2010 ? true : null) };
+}
+
+/** The same laptop with another year, or with the processor the person has just told us. */
+export const withYear = (spec, year) => {
+  const next = { ...spec, year, ...(spec.cpu ? {} : { arch: null, sse41: null, uefi: null, win11: null }) };
+  const known = decodeModel(spec.model);
+  if (!spec.cpu && known?.core && year >= 2010) next.sse41 = true;
+  return { ...next, ...guessFromYear(next) };
+};
+export const withCpu = (spec, text) => {
+  const cpu = decodeCpu(text);
+  if (!cpu) return null;
+  const next = { ...spec, ...fromCpu(cpu), year: cpu.year ?? spec.year };
+  return { ...next, ...guessFromYear(next) };
+};
+
+/** What laptops usually had: [until this year, memory, drive, is it an SSD]. On the low side, so nobody is promised too much. */
+const USUAL = [[2005, 0.5, 40, false], [2008, 2, 160, false], [2012, 4, 320, false], [2016, 4, 500, false], [Infinity, 8, 256, true]];
+
+/**
+ * Fills what the person did not say with what is usual for that year.
+ * @returns {{spec: object, guess: Set<string>, ask: null|'windows'|'mac'|number[]}} `ask`: without the year there is nothing to go on
+ */
+export function assume(known) {
+  const spec = { ...known };
+  const guess = new Set();
+  const put = (key, value) => { if (spec[key] === null && value !== null) { spec[key] = value; guess.add(key); } };
+  if (spec.arch === 'arm') return { spec, guess, ask: null };
+  const model = decodeModel(spec.model);
+  if (!spec.year) return { spec, guess, ask: spec.mac ? 'mac' : model?.years.length > 1 ? model.years : 'windows' };
+  const [, ram, disk, ssd] = model?.netbook ? [0, 1, 160, false] : USUAL.find(([until]) => spec.year <= until);
+  put('ram', ram);
+  put('disk', disk);
+  put('ssd', ssd);
+  put('arch', model?.netbook ? 'x86' : spec.year >= 2007 ? 'x64' : 'x86');
+  if (spec.year >= 2010 && !model?.netbook) put('cores', 2);
+  if (spec.year >= 2019) put('win11', true);
+  return { spec, guess, ask: null };
+}
 
 const fromCpu = ({ name, year, arch, sse41, win11, cores }) => ({ cpu: name, year, arch, sse41, win11, cores });
 
@@ -146,7 +198,7 @@ const NUMBERS = ['ram', 'disk', 'cores', 'maxram', 'slots', 'used', 'year'];
 /** Reads the line the reader scripts produce: "cpu=...&ram=8&disk=256&ssd=1&uefi=1". */
 export function parseCode(code) {
   const q = new URLSearchParams(String(code).trim().replace(/^.*#/, ''));
-  if (!q.has('cpu') && !q.has('ram')) return null;
+  if (!['cpu', 'ram', 'model', 'year'].some((k) => q.has(k))) return null;
   const n = Object.fromEntries(NUMBERS.map((k) => [k, q.get(k) && Number.isFinite(Number(q.get(k))) ? Number(q.get(k)) : null]));
   const yes = (k) => (q.get(k) === '1' ? true : q.get(k) === '0' ? false : null);
   const text = (k) => (q.get(k) ?? '').replace(/\s+/g, ' ').trim().slice(0, 60) || null;
@@ -168,6 +220,7 @@ export function parseCode(code) {
   spec.slots = n.slots;
   spec.usedSlots = n.used;
   const { uefi } = spec;
+  if (!spec.cpu && spec.sse41 === null) Object.assign(spec, withModel(spec, decodeModel(spec.model)));
   Object.assign(spec, guessFromYear(spec));
   spec.uefi = uefi ?? spec.uefi;
   return spec;
@@ -193,4 +246,4 @@ export function toCode(spec) {
   return q.toString();
 }
 
-export const read = (input) => (/(^|[#&])(cpu|ram)=/.test(input) ? parseCode(input) : null) ?? parseText(input);
+export const read = (input) => (/(^|[#&])(cpu|ram|model|year)=/.test(input) ? parseCode(input) : null) ?? parseText(input);
