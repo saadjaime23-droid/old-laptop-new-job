@@ -53,7 +53,7 @@ jobs:
           ./vm 'cat > commands.sh' < commands.sh
           if [ ${{ matrix.job }} != ads ]; then ./vm 'bash -e -o pipefail commands.sh'; exit; fi
           # The Pi-hole installer asks its questions in blue screens, and the guide says to press Enter on each one. So does this.
-          ./vm 'sudo apt-get update -q > /dev/null; sudo apt-get install -yq tmux > /dev/null; tmux new-session -d -s guide -x 110 -y 40 "bash -e -o pipefail commands.sh; echo \$? > finished; sleep 5" \; pipe-pane -t guide "cat > screen.log"'
+          ./vm 'sudo apt-get update -q > /dev/null; sudo apt-get install -yq tmux > /dev/null; tmux new-session -d -s guide -x 110 -y 40 "bash -e -o pipefail commands.sh; echo \$? > finished; sleep 5"'
           last=
           for i in $(seq 150); do
             if ./vm 'test -f finished'; then break; fi
@@ -61,10 +61,11 @@ jobs:
             if [ "$now" = "$last" ] && echo "$now" | grep -qiE '< *(ok|yes|continue|next) *>' ; then
               echo "---- screen $i"; echo "$now"; ./vm 'tmux send-keys -t guide Enter'; now=
             fi
+            [ -z "$now" ] || [ "$now" = "$last" ] || { echo "---- $(date +%T)"; echo "$now" | tail -30; }
             last=$now
-            sleep 3
+            sleep 2
           done
-          ./vm 'tail -c 6000 screen.log | tr -d "\r" | sed "s/\x1b[[(][0-9;?]*[A-Za-z]//g" | grep -v "^ *$" | tail -40; echo "finished with $(cat finished)"; test "$(cat finished)" = 0'
+          ./vm 'echo "finished with $(cat finished)"; test "$(cat finished)" = 0'
       - name: Restart it and see that everything comes back by itself
         run: |
           ./vm 'sudo apt-get install -yq curl dnsutils > /dev/null; sudo systemctl reboot' || true
