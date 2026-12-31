@@ -48,12 +48,23 @@ jobs:
           ./vm 'cloud-init status --wait > /dev/null; . /etc/os-release; echo $PRETTY_NAME; free -m; nproc'
       - name: Type what the guide says
         run: |
-          # The Pi-hole installer asks its questions on the screen: which DNS, and whether to use its list of ads. Here the answers are given beforehand.
-          node scripts/guide-commands.js ${{ matrix.job }} ${{ matrix.ram }} | sed 's#install.pi-hole.net | bash#install.pi-hole.net | sudo bash -s -- --unattended#' > commands.sh
+          node scripts/guide-commands.js ${{ matrix.job }} ${{ matrix.ram }} > commands.sh
           cat commands.sh
-          if [ ${{ matrix.job }} = ads ]; then ./vm "sudo mkdir -p /etc/pihole && printf '[dns]\nupstreams = [\"9.9.9.9\"]\n' | sudo tee /etc/pihole/pihole.toml > /dev/null; echo https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts | sudo tee /etc/pihole/adlists.list > /dev/null"; fi
           ./vm 'cat > commands.sh' < commands.sh
-          ./vm 'bash -e -o pipefail commands.sh'
+          if [ ${{ matrix.job }} != ads ]; then ./vm 'bash -e -o pipefail commands.sh'; exit; fi
+          # The Pi-hole installer asks its questions in blue screens, and the guide says to press Enter on each one. So does this.
+          ./vm 'sudo apt-get update -q > /dev/null; sudo apt-get install -yq tmux > /dev/null; tmux new-session -d -s guide -x 110 -y 40 "bash -e -o pipefail commands.sh; echo \$? > finished; sleep 5"'
+          last=
+          for i in $(seq 150); do
+            if ./vm 'test -f finished'; then break; fi
+            now=$(./vm 'tmux capture-pane -p -t guide' | grep -v '^ *$' || true)
+            if [ "$now" = "$last" ] && echo "$now" | grep -qE '<(Ok|OK|Yes|Continue|Next|Exit|No)' ; then
+              echo "---- screen $i"; echo "$now"; ./vm 'tmux send-keys -t guide Enter'; now=
+            fi
+            last=$now
+            sleep 3
+          done
+          ./vm 'echo "finished with $(cat finished)"; test "$(cat finished)" = 0'
       - name: Restart it and see that everything comes back by itself
         run: |
           ./vm 'sudo apt-get install -yq curl dnsutils > /dev/null; sudo systemctl reboot' || true
