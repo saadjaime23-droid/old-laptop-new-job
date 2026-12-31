@@ -194,9 +194,9 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .cmd mark { background: #ffc531; color: #10233a; border-radius: 3px; padding: 0 5px; }
 .cmd button { flex: none; border: 0; background: #2b4665; color: #fff; padding: 0 16px; font-weight: 700; font-size: 16px; min-width: 88px; }
 .cmd button:hover { background: #37587d; }
-.brand, .fill label { display: grid; gap: 4px; font-size: 16px; font-weight: 600; }
-.brand { margin-top: 14px; width: min(260px, 100%); }
-.brand select, .fill input { height: 48px; border: 2px solid var(--ink); border-radius: 6px; background: var(--sheet); color: var(--ink); padding: 0 12px; font-weight: 600; width: 100%; }
+.which, .fill label { display: grid; gap: 4px; font-size: 16px; font-weight: 600; }
+.which { margin-top: 14px; width: min(260px, 100%); }
+.which select, .fill input { height: 48px; border: 2px solid var(--ink); border-radius: 6px; background: var(--sheet); color: var(--ink); padding: 0 12px; font-weight: 600; width: 100%; }
 .fill { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 16px; max-width: 520px; }
 .fill input::placeholder { color: var(--soft); opacity: .8; font-weight: 400; }
 .stuck { margin-top: 20px; padding: 30px 40px 36px; background: var(--quiet); }
@@ -248,7 +248,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 @media print {
   body:has(#guide[open]) > #app { display: none; }
   #guide[open] { position: static; width: 100%; max-width: none; max-height: none; height: auto; overflow: visible; background: #fff; color: #10233a; }
-  .phone, .shut, .cmd button, .brand, .count, .cover progress { display: none; }
+  .phone, .shut, .cmd button, .which, .count, .cover progress { display: none; }
   .cover, .tick span { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .cmd { background: #fff; color: #10233a; border: 1px solid #10233a; } .cmd pre { white-space: pre-wrap; } .cmd a { color: inherit; }
   .steps > li { break-inside: avoid; }
