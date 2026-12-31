@@ -26,7 +26,7 @@ There is nothing to install. It is one web page, and it works on your phone.
 - **Makes a picture of your lid** to share.
 
 <p align="center">
-  <img src="docs/guide.png" width="620" alt="The guide for photo backup: 12 numbered steps with check marks, the boot key for a Lenovo and commands with a copy button.">
+  <img src="docs/guide.png" width="620" alt="The guide for photo backup: numbered steps with check marks, the boot key for a Lenovo and commands with a copy button.">
 </p>
 
 <p align="center">
@@ -70,7 +70,7 @@ It reads the model, processor, memory and drive. It does not read names, files o
 | After an upgrade | Only memory or the drive is missing |
 | We need one more detail | Nothing rules it out, but we would be guessing |
 
-**What it cannot promise.** Minimums are what each project publishes. We have not installed all 14 on every laptop, and Wi-Fi or graphics on a particular model can still surprise you. The guides come from each project's own instructions, and nobody has followed all 14 from start to finish on a real laptop yet. If a step fails, [tell us](https://github.com/saadjaime23-droid/old-laptop-new-job/issues/new?template=tried-it.yml).
+**What it cannot promise.** Minimums are what each project publishes. We have not installed all 14 on every laptop, and Wi-Fi or graphics on a particular model can still surprise you. The guides come from each project's own instructions, and nobody has followed all 14 from start to finish on a real laptop yet. What we do check: once a month, [a workflow](.github/workflows/guides.yml) types the commands of the photo, movie and ad blocker guides on a clean Debian, in a virtual machine with the least memory each guide asks for, restarts it, and sees that it works. If a step fails, [tell us](https://github.com/saadjaime23-droid/old-laptop-new-job/issues/new?template=tried-it.yml).
 
 ## Add a job
 

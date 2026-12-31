@@ -25,8 +25,8 @@ shell.send(COMMAND + '\r')
 answered = 0
 for _ in range(120):
     text = look()
-    if re.search(r'Installation complete!|Update complete!', text) and not re.search(r'<\s*OK\s*>', text):
-        print(text, f'\nDone after {answered} screens.')
+    if 'Installation complete!' in text:
+        print(f'Done after {answered} screens.')
         sys.exit(0 if answered else 1)
     if re.search(r'exit(ed|ing) (at|installer)', text, re.I):
         print(text)

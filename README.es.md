@@ -26,7 +26,7 @@ No se instala nada. Es una sola página web y funciona en tu celular.
 - **Crea una imagen de tu tapa** para compartir.
 
 <p align="center">
-  <img src="docs/guide.png" width="620" alt="La guía de respaldo de fotos: 12 pasos numerados con casillas, la tecla de arranque de una Lenovo y comandos con botón de copiar.">
+  <img src="docs/guide.png" width="620" alt="La guía de respaldo de fotos: pasos numerados con casillas, la tecla de arranque de una Lenovo y comandos con botón de copiar.">
 </p>
 
 <p align="center">
@@ -72,7 +72,7 @@ Lee el modelo, el procesador, la memoria y el disco. No lee nombres, archivos ni
 
 ## Lo que no puede prometer
 
-Los mínimos son los que publica cada proyecto. No hemos instalado los 14 en todas las laptops, y el Wi-Fi o los gráficos de un modelo en particular te pueden sorprender. Las guías salen de las instrucciones de cada proyecto, y todavía nadie ha seguido las 14 de principio a fin en una laptop real. Casi todas borran el disco al instalar: saca antes tus archivos. Linux Mint, ChromeOS Flex, Batocera y antiX te dejan probar primero desde la USB, sin tocarlo. Si un paso falla, [cuéntanos](https://github.com/saadjaime23-droid/old-laptop-new-job/issues/new?template=tried-it.yml).
+Los mínimos son los que publica cada proyecto. No hemos instalado los 14 en todas las laptops, y el Wi-Fi o los gráficos de un modelo en particular te pueden sorprender. Las guías salen de las instrucciones de cada proyecto, y todavía nadie ha seguido las 14 de principio a fin en una laptop real. Lo que sí revisamos: una vez al mes, [una prueba automática](.github/workflows/guides.yml) escribe los comandos de las guías de fotos, películas y bloqueador de anuncios en un Debian limpio, en una máquina virtual con la memoria mínima que pide cada guía, la reinicia y comprueba que funcione. Casi todas borran el disco al instalar: saca antes tus archivos. Linux Mint, ChromeOS Flex, Batocera y antiX te dejan probar primero desde la USB, sin tocarlo. Si un paso falla, [cuéntanos](https://github.com/saadjaime23-droid/old-laptop-new-job/issues/new?template=tried-it.yml).
 
 ## Agregar un trabajo
 
