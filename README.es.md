@@ -56,9 +56,23 @@ Abre la página en la laptop vieja, elige **O deja que la laptop nos lo diga** y
 
 Lee el modelo, el procesador, la memoria y el disco. No lee nombres, archivos ni números de serie, y no manda nada: los datos van después del `#` de la dirección, una parte que los navegadores nunca envían.
 
+## Sin internet
+
+[Descarga la página](https://saadjaime23-droid.github.io/old-laptop-new-job/es/) (Archivo, Guardar) y ponla en una USB. Es un solo archivo con todo adentro. Talleres y ferias de reparación: esto es para ustedes.
+
+## Cómo decide
+
+| Dice | Significa |
+| --- | --- |
+| Sin problema | Pasa del mínimo, y de lo que consideramos agradable |
+| Apenas alcanza | Cumple el mínimo que publica el proyecto |
+| Con límites | Funciona de forma reducida, y ahí se explica |
+| Necesita una mejora | Solo le falta memoria o disco |
+| Nos falta un dato | Nada lo descarta, pero estaríamos adivinando |
+
 ## Lo que no puede prometer
 
-Los mínimos son los que publica cada proyecto. No hemos instalado los 14 en todas las laptops, y el Wi-Fi o los gráficos de un modelo en particular te pueden sorprender. Por eso casi todos empiezan con una USB, que no toca tu disco.
+Los mínimos son los que publica cada proyecto. No hemos instalado los 14 en todas las laptops, y el Wi-Fi o los gráficos de un modelo en particular te pueden sorprender. Las guías salen de las instrucciones de cada proyecto, y todavía nadie ha seguido las 14 de principio a fin en una laptop real. Casi todas borran el disco al instalar: saca antes tus archivos. Linux Mint, ChromeOS Flex, Batocera y antiX te dejan probar primero desde la USB, sin tocarlo. Si un paso falla, [cuéntanos](https://github.com/saadjaime23-droid/old-laptop-new-job/issues/new?template=tried-it.yml).
 
 ## Agregar un trabajo
 

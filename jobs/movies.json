@@ -62,23 +62,13 @@
       {
         "step": "flash",
         "what": {
-          "en": "the small Debian installer (netinst)",
-          "es": "el instalador pequeño de Debian (netinst)"
-        },
-        "what32": {
-          "en": "Debian 12 for 32-bit computers (i386, netinst), the last one made for a processor like yours",
-          "es": "Debian 12 para computadoras de 32 bits (i386, netinst), la última hecha para un procesador como el tuyo"
+          "en": "the small Debian installer (netinst) for 64-bit computers (amd64)",
+          "es": "el instalador pequeño de Debian (netinst) para computadoras de 64 bits (amd64)"
         },
         "links": [
           {
             "name": "Debian",
             "url": "https://www.debian.org/distrib/netinst"
-          }
-        ],
-        "links32": [
-          {
-            "name": "Debian 12 i386",
-            "url": "https://www.debian.org/releases/bookworm/debian-installer/"
           }
         ]
       },
@@ -106,8 +96,8 @@
           "es": "Lleva tus películas"
         },
         "text": {
-          "en": "The first command makes a folder on the laptop. Run the second one on your own computer, in the folder that holds Movies.",
-          "es": "El primer comando crea una carpeta en la laptop. El segundo córrelo en tu propia computadora, en la carpeta donde está Movies."
+          "en": "The first command makes a folder on the laptop. Then put your movies in a folder called Movies on your own computer's desktop, open a terminal there and run the second one. On Windows, right-click the desktop and choose Open in Terminal; on a Mac, write cd Desktop first.",
+          "es": "El primer comando crea una carpeta en la laptop. Luego pon tus películas en una carpeta llamada Movies en el escritorio de tu propia computadora, abre ahí una terminal y corre el segundo. En Windows, da clic derecho en el escritorio y elige Abrir en Terminal; en una Mac, escribe antes cd Desktop."
         },
         "cmd": [
           "sudo mkdir -p /srv/media && sudo chown {user} /srv/media",

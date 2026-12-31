@@ -21,6 +21,20 @@ test('Every job has a page of its own in both languages', () => {
   }
 });
 
+test('Nobody with a 32-bit laptop is told to install something that needs 64 bits', () => {
+  for (const job of jobs.filter((j) => j.needs.arch && !j.needs.arch.includes('x86'))) {
+    for (const s of [...job.setup.steps, ...(job.otherwise?.setup?.steps ?? [])]) assert.ok(!s.what32 && !s.links32, job.id);
+  }
+});
+
+test('Without scripts, what somebody types is not sent anywhere', () => {
+  for (const [name, html] of guides) assert.ok(!/<(?:input|select|textarea)[^>]* name=/.test(html), name);
+});
+
+test('The page that people copy carries the licence of its fonts', () => {
+  for (const name of ['index.html', 'es/index.html']) assert.equal(site.get(name).match(/SIL OPEN FONT LICENSE Version 1\.1/g).length, 2, name);
+});
+
 test('Titles and descriptions are different on every page and fit in a result', () => {
   const titles = pages.map(([, html]) => html.match(/<title>(.*?)<\/title>/)[1]);
   assert.equal(new Set(titles).size, pages.length);

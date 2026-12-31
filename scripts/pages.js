@@ -165,7 +165,7 @@ ${data({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', pos
 <div class="top"><div class="wrap">${stickerSvg(job.id, lang)}<div><h1>${esc(title)}</h1><p>${esc(intro(job, lang))}</p></div></div></div>
 <article class="wrap">
 <section class="fits"><h2>${w.question}</h2><p>${w.typical(y, HARD.some((k) => job.needs[k]))}</p>
-<form class="try" action="${root}${homePath(lang)}"><label for="laptop">${w.tryHint}</label><div class="row"><input id="laptop" name="laptop" autocomplete="off" spellcheck="false" placeholder="Dell Latitude 7490"><button class="btn">${w.go}</button></div></form>
+<form class="try" action="${root}${homePath(lang)}"><label for="laptop">${w.tryHint}</label><div class="row"><input id="laptop" autocomplete="off" spellcheck="false" placeholder="Dell Latitude 7490"><button class="btn">${w.go}</button></div></form>
 ${requirements(job, lang)}</section>
 <section class="what"><h2>${w.installs}</h2><p><b>${link(job.use.url, job.use.name)}</b>. ${esc(job.catch[lang])}${job.alwaysOn ? ` ${w.stays}` : ''}</p></section>
 <div class="phone"><p>${t.phone}</p><button type="button" class="plain" id="copy-guide">${t.copyGuide}</button><button type="button" class="plain" id="print-guide">${t.print}</button></div>

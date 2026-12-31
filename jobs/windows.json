@@ -174,7 +174,7 @@
   "sources": [
     {
       "what": "4 GB of RAM, 64 GB of storage, UEFI, TPM 2.0 and a processor on the approved list",
-      "url": "https://support.microsoft.com/windows/windows-11-system-requirements-86c11283-ea52-4782-9efd-7674389a7ba3",
+      "url": "https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements",
       "checked": "2026-12-30"
     },
     {

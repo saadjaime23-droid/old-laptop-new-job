@@ -21,7 +21,7 @@
     "links": [
       {
         "name": "balenaEtcher",
-        "url": "https://etcher.balena.io"
+        "url": "https://etcher.io/"
       }
     ]
   },
@@ -59,8 +59,8 @@
       "es": "Contrólala desde tu computadora"
     },
     "text": {
-      "en": "Sign in on the laptop and type the first command. It shows the laptop's address, such as 192.168.1.50. Write your user name and that address in the boxes below, and the rest of this guide fills itself in. Then open a terminal on your own computer (PowerShell on Windows, Terminal on a Mac) and paste the second one.",
-      "es": "Entra en la laptop y escribe el primer comando. Te dice su dirección, algo como 192.168.1.50. Pon tu usuario y esa dirección en las casillas de abajo y el resto de la guía se llena sola. Luego abre una terminal en tu computadora (PowerShell en Windows, Terminal en Mac) y pega el segundo."
+      "en": "Sign in on the laptop and type the first command. It shows the laptop's address, such as 192.168.1.50. Write your user name and that address in the boxes below, and the rest of this guide fills itself in. Then open a terminal on your own computer (PowerShell on Windows, Terminal on a Mac) and paste the second one. The first time it asks whether you trust the laptop: write yes. Then write your password. Nothing shows on the screen while you do, and that is normal.",
+      "es": "Entra en la laptop y escribe el primer comando. Te dice su dirección, algo como 192.168.1.50. Pon tu usuario y esa dirección en las casillas de abajo y el resto de la guía se llena sola. Luego abre una terminal en tu computadora (PowerShell en Windows, Terminal en Mac) y pega el segundo. La primera vez pregunta si confías en la laptop: escribe yes. Luego escribe tu contraseña. En la pantalla no se ve nada mientras la escribes, y es normal."
     },
     "cmd": [
       "hostname -I",

@@ -121,7 +121,17 @@
         "text": {
           "en": "Plug the second drive in. In Storage, File Systems, create an ext4 one on it and mount it. This erases that drive. Then in Storage, Shared Folders, create a folder there.",
           "es": "Conecta el segundo disco. En Almacenamiento, Sistemas de archivos, crea uno ext4 en él y móntalo. Esto borra ese disco. Luego, en Carpetas compartidas, crea una carpeta ahí."
-        }
+        },
+        "note": {
+          "en": "The drive is not on the list? It was already in use. If you do not need what is on it, erase it in Storage, Disks, with Wipe, and go back. If you do, do not create anything: mount the file system it already has.",
+          "es": "¿El disco no sale en la lista? Ya tenía algo. Si no necesitas lo que trae, bórralo en Almacenamiento, Discos, con el botón de borrar (Wipe), y regresa. Si lo necesitas, no crees nada: monta el sistema de archivos que ya tiene."
+        },
+        "links": [
+          {
+            "name": "openmediavault: disks",
+            "url": "https://docs.openmediavault.org/en/8.x/administration/storage/disks.html"
+          }
+        ]
       },
       {
         "title": {
@@ -146,6 +156,16 @@
           "\\\\{ip}",
           "smb://{ip}"
         ]
+      },
+      {
+        "title": {
+          "en": "Leave the lid open",
+          "es": "Deja la tapa abierta"
+        },
+        "text": {
+          "en": "Closing it can put the laptop to sleep, and your files with it. Turn the screen's brightness all the way down instead, and leave it somewhere with air around it.",
+          "es": "Cerrarla puede dormir la laptop, y con ella tus archivos. Mejor baja todo el brillo de la pantalla y déjala en un lugar con aire alrededor."
+        }
       }
     ],
     "official": {

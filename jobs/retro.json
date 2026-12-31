@@ -55,8 +55,8 @@
       {
         "step": "flash",
         "what": {
-          "en": "Batocera for desktops and laptops (x86_64)",
-          "es": "Batocera para computadoras y laptops (x86_64)"
+          "en": "Batocera for PC. Choose the image called “Older PC or laptop, or if you’re not sure”: it works on any 64-bit computer. The other one is only for computers from 2013 or later",
+          "es": "Batocera para PC. Escoge la imagen que dice “Older PC or laptop, or if you’re not sure”: sirve en cualquier computadora de 64 bits. La otra es solo para computadoras de 2013 o después"
         },
         "links": [
           {
@@ -92,16 +92,23 @@
           "es": "Lleva tus juegos"
         },
         "text": {
-          "en": "Connect the laptop to your network and open this address from Windows. Each folder inside roms is a console, and has a text file that says which files it accepts.",
-          "es": "Conecta la laptop a tu red y abre esta dirección desde Windows. Cada carpeta dentro de roms es una consola y trae un archivo de texto que dice qué archivos acepta."
+          "en": "Connect the laptop to your network and open the first address from Windows, or the second from a Mac or Linux. Each folder inside roms is a console, and has a text file that says which files it accepts.",
+          "es": "Conecta la laptop a tu red y abre la primera dirección desde Windows, o la segunda desde Mac o Linux. Cada carpeta dentro de roms es una consola y trae un archivo de texto que dice qué archivos acepta."
         },
         "cmd": [
-          "\\\\BATOCERA\\share\\roms"
+          "\\\\BATOCERA\\share\\roms",
+          "smb://BATOCERA.local/share/roms"
         ],
         "note": {
-          "en": "Use copies of games you own. Some consoles also need a BIOS file, which Batocera does not include.",
-          "es": "Usa copias de juegos que sean tuyos. Algunas consolas también piden un archivo BIOS, que Batocera no incluye."
-        }
+          "en": "If the name does not answer, use the laptop's address instead of BATOCERA: it is in Main Menu, Network Settings. Use copies of games you own. Some consoles also need a BIOS file, which Batocera does not include.",
+          "es": "Si el nombre no contesta, usa la dirección de la laptop en lugar de BATOCERA: está en el menú principal, ajustes de red. Usa copias de juegos que sean tuyos. Algunas consolas también piden un archivo BIOS, que Batocera no incluye."
+        },
+        "links": [
+          {
+            "name": "Add games to Batocera",
+            "url": "https://wiki.batocera.org/add_games_bios"
+          }
+        ]
       },
       {
         "title": {
@@ -137,6 +144,11 @@
     {
       "what": "1 GB of RAM at least, 2 GB and 64-bit recommended",
       "url": "https://wiki.batocera.org/choose_a_desktop_computer",
+      "checked": "2026-12-30"
+    },
+    {
+      "what": "Two images for PC: one for 2013 or later, and one for any 64-bit computer",
+      "url": "https://batocera.org/download",
       "checked": "2026-12-30"
     }
   ]

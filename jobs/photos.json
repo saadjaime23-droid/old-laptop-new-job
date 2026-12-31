@@ -75,23 +75,13 @@
       {
         "step": "flash",
         "what": {
-          "en": "the small Debian installer (netinst)",
-          "es": "el instalador pequeño de Debian (netinst)"
-        },
-        "what32": {
-          "en": "Debian 12 for 32-bit computers (i386, netinst), the last one made for a processor like yours",
-          "es": "Debian 12 para computadoras de 32 bits (i386, netinst), la última hecha para un procesador como el tuyo"
+          "en": "the small Debian installer (netinst) for 64-bit computers (amd64)",
+          "es": "el instalador pequeño de Debian (netinst) para computadoras de 64 bits (amd64)"
         },
         "links": [
           {
             "name": "Debian",
             "url": "https://www.debian.org/distrib/netinst"
-          }
-        ],
-        "links32": [
-          {
-            "name": "Debian 12 i386",
-            "url": "https://www.debian.org/releases/bookworm/debian-installer/"
           }
         ]
       },
@@ -152,6 +142,29 @@
           "en": "Do this before the next step. Afterwards the password cannot be changed from here.",
           "es": "Hazlo antes del siguiente paso. Después ya no se puede cambiar desde aquí."
         }
+      },
+      {
+        "title": {
+          "en": "Only if it has 4 GB of memory",
+          "es": "Solo si tiene 4 GB de memoria"
+        },
+        "text": {
+          "en": "Recognizing faces and searching by what is in the photo need more memory than that. This leaves out the part that does it. With 6 GB or more, skip this step.",
+          "es": "Reconocer caras y buscar por lo que sale en la foto piden más memoria que esa. Esto deja fuera la parte que lo hace. Con 6 GB o más, sáltate este paso."
+        },
+        "cmd": [
+          "cd ~/immich-app && printf 'services:\\n  immich-machine-learning:\\n    profiles: [never]\\n' > docker-compose.override.yml"
+        ],
+        "note": {
+          "en": "When you create your account, also turn it off in Administration, Settings, Machine Learning Settings. To get it back after adding memory, delete that file, start Immich again and turn the setting on.",
+          "es": "Cuando crees tu cuenta, apágalo también en Administración, Configuración, aprendizaje automático (Machine Learning). Para recuperarlo cuando le pongas más memoria, borra ese archivo, enciende Immich otra vez y activa el ajuste."
+        },
+        "links": [
+          {
+            "name": "Immich: turning machine learning off",
+            "url": "https://docs.immich.app/FAQ#how-can-i-disable-machine-learning"
+          }
+        ]
       },
       {
         "title": {

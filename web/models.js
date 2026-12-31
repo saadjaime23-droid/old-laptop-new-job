@@ -15,7 +15,9 @@ const RULES = [
   [/\bxps\s*(?:1[3-7]\s+)?(\d{4})\b/i, (m) => exact(m[1], { 2013: [9333], 2015: [9343, 9550], 2016: [9360], 2017: [9365, 9560], 2018: [9370, 9570], 2019: [9380, 7390, 7590], 2020: [9300, 9310, 9500, 9700], 2021: [9305, 9510, 9710], 2022: [9315, 9320, 9520, 9720], 2023: [9730], 2024: [9340] }, true) ?? { 9350: { years: [2015, 2024], core: true }, 9530: { years: [2013, 2023], core: true } }[m[1]]],
   [/\binspiron\s*(?:1[1-7][a-z]*\s+)?n?(\d{4})\b/i, (m) => exact(m[1], { 2007: [1520, 1521], 2008: [1525, 1526], 2009: [1440, 1545], 2010: [1564, 4010, 5010], 2011: [4110, 5110], 2013: [3421, 3437, 3521, 3537, 5521, 5537], 2014: [3441, 3442, 3541, 3542, 5547], 2015: [3443, 3543, 3558, 5548, 5558], 2016: [3567, 5567], 2018: [3573, 3576, 5570, 5575], 2019: [3493, 3580, 3583, 3593] })],
   // Lenovo and IBM
-  [/\b(?:thinkpad\s*)?[tx]([2-5])(\d)0[a-z]{0,2}\b/i, (m) => ({ years: [THINKPAD[m[2]]], core: true })],
+  // "T430" is a ThinkPad whether or not they say so, but the "HP Pavilion x360" and the "Asus X550LA" are not.
+  [/\b(?:thinkpad\s*)?[tx]([2-5])(\d)0[a-z]{0,2}\b/i, (m) => ((OTHER_BRAND.test(m.input) && !/\b(?:thinkpad|lenovo)\b/i.test(m.input)) || THINKPAD_NEVER.has(m[1] + m[2]) ? null : { years: [THINKPAD[m[2]]], core: true })],
+  [/\b(?:thinkpad\s*x201|x201\w?\s*thinkpad)/i, () => ({ years: [2010], core: true })],
   [/\bthinkpad\s*[lew][345](\d)0[a-z]{0,2}\b/i, (m) => ({ years: [THINKPAD[m[1]]] })],
   [/\bthinkpad\s*p5([0-3])s?\b/i, (m) => ({ years: [2016 + Number(m[1])], core: true })],
   [/\bx1 carbon\b(?:\W*(?:gen\W*)?(\d{1,2})(?:st|nd|rd|th)?\b)?/i, (m) => (m[1] ? { years: [[2012, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024][m[1] - 1]], core: true } : null)],
@@ -31,6 +33,9 @@ const RULES = [
   [/\b(?:eee ?pc|aspire one|hp mini|dell mini|inspiron mini|ideapad s10)\b/i, () => ({ years: [2009], netbook: true })],
 ];
 
+const OTHER_BRAND = /\b(?:hp|hewlett|pavilion|envy|spectre|compaq|presario|asus|acer|aspire|toshiba|satellite|dynabook|sony|vaio|samsung|dell|inspiron|gateway|msi|fujitsu|lifebook|huawei|lg|packard|emachines|gigabyte|razer|alienware|xiaomi|chuwi|medion|surface|macbook|ge?force|radeon|gtx?|rtx|quadro)\b/i;
+/** Numbers after a T or an X that Lenovo never put on a ThinkPad: the X360, the T300. */
+const THINKPAD_NEVER = new Set(['36', '35', '34', '33', '32', '30', '31', '37', '38', '39']);
 const THINKPAD = { 0: 2008, 1: 2010, 2: 2011, 3: 2012, 4: 2013, 5: 2015, 6: 2016, 7: 2017, 8: 2018, 9: 2019 };
 
 function exact(number, table, core = false) {

@@ -27,7 +27,9 @@ const icon = `data:image/svg+xml,${encodeURIComponent(read('web/icon.svg').trim(
 /** The front page. The Spanish one is the same page at another address, with its own title. */
 export function build(lang = 'en') {
   const fonts = { dela: data('web/fonts/dela-gothic-one.woff2'), familjen: data('web/fonts/familjen-grotesk.woff2') };
-  const css = read('web/style.css').replace('fonts/dela-gothic-one.woff2', fonts.dela).replace('fonts/familjen-grotesk.woff2', fonts.familjen);
+  // The page carries the fonts inside, so it carries their licence too: people copy this one file to USB sticks.
+  const licence = `/*\n${['dela-gothic-one', 'familjen-grotesk'].map((f) => read(`web/fonts/${f}-LICENSE.txt`).trim()).join('\n\n')}\n*/\n`;
+  const css = licence + read('web/style.css').replace('fonts/dela-gothic-one.woff2', fonts.dela).replace('fonts/familjen-grotesk.woff2', fonts.familjen);
   const jobs = loadJobs().map(({ file, ...job }) => job);
   const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
   return read('web/index.html')

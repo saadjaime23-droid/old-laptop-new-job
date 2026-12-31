@@ -17,6 +17,20 @@ test('What people type', () => {
   has('Toshiba Satellite 512MB RAM Pentium M 40GB', { model: 'Toshiba Satellite', ram: 0.5, disk: 40, arch: 'x86' });
 });
 
+test('A name that looks like something else', () => {
+  // The x360 is not a ThinkPad, the HP 2000 is not from the year 2000 and neither is Intel's HD 2000.
+  for (const text of ['HP Pavilion x360', 'Asus X550LA', 'Asus T300 Chi', 'Acer T230H', 'HP 2000 Notebook PC', 'HP 2000-2b19WM']) has(text, { year: null, arch: null });
+  has('HP Pavilion x360 14 i5-8250U 8GB', { year: 2017, win11: true });
+  has('HP 2000 Notebook PC', { model: 'HP 2000 Notebook PC' });
+  has('Intel Core i5-2410M Intel HD 2000 4GB', { year: 2011, ram: 4 });
+  has('laptop 2000', { year: 2000 });
+  for (const text of ['T430', 'Lenovo T430', 'ThinkPad T430 GeForce GT 730M']) has(text, { year: 2012, sse41: true });
+  has('MacBook Air M2 8GB 256GB', { year: 2022, arch: 'arm' });
+  has('MacBook Pro M3', { year: 2023 });
+  has('Selling my old HP laptop, works great! i3-2350M 4GB 500GB HDD', { model: 'HP laptop', year: 2011 });
+  has('Del Latitud 7490 disco solido 240gb', { model: 'Dell Latitude 7490', ssd: true, disk: 240 });
+});
+
 test('Sizes in any order', () => {
   has('8GB 256GB', { ram: 8, disk: 256 });
   has('256GB SSD 8GB', { ram: 8, disk: 256, ssd: true });

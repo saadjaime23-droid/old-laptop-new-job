@@ -68,7 +68,7 @@
         "links": [
           {
             "name": "Home Assistant Installer",
-            "url": "https://www.home-assistant.io/installation/generic-x86-64"
+            "url": "https://www.home-assistant.io/installation/mini-pc/"
           }
         ]
       },
@@ -124,13 +124,13 @@
     ],
     "official": {
       "name": "Home Assistant on generic x86-64",
-      "url": "https://www.home-assistant.io/installation/generic-x86-64"
+      "url": "https://www.home-assistant.io/installation/mini-pc/"
     }
   },
   "sources": [
     {
       "what": "64-bit, UEFI boot and a 32 GB drive",
-      "url": "https://www.home-assistant.io/installation/generic-x86-64/",
+      "url": "https://www.home-assistant.io/installation/mini-pc/",
       "checked": "2026-12-30"
     },
     {

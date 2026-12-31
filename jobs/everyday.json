@@ -80,13 +80,29 @@
           "es": "Instálalo"
         },
         "text": {
-          "en": "Open Install Linux Mint on the desktop. Choose your language, tick the multimedia codecs, and choose Erase disk and install Linux Mint. Create your user and wait. When it asks, restart and take the stick out.",
-          "es": "Abre Install Linux Mint en el escritorio. Elige tu idioma, marca los códecs multimedia y escoge borrar el disco e instalar Linux Mint. Crea tu usuario y espera. Cuando lo pida, reinicia y saca la USB."
+          "en": "Open Install Linux Mint on the desktop. Choose your language, time zone and keyboard, and create your user. Choose Automated Installation, then the laptop's drive, and confirm that it can be erased. At the end of the summary, press Install. When it asks, restart and take the stick out.",
+          "es": "Abre Install Linux Mint en el escritorio. Elige tu idioma, tu zona horaria y tu teclado, y crea tu usuario. Escoge la instalación automática (Automated Installation), luego el disco de la laptop, y confirma que se puede borrar. Al final del resumen, presiona Instalar. Cuando lo pida, reinicia y saca la USB."
         },
         "note": {
           "en": "This is the step that erases the drive.",
           "es": "Este es el paso que borra el disco."
         }
+      },
+      {
+        "title": {
+          "en": "Let it play everything",
+          "es": "Que reproduzca todo"
+        },
+        "text": {
+          "en": "In the menu, open Sound & Video and then Install Multimedia Codecs. Without them, some videos and songs do not play.",
+          "es": "En el menú, abre Sonido y video y luego Instalar códecs multimedia. Sin ellos, algunos videos y canciones no se reproducen."
+        },
+        "links": [
+          {
+            "name": "Linux Mint codecs",
+            "url": "https://linuxmint-installation-guide.readthedocs.io/en/latest/codecs.html"
+          }
+        ]
       },
       {
         "title": {

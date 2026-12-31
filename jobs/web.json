@@ -112,6 +112,11 @@
       "what": "4 GB of RAM, 16 GB of storage, 64-bit Intel or AMD. Hardware from 2012 or earlier is not supported and unlikely to work",
       "url": "https://support.google.com/chromeosflex/answer/11552529",
       "checked": "2026-12-30"
+    },
+    {
+      "what": "The models Google has tried, and until when each one gets updates",
+      "url": "https://support.google.com/chromeosflex/answer/11513094",
+      "checked": "2026-12-30"
     }
   ]
 }

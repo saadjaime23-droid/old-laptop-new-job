@@ -63,7 +63,7 @@
         "links": [
           {
             "name": "Kiwix",
-            "url": "https://kiwix.org/en/applications/"
+            "url": "https://get.kiwix.org/en/solutions/applications/"
           }
         ]
       },
@@ -110,7 +110,7 @@
     ],
     "official": {
       "name": "Kiwix",
-      "url": "https://kiwix.org/en/applications/"
+      "url": "https://get.kiwix.org/en/solutions/applications/"
     }
   },
   "sources": [

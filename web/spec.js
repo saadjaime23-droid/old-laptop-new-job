@@ -7,6 +7,7 @@ import { decodeModel } from './models.js';
  */
 
 const CORE_YEARS = { 1: 2010, 2: 2011, 3: 2012, 4: 2013, 5: 2015, 6: 2015, 7: 2016, 8: 2017, 9: 2019, 10: 2019, 11: 2020, 12: 2022, 13: 2023, 14: 2024 };
+const APPLE_YEARS = { 1: 2020, 2: 2022, 3: 2023, 4: 2024, 5: 2025 };
 const RYZEN_YEARS = { 2: 2018, 3: 2019, 4: 2020, 5: 2021, 6: 2022, 7: 2023, 8: 2024, 9: 2025 };
 
 const ORDINALS = ['', 'primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', '[sz][eé]ptima', 'octava', 'novena', 'd[eé]cima', '(?:und[eé]cima|onceava)', '(?:duod[eé]cima|doceava)'];
@@ -24,8 +25,8 @@ const x64 = (name, year, extra = {}) => ({ name, year, arch: 'x64', sse41: null,
 
 /** Each rule: a pattern, and what that family of processors is known to have. First match wins. */
 const RULES = [
-  [/\bapple m(\d)\b|\bm([1-5]) (?:pro|max|chip)\b/i, (m) => ({ name: `Apple M${m[1] ?? m[2]}`, year: 2019 + Number(m[1] ?? m[2]), arch: 'arm', sse41: false, win11: false, cores: 8 })],
-  [/\b(?:macbook|imac|mac mini|mac)\b.*?\bm([1-5])\b(?!-)/i, (m) => ({ name: `Apple M${m[1]}`, year: 2019 + Number(m[1]), arch: 'arm', sse41: false, win11: false, cores: 8 })],
+  [/\bapple m(\d)\b|\bm([1-5]) (?:pro|max|chip)\b/i, (m) => ({ name: `Apple M${m[1] ?? m[2]}`, year: APPLE_YEARS[m[1] ?? m[2]] ?? null, arch: 'arm', sse41: false, win11: false, cores: 8 })],
+  [/\b(?:macbook|imac|mac mini|mac)\b.*?\bm([1-5])\b(?!-)/i, (m) => ({ name: `Apple M${m[1]}`, year: APPLE_YEARS[m[1]] ?? null, arch: 'arm', sse41: false, win11: false, cores: 8 })],
   [/\bsnapdragon\b|\bqualcomm\b/i, () => ({ name: 'Qualcomm Snapdragon', year: null, arch: 'arm', sse41: false, win11: null, cores: null })],
   [/\bcore\W*(?:\(tm\))?\W*ultra\b/i, () => x64('Intel Core Ultra', 2024, { sse41: true, win11: true, cores: 8 })],
   [/\bi([3579])[-\s]*(\d{3,5})\s?([a-z]{0,2}\d?)\b/i, core],
@@ -93,7 +94,7 @@ export function decodeCpu(text) {
 
 const GB = (n, unit) => Math.round(Number(String(n).replace(',', '.')) * (/^t/i.test(unit) ? 1000 : 1) * 10) / 10;
 const MEMORY = '(?:ram|memory|memoria|ddr\\d?l?|lpddr\\dx?)';
-const FLASH = '(?:ssd|nvme|emmc|m\\.2|solid state|estado s[oó]lido)';
+const FLASH = '(?:ssd|nvme|emmc|m\\.2|solid state|(?:estado|disco) s[oó]lido)';
 const UNIT = '([gt])(?:b|igas?|eras?|ib)';
 const SIZES = '(\\d+(?:[.,]\\d)?)\\s*' + UNIT + '\\b';
 const SPIN = '(?:hdd|hard ?drive|hard ?disk|disco duro|sata|rpm)';
@@ -103,8 +104,15 @@ const STORE = `(?:${FLASH}|${SPIN}|storage|almacenamiento|disk|disco|drive)`;
 export const ramLimit = (spec) => spec.maxRam ?? (spec.arch === 'x86' || (spec.year ?? 2012) <= 2009 ? 4 : (spec.year ?? 2012) <= 2012 ? 8 : 16);
 
 /** Slips of the finger and of the space bar in the names people type most. */
-const SLIPS = [[/\bl+at+it+ud?e?\b/gi, 'Latitude'], [/\binspi?ri?on\b/gi, 'Inspiron'], [/\bthink pad\b/gi, 'ThinkPad'], [/\belite book\b/gi, 'EliteBook'], [/\bpro book\b/gi, 'ProBook'], [/\bmac book\b/gi, 'MacBook'], [/\bidea pad\b/gi, 'IdeaPad'], [/\b(thinkpad )([tx]) (\d{3})\b/gi, '$1$2$3']];
+const SLIPS = [[/\bl+at+it+ud?e?\b/gi, 'Latitude'], [/\binspi?ri?on\b/gi, 'Inspiron'], [/\bthin[kc]\s?pa?d\b/gi, 'ThinkPad'], [/\bdel(?= (?:latitude|inspiron|vostro|precision|xps)\b)/gi, 'Dell'], [/\bmacbo+c?k\b/gi, 'MacBook'], [/\belite book\b/gi, 'EliteBook'], [/\bpro book\b/gi, 'ProBook'], [/\bmac book\b/gi, 'MacBook'], [/\bidea pad\b/gi, 'IdeaPad'], [/\b(thinkpad )([tx]) (\d{3})\b/gi, '$1$2$3']];
 const tidy = (text) => SLIPS.reduce((t, [slip, name]) => t.replace(slip, name), text);
+
+/**
+ * The year somebody wrote. "HP 2000", "Intel HD 2000" and "RTX 2050" are names, and no laptop is older than its processor.
+ */
+function saidYear(text, cpuYear) {
+  return [...text.matchAll(/\b(199\d|20[0-3]\d)\b/g)].find((m) => !(m[1] === '2000' && /\b(?:hp|compaq|presario)\s*$/i.test(text.slice(0, m.index))) && !/\b(?:hd|uhd|iris|graphics|gtx?|rtx|mx|quadro|radeon|geforce|armada)\s*$/i.test(text.slice(0, m.index)) && !(cpuYear && Number(m[1]) < cpuYear - 1)) ?? null;
+}
 
 /** Reads free text: a sticker, an ad, or "ThinkPad T430 i5-3320M 8GB 500GB HDD". */
 export function parseText(text) {
@@ -144,7 +152,7 @@ export function parseText(text) {
     if (bigger && (spec.ram === null || spec.ram === bigger)) [spec.ram, spec.disk] = [spec.disk, bigger];
   }
 
-  const said = t.match(/\b(199\d|20[0-3]\d)\b/);
+  const said = saidYear(t, cpu?.year);
   spec.mac = /\bmac(book)?\b/i.test(t);
   Object.assign(spec, withModel(spec, known));
   if (said) spec.year = Number(said[1]);
@@ -152,7 +160,7 @@ export function parseText(text) {
 
   // What is written before the first number we understood is usually the model.
   const cut = [cpu?.at, t.search(/\d+(?:[.,]\d)?\s*(?:[mgt]b|gigas?|teras?|megas?|de ram|de memoria|de disco)\b/i), said?.index].filter((i) => i > 0);
-  const model = t.slice(0, cut.length ? Math.min(...cut) : undefined).replace(/\b(intel|amd|core|with|con|procesador|processor|cpu)\b\W*/gi, '').replace(/[\s\-:(]+$/, '').replace(/^\s*(?:se vende|vendo|remato|cambio|for sale|selling)\b\W*/i, '').replace(/(?:\s+(?:de|del|con|with|from|y|and|en|modelo|a[nñ]o|early|mid|late|mediados|finales|principios))+$/i, '').trim();
+  const model = t.slice(0, cut.length ? Math.min(...cut) : undefined).replace(/\b(intel|amd|core|with|con|procesador|processor|cpu)\b\W*/gi, '').replace(/[\s\-:(]+$/, '').replace(/^\s*(?:se vende|vendo|remato|cambio|for sale|selling)\b\W*/i, '').replace(/\b(?:my old|mi vieja|works (?:great|well|fine|perfectly)|(?:in )?(?:good|great|excellent) condition|(?:en )?(?:buen|excelente) estado|funciona(?:ndo)?(?: bien| perfecto| al 100)?|usad[ao]|used|barata)\b[\s!.]*/gi, ' ').replace(/\s+/g, ' ').trim().replace(/(?:\s+(?:disco s[oó]lido|disco duro|disco|ssd|hdd|nvme|hard drive|ram|memoria|de|del|con|with|from|y|and|en|modelo|a[nñ]o|early|mid|late|mediados|finales|principios))+$/i, '').trim();
   if (model.length > 2 && model.length < 40 && !/^(an? |mi |my |una? )?(old |vieja? )?(laptop|notebook|computer|computadora|compu|pc)( vieja?)?$/i.test(model)) spec.model = model;
   return spec;
 }

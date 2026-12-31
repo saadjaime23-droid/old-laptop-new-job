@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0
+
+Somebody read both languages from start to finish and tried 28 laptops. What changed:
+
+- **Wrong laptops.** The HP Pavilion x360 is no longer a ThinkPad, the HP 2000 is no longer from the year 2000, `Intel HD 2000` is not a year, and Apple's M2 is from 2022.
+- **32-bit laptops.** The photo and movie guides offered a 32-bit Debian, and neither program runs on it. That advice is gone.
+- **Guides.** Linux Mint follows its current installer. Batocera says which of its two images to choose. Immich explains how to run with 4 GB. openmediavault explains what to do with a drive that was already in use. Pi-hole gets its fixed address before the whole house depends on it. The first connection to the laptop warns that the password is invisible.
+- **Old browsers.** The colours work in the last browser that Windows 7 can run, and the script for Windows works there too.
+- **Privacy.** With scripts turned off, the box in the guides no longer sends what you type.
+- The page carries the licence of its fonts, and a link to the project at the top.
+- A workflow follows the commands of the photo, movie and ad blocker guides on a clean Debian, with the memory each guide says is enough.
+
 ## 0.5.1
 
 It understands laptops the way people and shops describe them: `i5 8va gen`, `8th Gen Intel Core i5`, `16 de ram`, `ssd 480`, `3 gigas`, `512mb`, and slips such as `Lattitude` or `t 480`. Laptops that never had a spinning drive, such as the MacBook Air, are not given one.

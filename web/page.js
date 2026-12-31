@@ -62,6 +62,6 @@ document.addEventListener('click', (e) => {
 // What is written after the # stays in the browser, so the laptop's details are not sent anywhere.
 document.querySelector('.try')?.addEventListener('submit', (e) => {
   e.preventDefault();
-  const typed = e.target.laptop.value.trim();
+  const typed = e.target.elements.laptop.value.trim();
   location.href = e.target.action + (typed ? `#laptop=${encodeURIComponent(typed)}` : '');
 });

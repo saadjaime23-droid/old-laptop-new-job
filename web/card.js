@@ -23,7 +23,7 @@ export function cardSvg({ stuck, count, model, lang = 'en', fonts = null }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <style>${fonts ? `@font-face{font-family:"Dela Gothic One";src:url(${fonts.dela})}@font-face{font-family:"Familjen Grotesk";src:url(${fonts.familjen});font-weight:400 700}` : ''}</style>
 <defs><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse" x="6" y="10"><path d="M0 0H42M0 0V42" stroke="#fff" stroke-opacity=".17" stroke-width="2"/></pattern><radialGradient id="lamp" cx=".68" cy=".42" r=".62"><stop offset="0" stop-color="#74B4F5" stop-opacity=".55"/><stop offset="1" stop-color="#74B4F5" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="630" fill="#1D5FA6"/><rect width="1200" height="630" fill="url(#lamp)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<rect width="1200" height="630" fill="#185496"/><rect width="1200" height="630" fill="url(#lamp)"/><rect width="1200" height="630" fill="url(#grid)"/>
 <rect y="598" width="1200" height="32" fill="#174D88"/><path d="${Array.from({ length: 151 }, (_, i) => `M${i * 8} 630v-${i % 10 ? 11 : 23}`).join('')}" stroke="#fff" stroke-width="1.500" stroke-opacity=".85"/>
 <g font-family="Dela Gothic One, sans-serif" font-size="${fs}" fill="#fff">${lines.map((l, i) => `<text x="54" y="${(top + i * fs * 1.16).toFixed(1)}">${esc(l)}</text>`).join('')}</g>
 <text x="54" y="548" font-family="Familjen Grotesk, sans-serif" font-size="25" font-weight="600" fill="#FFC531">old-laptop-new-job</text>

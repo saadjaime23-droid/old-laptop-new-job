@@ -1,0 +1,80 @@
+name: Guides
+
+# Follows the command part of a guide on a clean Debian, in a virtual machine with the memory the guide says is enough.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 9 3 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  debian:
+    name: ${{ matrix.job }} with ${{ matrix.ram }} GB
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { job: photos, ram: 4, cores: 2, check: "curl -fsS http://localhost:2283/api/server/ping | grep pong" }
+          - { job: photos, ram: 6, cores: 2, check: "curl -fsS http://localhost:2283/api/server/ping | grep pong" }
+          - { job: movies, ram: 4, cores: 2, check: "curl -fsS http://localhost:8096/health | grep Healthy" }
+          - { job: ads, ram: 0.5, cores: 1, check: "curl -fsSL -o /dev/null http://localhost/admin && dig +short @127.0.0.1 doubleclick.net | grep -x 0.0.0.0 && dig +short @127.0.0.1 debian.org | grep '[0-9]'" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Start a clean Debian
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-x86 qemu-utils cloud-image-utils > /dev/null
+          curl -fsSL -o disk.qcow2 https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2
+          qemu-img resize disk.qcow2 32G
+          ssh-keygen -q -t ed25519 -N '' -f key
+          printf '#cloud-config\nusers:\n  - name: mary\n    groups: sudo\n    shell: /bin/bash\n    sudo: ALL=(ALL) NOPASSWD:ALL\n    ssh_authorized_keys: ["%s"]\n' "$(cat key.pub)" > user-data
+          cloud-localds seed.img user-data
+          qemu-system-x86_64 -enable-kvm -cpu host -smp ${{ matrix.cores }} -m "$(awk 'BEGIN { print ${{ matrix.ram }} * 1024 }')" \
+            -drive file=disk.qcow2,if=virtio -drive file=seed.img,if=virtio,format=raw \
+            -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22 -display none -daemonize
+          cat > vm <<'S'
+          #!/bin/bash
+          exec ssh -q -i key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 mary@localhost "$@"
+          S
+          chmod +x vm
+          for i in $(seq 60); do ./vm true && break; sleep 3; done
+          ./vm 'cloud-init status --wait > /dev/null; . /etc/os-release; echo $PRETTY_NAME; free -m; nproc'
+      - name: Type what the guide says
+        run: |
+          # The Pi-hole installer asks its questions on the screen. Here it takes the suggested answers by itself.
+          node scripts/guide-commands.js ${{ matrix.job }} ${{ matrix.ram }} | sed 's#install.pi-hole.net | bash#install.pi-hole.net | sudo bash -s -- --unattended#' > commands.sh
+          cat commands.sh
+          if [ ${{ matrix.job }} = ads ]; then ./vm "sudo mkdir -p /etc/pihole && printf '[dns]\nupstreams = [\"9.9.9.9\"]\n' | sudo tee /etc/pihole/pihole.toml > /dev/null"; fi
+          ./vm 'cat > commands.sh' < commands.sh
+          ./vm 'bash -e -o pipefail commands.sh'
+      - name: Restart it and see that everything comes back by itself
+        run: |
+          ./vm 'sudo apt-get install -yq curl dnsutils > /dev/null; sudo systemctl reboot' || true
+          sleep 20
+          for i in $(seq 60); do ./vm true && break; sleep 3; done
+          ./vm 'test -f restart-please && systemd-analyze cat-config systemd/logind.conf | grep ^HandleLidSwitch'
+          cat > check.sh <<'S'
+          for i in $(seq 90); do if ${{ matrix.check }}; then echo "It works"; free -m; exit 0; fi; sleep 5; done
+          free -m; sudo docker ps -a 2>/dev/null; exit 1
+          S
+          ./vm 'bash -s' < check.sh
+
+  packages:
+    name: Programs that the guides install with apt
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { image: 'ubuntu:26.04', for: 'Linux Mint 27', packages: gcompris-qt kiwix }
+          - { image: 'debian:13', for: 'antiX and Debian', packages: focuswriter kiwix gcompris-qt }
+    steps:
+      - run: |
+          docker run --rm ${{ matrix.image }} sh -c 'apt-get update -qq && for p in ${{ matrix.packages }}; do apt-get install -s -qq $p > /dev/null && apt-cache policy $p | head -3 || exit 1; done'

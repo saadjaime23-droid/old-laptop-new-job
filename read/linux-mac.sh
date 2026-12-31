@@ -7,7 +7,7 @@ code=
 if [ "$(uname)" = Darwin ]; then
   add model "$(sysctl -n hw.model)"
   add cpu "$(sysctl -n machdep.cpu.brand_string)"
-  [ "$(sysctl -n hw.optional.x86_64 2>/dev/null)" = 1 ] && add bits 64
+  case "$(sysctl -n hw.optional.x86_64 hw.optional.arm64 2>/dev/null)" in *1*) add bits 64 ;; esac
   add cores "$(sysctl -n hw.physicalcpu)"
   add ram "$(( $(sysctl -n hw.memsize) / 1073741824 ))"
   info=$(diskutil info / 2>/dev/null)
