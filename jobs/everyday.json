@@ -8,6 +8,16 @@
     "en": "Web, mail, video calls and documents, without Windows.",
     "es": "Internet, correo, videollamadas y documentos, sin Windows."
   },
+  "page": {
+    "en": {
+      "slug": "linux-mint-on-old-laptop",
+      "title": "How to put Linux Mint on an old laptop"
+    },
+    "es": {
+      "slug": "instalar-linux-mint-en-laptop-vieja",
+      "title": "Cómo instalar Linux Mint en una laptop vieja"
+    }
+  },
   "use": {
     "name": "Linux Mint 27",
     "url": "https://linuxmint.com"

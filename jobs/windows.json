@@ -8,6 +8,18 @@
     "en": "It meets the main requirements of Windows 11, so you can keep your programs.",
     "es": "Cumple los requisitos principales de Windows 11, así que conservas tus programas."
   },
+  "page": {
+    "en": {
+      "slug": "old-laptop-windows-10-or-11",
+      "title": "Can your old laptop stay on Windows?",
+      "intro": "Windows 11 if its processor is on Microsoft’s list. If not, Windows 10 until October 12, 2027."
+    },
+    "es": {
+      "slug": "laptop-vieja-windows-10-u-11",
+      "title": "¿Tu laptop vieja puede seguir en Windows?",
+      "intro": "Windows 11 si su procesador está en la lista de Microsoft. Si no, Windows 10 hasta el 12 de octubre de 2027."
+    }
+  },
   "use": {
     "name": "Windows 11",
     "url": "https://www.microsoft.com/windows/windows-11-specifications"

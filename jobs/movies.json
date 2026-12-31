@@ -9,6 +9,16 @@
     "en": "Your own movies and music on every TV and phone at home.",
     "es": "Tus propias películas y música en todas las teles y celulares de la casa."
   },
+  "page": {
+    "en": {
+      "slug": "old-laptop-movie-server",
+      "title": "How to turn an old laptop into a movie server"
+    },
+    "es": {
+      "slug": "servidor-de-peliculas-con-laptop-vieja",
+      "title": "Cómo hacer un servidor de películas con una laptop vieja"
+    }
+  },
   "use": {
     "name": "Jellyfin",
     "url": "https://jellyfin.org"

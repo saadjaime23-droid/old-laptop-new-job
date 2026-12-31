@@ -37,9 +37,12 @@ test('The readers only read', () => {
 });
 
 test('The page is one file that loads nothing from outside', () => {
-  const html = build();
-  assert.ok(!/<script[^>]+src=|<link[^>]+href="(?!data:)|@import|url\((?!["']?data:|#|\$)/.test(html));
-  assert.ok(html.includes('OLD_LAPTOP'));
+  for (const lang of ['en', 'es']) {
+    const html = build(lang);
+    // The canonical and alternate links are addresses for search engines, not something the page loads.
+    assert.ok(!/<script[^>]+src=|<link rel="(?!canonical|alternate)[^>]+href="(?!data:)|@import|url\((?!["']?data:|#|\$)/.test(html));
+    assert.ok(html.includes('OLD_LAPTOP') && html.includes(`<html lang="${lang}">`));
+  }
 });
 
 test('The commands of the guides are valid shell', { skip: windows }, () => {

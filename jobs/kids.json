@@ -8,6 +8,16 @@
     "en": "Games that teach reading, counting and logic, on a laptop nobody will cry over.",
     "es": "Juegos para leer, contar y pensar, en una laptop que nadie va a llorar si se cae."
   },
+  "page": {
+    "en": {
+      "slug": "old-laptop-for-kids",
+      "title": "How to set up an old laptop for a child"
+    },
+    "es": {
+      "slug": "laptop-vieja-para-ninos",
+      "title": "Cómo preparar una laptop vieja para un niño"
+    }
+  },
   "use": {
     "name": "Linux Mint + GCompris",
     "url": "https://gcompris.net"

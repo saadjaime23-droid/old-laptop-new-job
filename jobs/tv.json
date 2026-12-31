@@ -8,6 +8,16 @@
     "en": "Turns any TV with HDMI into one that plays your files, radio and podcasts.",
     "es": "Convierte cualquier tele con HDMI en una que reproduce tus archivos, radio y podcasts."
   },
+  "page": {
+    "en": {
+      "slug": "old-laptop-tv-box",
+      "title": "How to turn an old laptop into a TV box"
+    },
+    "es": {
+      "slug": "tv-box-con-laptop-vieja",
+      "title": "Cómo convertir una laptop vieja en TV box"
+    }
+  },
   "use": {
     "name": "LibreELEC + Kodi",
     "url": "https://libreelec.tv"

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+Each of the 14 guides now has a page of its own, in English and Spanish, that you can link, print or read without running anything: what the job needs, the steps, the boot key of every brand and where each requirement comes from. The Spanish version of the site has its own address, `/es/`.
+
+You can type your laptop on any guide to find out if it can do that job.
+
 ## 0.4.0
 
 The model is enough. The page knows the year of the common Dell, Lenovo and HP laptops, and for any other it asks one question: which Windows it came with. Memory and drive are filled with what was usual that year, marked as guesses.

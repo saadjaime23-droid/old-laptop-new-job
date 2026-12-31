@@ -9,6 +9,16 @@
     "en": "A folder everyone at home can open, and a place for backups.",
     "es": "Una carpeta que todos en casa pueden abrir, y un lugar para los respaldos."
   },
+  "page": {
+    "en": {
+      "slug": "old-laptop-as-nas",
+      "title": "How to turn an old laptop into a NAS"
+    },
+    "es": {
+      "slug": "nas-con-laptop-vieja",
+      "title": "Cómo hacer un NAS con una laptop vieja"
+    }
+  },
   "use": {
     "name": "openmediavault",
     "url": "https://www.openmediavault.org"

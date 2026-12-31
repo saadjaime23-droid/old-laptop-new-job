@@ -10,6 +10,7 @@ Edit the file in `jobs/`, change the number, the link and the `checked` date. Re
 
 Copy a file in `jobs/`. The fields:
 
+- `page`: the address (`slug`) and the title of its guide, in English and Spanish. Write the title the way somebody would search for it. An address does not change once it is published.
 - `needs`: the published minimum. Memory and disk in GB. Also `arch` (`x64`, `x86`), `cores`, `year`, `sse41`, `uefi`.
 - `better`: what makes it pleasant. This one is an opinion, and the page says so.
 - `otherwise`: optional. A reduced way it still works, with its own `needs` and `pitch`, and its own `use`, `catch` and `setup` if they change.

@@ -33,6 +33,23 @@ There is nothing to install. It is one web page, and it works on your phone.
   <img src="docs/jobs.png" width="820" alt="Three jobs as blocks of colour: ad blocker for the whole house, writing machine, and photo frame. Each one says what to install, what the catch is and has a button that opens its guide.">
 </p>
 
+## The guides
+
+- [How to put Linux Mint on an old laptop](https://saadjaime23-droid.github.io/old-laptop-new-job/linux-mint-on-old-laptop/)
+- [How to turn an old laptop into a Chromebook](https://saadjaime23-droid.github.io/old-laptop-new-job/old-laptop-to-chromebook/)
+- [Can your old laptop stay on Windows?](https://saadjaime23-droid.github.io/old-laptop-new-job/old-laptop-windows-10-or-11/)
+- [How to set up an old laptop for a child](https://saadjaime23-droid.github.io/old-laptop-new-job/old-laptop-for-kids/)
+- [How to back up your phone’s photos to an old laptop](https://saadjaime23-droid.github.io/old-laptop-new-job/old-laptop-photo-backup/)
+- [How to turn an old laptop into a movie server](https://saadjaime23-droid.github.io/old-laptop-new-job/old-laptop-movie-server/)
+- [How to turn an old laptop into a NAS](https://saadjaime23-droid.github.io/old-laptop-new-job/old-laptop-as-nas/)
+- [How to run Home Assistant on an old laptop](https://saadjaime23-droid.github.io/old-laptop-new-job/home-assistant-on-old-laptop/)
+- [How to run Pi-hole on an old laptop](https://saadjaime23-droid.github.io/old-laptop-new-job/pi-hole-on-old-laptop/)
+- [How to turn an old laptop into a retro console](https://saadjaime23-droid.github.io/old-laptop-new-job/old-laptop-retro-console/)
+- [How to turn an old laptop into a TV box](https://saadjaime23-droid.github.io/old-laptop-new-job/old-laptop-tv-box/)
+- [How to keep Wikipedia offline on an old laptop](https://saadjaime23-droid.github.io/old-laptop-new-job/offline-wikipedia-on-old-laptop/)
+- [How to turn an old laptop into a writing machine](https://saadjaime23-droid.github.io/old-laptop-new-job/old-laptop-writing-machine/)
+- [How to turn an old laptop into a photo frame](https://saadjaime23-droid.github.io/old-laptop-new-job/old-laptop-photo-frame/)
+
 ## If you do not know the specs
 
 Open the old laptop, choose **Or let the laptop tell us**, and paste a short script. You can read all of it first: [Windows](read/windows.ps1), [Mac and Linux](read/linux-mac.sh).

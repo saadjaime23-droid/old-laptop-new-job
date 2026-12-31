@@ -9,6 +9,16 @@
     "en": "Your phone uploads its photos here by itself, with albums, faces and search.",
     "es": "Tu celular sube aquí sus fotos solo, con álbumes, caras y búsqueda."
   },
+  "page": {
+    "en": {
+      "slug": "old-laptop-photo-backup",
+      "title": "How to back up your phone’s photos to an old laptop"
+    },
+    "es": {
+      "slug": "respaldar-fotos-en-laptop-vieja",
+      "title": "Cómo respaldar las fotos del celular en una laptop vieja"
+    }
+  },
   "use": {
     "name": "Immich",
     "url": "https://immich.app"

@@ -9,6 +9,16 @@
     "en": "Runs your lights, plugs and sensors without anyone's cloud.",
     "es": "Maneja tus luces, enchufes y sensores sin la nube de nadie."
   },
+  "page": {
+    "en": {
+      "slug": "home-assistant-on-old-laptop",
+      "title": "How to run Home Assistant on an old laptop"
+    },
+    "es": {
+      "slug": "home-assistant-en-laptop-vieja",
+      "title": "Cómo instalar Home Assistant en una laptop vieja"
+    }
+  },
   "use": {
     "name": "Home Assistant",
     "url": "https://www.home-assistant.io"

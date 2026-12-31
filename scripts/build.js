@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // Builds the whole page as one HTML file. It also works from a USB stick, without internet.
 import fs from 'node:fs';
+import path from 'node:path';
 import { loadJobs, loadShared } from './jobs.js';
+import { KEY as INDEXNOW } from './indexnow.js';
+import { LANGS, guidePage, guidePath, homeBody, homeHead, homePath, sitemap } from './pages.js';
 
 const root = new URL('../', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, root), 'utf8');
@@ -19,25 +22,47 @@ function bundle(files) {
   }).join('\n');
 }
 
-export function build(site = 'https://saadjaime23-droid.github.io/old-laptop-new-job/') {
+const icon = `data:image/svg+xml,${encodeURIComponent(read('web/icon.svg').trim())}`;
+
+/** The front page. The Spanish one is the same page at another address, with its own title. */
+export function build(lang = 'en') {
   const fonts = { dela: data('web/fonts/dela-gothic-one.woff2'), familjen: data('web/fonts/familjen-grotesk.woff2') };
   const css = read('web/style.css').replace('fonts/dela-gothic-one.woff2', fonts.dela).replace('fonts/familjen-grotesk.woff2', fonts.familjen);
   const jobs = loadJobs().map(({ file, ...job }) => job);
-  const about = 'Type what you know about an old laptop and see which jobs it can still do: photo backup, retro console, smart home, first computer for a kid and more.';
   const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
   return read('web/index.html')
-    .replace('<title>old-laptop-new-job</title>', `<title>old-laptop-new-job: what is this laptop still good for?</title>\n<meta name="description" content="${about}">\n<meta property="og:title" content="What is this laptop still good for?">\n<meta property="og:description" content="${about}">\n<meta property="og:image" content="${site}social-preview.png">\n<meta name="twitter:card" content="summary_large_image">`)
-    .replace('href="icon.svg"', `href="data:image/svg+xml,${encodeURIComponent(read('web/icon.svg').trim())}"`)
+    .replace('<html lang="en">', `<html lang="${lang}">`)
+    .replace('<title>old-laptop-new-job</title>', () => homeHead(lang))
+    .replace('href="icon.svg"', `href="${icon}"`)
     .replace('<link rel="stylesheet" href="style.css">', () => `<style>${css}</style>`)
+    .replace('<div id="app"></div>', () => `<div id="app">${homeBody(lang, jobs)}</div>`)
     .replace('<script type="module" src="app.js"></script>', () => `<script>\nglobalThis.OLD_LAPTOP = ${json({ jobs, shared: loadShared(), readers, fonts })};\n${bundle(['strings.js', 'models.js', 'spec.js', 'judge.js', 'stickers.js', 'bench.js', 'guide.js', 'card.js', 'app.js']).replace(/<\/script/g, '<\\/script')}\n</script>`);
+}
+
+/** Every file of the site: path and content. */
+export function files() {
+  const jobs = loadJobs();
+  const shared = loadShared();
+  const out = new Map(LANGS.map((lang) => [`${homePath(lang)}index.html`, build(lang)]));
+  const card = (job) => (fs.existsSync(new URL(`docs/cards/${job.id}.png`, root)) ? `cards/${job.id}.png` : 'social-preview.png');
+  for (const job of jobs) for (const lang of LANGS) out.set(`${guidePath(job, lang)}index.html`, guidePage(job, lang, { jobs, shared, icon, image: card(job) }));
+  out.set('assets/style.css', `${read('web/style.css')}\n${read('web/page.css')}`);
+  out.set('assets/page.js', read('web/page.js'));
+  out.set('sitemap.xml', sitemap(jobs));
+  out.set(`${INDEXNOW}.txt`, INDEXNOW);
+  return out;
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${fs.realpathSync(process.argv[1])}`).href) {
   const out = process.argv[2] ?? 'site';
-  fs.mkdirSync(out, { recursive: true });
-  const html = build();
-  fs.writeFileSync(`${out}/index.html`, html);
-  const preview = new URL('docs/social-preview.png', root);
-  if (fs.existsSync(preview)) fs.copyFileSync(preview, `${out}/social-preview.png`);
-  console.log(`${out}/index.html  ${(html.length / 1024).toFixed(0)} KB`);
+  const pages = files();
+  for (const [name, content] of pages) {
+    fs.mkdirSync(path.dirname(`${out}/${name}`), { recursive: true });
+    fs.writeFileSync(`${out}/${name}`, content);
+  }
+  for (const [from, to] of [['web/fonts', 'assets/fonts'], ['docs/cards', 'cards'], ['docs/social-preview.png', 'social-preview.png']]) {
+    const source = new URL(from, root);
+    if (fs.existsSync(source)) fs.cpSync(source, `${out}/${to}`, { recursive: true });
+  }
+  console.log(`${pages.size} files in ${out}. index.html is ${(pages.get('index.html').length / 1024).toFixed(0)} KB.`);
 }

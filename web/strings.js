@@ -118,7 +118,8 @@ export const STRINGS = {
     goodbyeText: 'Someone else may want it. Erase the drive, then offer it to a school, a repair café or a neighbour. If it does not turn on, an electronics recycler can reuse its parts.',
     foot: 'The numbers called requirements come from each project’s own pages. “More comfortable with” is our opinion.',
     wrong: 'Something wrong or missing?',
-    project: 'Project on GitHub',
+    allGuides: (n) => `All ${n} guides`,
+    project: 'Did it help? Star it on GitHub',
   },
   es: {
     ask: '¿Qué laptop tienes?',
@@ -226,7 +227,8 @@ export const STRINGS = {
     goodbyeText: 'A alguien más le puede servir. Borra el disco y ofrécela a una escuela, un taller comunitario o un vecino. Si no enciende, un centro de reciclaje de electrónicos puede aprovechar sus piezas.',
     foot: 'Los requisitos salen de las páginas de cada proyecto. “Más cómodo con” es nuestra opinión.',
     wrong: '¿Algo está mal o falta?',
-    project: 'Proyecto en GitHub',
+    allGuides: (n) => `Las ${n} guías`,
+    project: '¿Te sirvió? Dale una estrella en GitHub',
   },
 };
 

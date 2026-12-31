@@ -157,6 +157,10 @@ dd { margin: 0; }
 .tips dt { font-size: 21px; line-height: 1.25; }
 .tips dd { margin-top: 6px; line-height: 1.45; }
 .bye { max-width: 62ch; font-size: 20px; }
+.guides { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px 32px; }
+.guides a { display: flex; align-items: center; gap: 14px; padding: 8px 0; text-decoration: none; font-weight: 600; line-height: 1.25; }
+.guides a:hover span { text-decoration: underline; }
+.guides svg { flex: none; width: 62px; height: 62px; filter: drop-shadow(0 2px 2px rgb(16 35 58 / .35)); }
 .foot { margin-block: 60px 0; padding-block: 22px 60px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 16px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
 
 dialog { width: min(820px, 100% - 32px); border: 0; border-radius: 10px; padding: 24px; background: var(--sheet); color: var(--ink); }

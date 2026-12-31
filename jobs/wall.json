@@ -9,6 +9,16 @@
     "en": "A screen in the kitchen with the family photos, the calendar or the weather.",
     "es": "Una pantalla en la cocina con las fotos de la familia, el calendario o el clima."
   },
+  "page": {
+    "en": {
+      "slug": "old-laptop-photo-frame",
+      "title": "How to turn an old laptop into a photo frame"
+    },
+    "es": {
+      "slug": "portarretratos-con-laptop-vieja",
+      "title": "Cómo convertir una laptop vieja en portarretratos"
+    }
+  },
   "use": {
     "name": "antiX",
     "url": "https://antixlinux.com"

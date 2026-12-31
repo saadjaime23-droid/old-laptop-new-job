@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://saadjaime23-droid.github.io/old-laptop-new-job/?lang=es"><b>Pruébalo con tu laptop</b></a> &nbsp; | &nbsp; <a href="README.md">Read in English</a>
+  <a href="https://saadjaime23-droid.github.io/old-laptop-new-job/es/"><b>Pruébalo con tu laptop</b></a> &nbsp; | &nbsp; <a href="README.md">Read in English</a>
 </p>
 
 No se instala nada. Es una sola página web y funciona en tu celular.
@@ -32,6 +32,23 @@ No se instala nada. Es una sola página web y funciona en tu celular.
 <p align="center">
   <img src="docs/jobs.png" width="820" alt="Tres trabajos en bloques de color. Cada uno dice qué instalar, cuál es la desventaja y tiene un botón que abre su guía.">
 </p>
+
+## Las guías
+
+- [Cómo instalar Linux Mint en una laptop vieja](https://saadjaime23-droid.github.io/old-laptop-new-job/es/instalar-linux-mint-en-laptop-vieja/)
+- [Cómo convertir una laptop vieja en Chromebook](https://saadjaime23-droid.github.io/old-laptop-new-job/es/convertir-laptop-vieja-en-chromebook/)
+- [¿Tu laptop vieja puede seguir en Windows?](https://saadjaime23-droid.github.io/old-laptop-new-job/es/laptop-vieja-windows-10-u-11/)
+- [Cómo preparar una laptop vieja para un niño](https://saadjaime23-droid.github.io/old-laptop-new-job/es/laptop-vieja-para-ninos/)
+- [Cómo respaldar las fotos del celular en una laptop vieja](https://saadjaime23-droid.github.io/old-laptop-new-job/es/respaldar-fotos-en-laptop-vieja/)
+- [Cómo hacer un servidor de películas con una laptop vieja](https://saadjaime23-droid.github.io/old-laptop-new-job/es/servidor-de-peliculas-con-laptop-vieja/)
+- [Cómo hacer un NAS con una laptop vieja](https://saadjaime23-droid.github.io/old-laptop-new-job/es/nas-con-laptop-vieja/)
+- [Cómo instalar Home Assistant en una laptop vieja](https://saadjaime23-droid.github.io/old-laptop-new-job/es/home-assistant-en-laptop-vieja/)
+- [Cómo instalar Pi-hole en una laptop vieja](https://saadjaime23-droid.github.io/old-laptop-new-job/es/pi-hole-en-laptop-vieja/)
+- [Cómo convertir una laptop vieja en consola retro](https://saadjaime23-droid.github.io/old-laptop-new-job/es/consola-retro-con-laptop-vieja/)
+- [Cómo convertir una laptop vieja en TV box](https://saadjaime23-droid.github.io/old-laptop-new-job/es/tv-box-con-laptop-vieja/)
+- [Cómo tener Wikipedia sin internet en una laptop vieja](https://saadjaime23-droid.github.io/old-laptop-new-job/es/wikipedia-sin-internet-en-laptop-vieja/)
+- [Cómo convertir una laptop vieja en máquina de escribir](https://saadjaime23-droid.github.io/old-laptop-new-job/es/maquina-de-escribir-con-laptop-vieja/)
+- [Cómo convertir una laptop vieja en portarretratos](https://saadjaime23-droid.github.io/old-laptop-new-job/es/portarretratos-con-laptop-vieja/)
 
 ## Si no sabes qué tiene
 

@@ -8,6 +8,16 @@
     "en": "All of Wikipedia, books and courses, for a cabin, a school or a power cut.",
     "es": "Toda la Wikipedia, libros y cursos, para una cabaña, una escuela o un apagón."
   },
+  "page": {
+    "en": {
+      "slug": "offline-wikipedia-on-old-laptop",
+      "title": "How to keep Wikipedia offline on an old laptop"
+    },
+    "es": {
+      "slug": "wikipedia-sin-internet-en-laptop-vieja",
+      "title": "Cómo tener Wikipedia sin internet en una laptop vieja"
+    }
+  },
   "use": {
     "name": "Kiwix",
     "url": "https://kiwix.org"

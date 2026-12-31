@@ -9,6 +9,16 @@
     "en": "Blocks ads and trackers on every phone, TV and console on your Wi-Fi.",
     "es": "Bloquea anuncios y rastreadores en cada celular, tele y consola de tu Wi-Fi."
   },
+  "page": {
+    "en": {
+      "slug": "pi-hole-on-old-laptop",
+      "title": "How to run Pi-hole on an old laptop"
+    },
+    "es": {
+      "slug": "pi-hole-en-laptop-vieja",
+      "title": "Cómo instalar Pi-hole en una laptop vieja"
+    }
+  },
   "use": {
     "name": "Pi-hole",
     "url": "https://pi-hole.net"

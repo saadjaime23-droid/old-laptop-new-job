@@ -16,13 +16,25 @@ const remember = {
   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } },
 };
 
-const fromAddress = () => (location.hash.includes('=') ? parseCode(location.hash.slice(1)) : null);
-const asked = new URLSearchParams(location.search).get('lang');
+/** The guides send here what a person typed there, as #laptop=... */
+const typedElsewhere = () => {
+  const found = location.hash.match(/[#&]laptop=([^&]*)/)?.[1];
+  if (!found) return '';
+  try { return decodeURIComponent(found).slice(0, 300); } catch { return ''; }
+};
+const fromAddress = () => {
+  const typed = typedElsewhere();
+  if (typed) return read(typed) ?? blank();
+  return location.hash.includes('=') ? parseCode(location.hash.slice(1)) : null;
+};
+const asked = new URLSearchParams(location.search).get('lang') ?? (/\/es\/(index\.html)?$/.test(location.pathname) ? 'es' : null);
+/** Each language has its own address, which is the one to share. */
+const homeOf = (lang) => `${SITE}${lang === 'es' ? 'es/' : ''}`;
 const state = {
   lang: pickLanguage(asked ?? remember.get('lang') ?? navigator.language),
   spec: fromAddress() ?? read(EXAMPLE),
   example: !fromAddress(),
-  typed: '',
+  typed: typedElsewhere(),
   extra: { ram: null, ssd: false },
   tab: /mac|linux/i.test(navigator.userAgent) && !/android/i.test(navigator.userAgent) ? 'unix' : 'windows',
   reader: false,
@@ -161,6 +173,7 @@ ${arm ? '' : `<div class="laptop">${lidSvg({ stuck, fresh, lang: l, title: esc(t
 ${arm || ask ? '' : group('can', can, true) + group('ask', results.filter((r) => r.status === 'ask'), false) + group('upgrade', results.filter((r) => r.status === 'upgrade'), false) + group('no', results.filter((r) => r.status === 'no'), false, 'off')}
 <section class="before"><div class="wrap"><h2>${t().before_}</h2><dl class="tips">${t().tips.map(([a, b], i) => `<div>${warningSvg(i)}<dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
 <section class="wrap group"><h2>${t().goodbye}</h2><p class="bye">${t().goodbyeText}</p></section>
+<nav class="wrap group" aria-labelledby="all"><h2 id="all">${t().allGuides(jobs.length)}</h2><ul class="guides">${jobs.map((j) => `<li><a href="${homeOf(l)}${j.page[l].slug}/">${stickerSvg(j.id, l)}<span>${esc(j.page[l].title)}</span></a></li>`).join('')}</ul></nav>
 <footer class="wrap foot"><span>${t().foot}</span><a href="${REPO}/issues/new/choose">${t().wrong}</a><a href="${REPO}">${t().project}</a></footer>
 </div>`;
 
@@ -255,6 +268,12 @@ ${s.cmd.map((c, k) => command(c, `${i}-${k}`)).join('')}${s.note ? `<p class="as
 const address = (extra = '') => `${state.example ? '' : toCode(state.spec)}${extra}`.replace(/^&/, '');
 const setAddress = (hash) => { try { history.replaceState(null, '', hash ? `#${hash}` : location.pathname + location.search); } catch { /* a frame without its own address */ } };
 
+/** On the published site the address follows the language. A copy on a USB stick keeps its own. */
+function goTo(lang) {
+  if (location.origin !== new URL(SITE).origin) return;
+  try { history.replaceState(null, '', new URL(homeOf(lang)).pathname + location.hash); } catch { /* a frame without its own address */ }
+}
+
 function openGuide(id) {
   if (!jobs.some((j) => j.id === id)) return;
   Object.assign(guide, { id, brand: undefined });
@@ -340,25 +359,26 @@ document.addEventListener('click', (e) => {
   else if ('dunno' in b.dataset) { state.reader = true; $('.reader').open = true; $('.reader').scrollIntoView({ block: 'start' }); $('.reader summary').focus({ preventScroll: true }); }
   else if ('shut' in b.dataset) $('#guide').close();
   else if (cmd) { const [i, k] = cmd.split('-'); copy(filled(guide.steps[i].cmd[k]), b); }
-  else if (b.id === 'copy-guide') copy(`${SITE}${state.lang === 'es' ? '?lang=es' : ''}#${address(`&setup=${guide.id}`)}`, b);
+  else if (b.id === 'copy-guide') copy(`${homeOf(state.lang)}#${address(`&setup=${guide.id}`)}`, b);
   else if (b.id === 'print-guide') print();
-  else if (lang) { state.lang = lang; remember.set('lang', lang); render({ keepFocus: true }); }
+  else if (lang) { state.lang = lang; remember.set('lang', lang); goTo(lang); render({ keepFocus: true }); }
   else if (tab) { state.tab = tab; render({ keepFocus: true }); }
   else if (ram) { state.extra.ram = state.extra.ram === Number(ram) ? null : Number(ram); render({ keepFocus: true }); }
   else if ('ssd' in b.dataset) { state.extra.ssd = !state.extra.ssd; render({ keepFocus: true }); }
   else if (b.id === 'copy-reader') copy(readers[state.tab].replaceAll('SITE', SITE), b);
   else if (b.id === 'open-share') share();
-  else if (b.id === 'copy-link') copy(`${SITE}#${toCode(state.spec)}`, b);
+  else if (b.id === 'copy-link') copy(`${homeOf(state.lang)}#${toCode(state.spec)}`, b);
   else if (b.id === 'close-share') $('#share').close();
 });
 
 window.addEventListener('hashchange', () => {
   const spec = fromAddress();
   if (!spec) return asksForGuide() ? openGuide(asksForGuide()) : undefined; // or a sticker link, such as #job-photos
-  Object.assign(state, { spec, example: false, cpuTyped: null, extra: { ram: null, ssd: false } });
+  Object.assign(state, { spec, typed: typedElsewhere() || state.typed, example: false, cpuTyped: null, extra: { ram: null, ssd: false } });
   render();
   if (asksForGuide()) openGuide(asksForGuide());
 });
 
+if (typedElsewhere()) setAddress(toCode(state.spec));
 render();
 if (asksForGuide()) openGuide(asksForGuide());

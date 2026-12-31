@@ -8,6 +8,16 @@
     "en": "Connect a controller and a TV and it becomes a console for old games.",
     "es": "Conéctale un control y una tele, y se vuelve una consola para juegos viejos."
   },
+  "page": {
+    "en": {
+      "slug": "old-laptop-retro-console",
+      "title": "How to turn an old laptop into a retro console"
+    },
+    "es": {
+      "slug": "consola-retro-con-laptop-vieja",
+      "title": "Cómo convertir una laptop vieja en consola retro"
+    }
+  },
   "use": {
     "name": "Batocera",
     "url": "https://batocera.org"

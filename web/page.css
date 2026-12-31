@@ -1,0 +1,48 @@
+/* The guides that live at their own address. They share the colours and pieces of style.css. */
+.page { background: var(--sheet); }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; padding-block: 14px; }
+.bar .brand { text-decoration: none; min-height: 44px; } .bar .brand img { display: block; }
+.bar nav { display: flex; gap: 22px; } .bar nav a { padding: 10px 0; }
+.top { background: var(--c); color: var(--t); padding: 48px 0 52px; }
+.top > .wrap { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px; align-items: center; }
+.top svg { width: 210px; height: 210px; transform: rotate(-5deg); filter: drop-shadow(0 6px 6px rgb(16 35 58 / .34)); }
+.top p { font-size: 22px; line-height: 1.4; margin-top: 16px; max-width: 46ch; }
+.top :focus-visible { outline-color: var(--t); }
+.page article { width: min(820px, 100% - 40px); padding-top: 52px; }
+.page article h2 { font-size: clamp(26px, 3.4vw, 36px); }
+.page article h3 { font-size: 23px; }
+.page article section > p { margin-top: 12px; max-width: 64ch; }
+.page article :focus-visible { outline-color: #2f7de1; }
+.try { margin-top: 22px; background: var(--mat); color: #fff; border-radius: 8px; padding: 22px 24px 24px; }
+.try label { font-weight: 700; font-size: 19px; }
+.needs, .keys table { border-collapse: collapse; width: 100%; line-height: 1.4; }
+.needs { margin-top: 28px; }
+.needs :is(th, td), .keys :is(th, td) { text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--rule); }
+.needs thead th, .keys thead th { color: var(--soft); font-weight: 600; font-size: 16px; }
+.keys { margin-top: 14px; max-width: 460px; } .keys summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.keys :is(th, td) { padding-block: 7px; }
+.page .what, .plan, .from, .others, .how { margin-top: 56px; }
+.page .phone { margin-top: 40px; padding: 18px 22px; border-radius: 8px; }
+.battery { background: #FFC531; color: #10233A; border-radius: 6px; padding: 14px 18px; margin-top: 14px; font-weight: 600; line-height: 1.45; }
+.page .ready { padding: 44px 0 0; }
+.page .steps { padding: 0; margin-top: 22px; }
+.page .stuck { margin-top: 40px; padding: 28px 30px 32px; border-radius: 8px; }
+.stuck dt { font-weight: 700; margin-top: 12px; } .stuck dd { margin: 2px 0 0; }
+.from ul { margin: 14px 0 0; padding-left: 22px; line-height: 1.45; } .from li { margin-top: 8px; }
+.others .guides { margin-top: 20px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+@media (max-width: 640px) {
+  .top { padding: 26px 0 30px; }
+  .top > .wrap { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .top svg { width: 124px; height: 124px; margin-left: -6px; }
+  .top h1 { font-size: clamp(31px, 8.6vw, 42px); } .top p { font-size: 19px; margin-top: 12px; }
+  .page article { width: calc(100% - 32px); padding-top: 36px; }
+  .try { margin-inline: -16px; border-radius: 0; padding: 20px 16px 22px; }
+  .page .what, .plan, .from, .others, .how { margin-top: 42px; }
+  .page .phone, .page .stuck { padding: 18px; }
+  .page article h3 { font-size: 20px; }
+}
+@media print {
+  .bar nav, .try, .page .phone, .others, .foot { display: none; }
+  .top { background: none; color: #10233a; padding: 0; } .top svg { width: 90px; height: 90px; } .top > .wrap { grid-template-columns: 90px 1fr; }
+  .keys { display: none; }
+}

@@ -8,6 +8,16 @@
     "en": "A text editor, a keyboard and no notifications. Old keyboards are often the good ones.",
     "es": "Un editor de texto, un teclado y cero notificaciones. Los teclados viejos suelen ser los buenos."
   },
+  "page": {
+    "en": {
+      "slug": "old-laptop-writing-machine",
+      "title": "How to turn an old laptop into a writing machine"
+    },
+    "es": {
+      "slug": "maquina-de-escribir-con-laptop-vieja",
+      "title": "Cómo convertir una laptop vieja en máquina de escribir"
+    }
+  },
   "use": {
     "name": "antiX",
     "url": "https://antixlinux.com"

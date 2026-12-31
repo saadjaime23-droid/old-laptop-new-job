@@ -8,6 +8,16 @@
     "en": "Works like a Chromebook: a browser and little else to break.",
     "es": "Funciona como una Chromebook: un navegador y casi nada que se descomponga."
   },
+  "page": {
+    "en": {
+      "slug": "old-laptop-to-chromebook",
+      "title": "How to turn an old laptop into a Chromebook"
+    },
+    "es": {
+      "slug": "convertir-laptop-vieja-en-chromebook",
+      "title": "Cómo convertir una laptop vieja en Chromebook"
+    }
+  },
   "use": {
     "name": "ChromeOS Flex",
     "url": "https://chromeos.google/products/chromeos-flex/"
